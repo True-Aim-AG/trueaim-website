@@ -953,7 +953,7 @@
         "heading": "Every claim to the right desk",
         "scene": {
           "alt": "A claim is routed by the insurer's own rules: to adjuster 1, to adjuster 2 when the first desk is at capacity, to a senior adjuster when judgement is needed, or to an assessor on site when an inspection is required",
-          "claimLabel": "Claim",
+          "claimLabel": "CLM-48213",
           "rulesLabel": "Your routing rules",
           "items": [
             {

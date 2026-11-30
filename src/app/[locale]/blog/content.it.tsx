@@ -31,8 +31,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
       {/* A thin header: the title alone, then the articles three to a row. */}
       <section className={cn(section(), "relative pt-14 md:pt-24")}>
-        {/* The texture of the Insurers hero, at half strength, behind the title and the first row. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-50">
+        {/* The texture of the Insurers hero behind the title and the first row. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px]">
           <TextureBackdrop texture={{ name: "circ", position: "50% 50%" }} />
         </div>
         <div className="relative mx-auto max-w-7xl">

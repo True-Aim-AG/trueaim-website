@@ -73,7 +73,7 @@ export function FeatureCards({
                 key={item.title}
                 as="li"
                 delay={index * 0.1}
-                className={cn(CARD, CARD_GRID, ROW_SPAN[rows], "relative p-8", linked && CARD_HOVER, split && "lg:col-span-2", split && index === 3 && "lg:col-start-2")}
+                className={cn(CARD, CARD_GRID, ROW_SPAN[rows], "relative p-8", CARD_HOVER, split && "lg:col-span-2", split && index === 3 && "lg:col-start-2")}
               >
                 {withIcons && <div className="flex h-10 items-center">{item.icon && <BrandIcon name={item.icon} size={40} />}</div>}
                 <ItemHeading className={cn(CARD_TITLE, numbered && NUMBER)}>

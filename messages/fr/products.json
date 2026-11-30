@@ -953,7 +953,7 @@
         "heading": "Chaque sinistre au bon endroit",
         "scene": {
           "alt": "Un sinistre est affecté selon les règles propres à l’assureur : au gestionnaire 1, au gestionnaire 2 si le premier est à pleine charge, à un gestionnaire senior si une appréciation est nécessaire, ou à un expert sur place si une visite est nécessaire",
-          "claimLabel": "Sinistre",
+          "claimLabel": "CLM-48213",
           "rulesLabel": "Vos règles d’affectation",
           "items": [
             {

@@ -137,6 +137,8 @@
 /* the policy panel ends level with the claim panel; the adjuster's bar hangs under it */
 .desktop.level .world {
   align-items: end;
+  /* the bar hangs 162 units under the panels: lift the group by half of that, so it stands in the middle */
+  transform: translateY(calc(-81 * var(--u)));
 }
 .desktop.level .side {
   position: relative;

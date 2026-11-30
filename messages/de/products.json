@@ -953,7 +953,7 @@
         "heading": "Jeder Schadenfall an der richtigen Stelle",
         "scene": {
           "alt": "Ein Schadenfall wird nach den eigenen Regeln des Versicherers zugewiesen: an Sachbearbeiter 1, an Sachbearbeiter 2, wenn der erste ausgelastet ist, an einen Senior-Sachbearbeiter, wenn eine Beurteilung nötig ist, oder an einen Gutachter vor Ort, wenn eine Besichtigung erforderlich ist",
-          "claimLabel": "Schadenfall",
+          "claimLabel": "CLM-48213",
           "rulesLabel": "Ihre Zuweisungsregeln",
           "items": [
             {

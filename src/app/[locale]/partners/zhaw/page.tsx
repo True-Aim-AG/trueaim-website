@@ -173,7 +173,7 @@ export default async function ZHAWPage({ params }: { params: Promise<{ locale: s
             {t("cta.description")}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <ButtonLink href="/technology" variant="primary" size="lg">
+            <ButtonLink href="/" variant="primary" size="lg">
               {t("cta.exploreTech")}
               <ArrowRight strokeWidth={1.5} className="w-5 h-5" />
             </ButtonLink>

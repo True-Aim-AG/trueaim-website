@@ -18,7 +18,7 @@ import { childPages, findPageEntry, pageEntry, pageKey, siteText } from "./pages
  * product WebPage +
  * SoftwareApplication; contact ContactPage; news NewsArticle; blogPost
  * BlogPosting; caseStudy Article; collection CollectionPage + ItemList of the
- * pages below it; partner WebPage about the partner; technology, trust and
+ * pages below it; partner WebPage about the partner; trust and
  * page WebPage; person ProfilePage with the Person as mainEntity. Every page below home adds a BreadcrumbList, and FAQPage when
  * it renders an FAQ. No rating, review or price markup anywhere.
  */
@@ -26,7 +26,6 @@ export type PageTemplate =
   | "home"
   | "about"
   | "product"
-  | "technology"
   | "trust"
   | "contact"
   | "news"

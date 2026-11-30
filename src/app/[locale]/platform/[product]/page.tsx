@@ -22,13 +22,13 @@ import { section } from "@/components/content/surface";
 import {
   CoverageGlassScene,
   DamageGlassScene,
-  FlowGlassScene,
+  MandateGlassScene,
+  PartiesGlassScene,
   HeroLoop,
   InvoiceGlassScene,
   LineBenchGlassScene,
   OtusGlassScene,
   RecordGlassScene,
-  RoutingGlassScene,
   ScopeGlassScene,
   productIcons,
   type CoverageGlassData,
@@ -186,8 +186,8 @@ function sections(product: Product, t: Translate, buttons: HeroButton[]) {
             align="right"
             tone="white"
           />
-          <FigureSection heading={t(`${key}.flow.heading`)} tone="tint">
-            <FlowGlassScene data={t.raw(`${key}.flow.scene`) as FlowGlassData} />
+          <FigureSection heading={t(`${key}.flow.heading`)} tone="tint" wide>
+            <PartiesGlassScene data={t.raw(`${key}.flow.scene`) as FlowGlassData} />
           </FigureSection>
           <SplitText heading={t(`${key}.routing.heading`)} paragraphs={[]} image={{ src: "/brand/3d/shield.webp", alt: t(`${key}.routing.heading`), width: 600, height: 600 }} imageSide="right" align="left" tone="white">
             <Points items={(t.raw(`${key}.routing.items`) as KeyFact[]).map((item) => ({ title: item.label, text: item.text }))} align="left" />
@@ -249,8 +249,8 @@ function sections(product: Product, t: Translate, buttons: HeroButton[]) {
           <FigureSection heading={t(`${key}.scope.heading`)} tone="tint" oneLine>
             <ScopeGlassScene data={t.raw(`${key}.scope.scene`) as ScopeGlassData} />
           </FigureSection>
-          <FigureSection heading={t(`${key}.routing.heading`)} tone="white">
-            <RoutingGlassScene data={t.raw(`${key}.routing.scene`) as RoutingGlassData} />
+          <FigureSection heading={t(`${key}.routing.heading`)} tone="white" wide>
+            <MandateGlassScene data={t.raw(`${key}.routing.scene`) as RoutingGlassData} />
           </FigureSection>
           <FeatureCards
             heading={t(`${key}.features.heading`)}
@@ -264,9 +264,9 @@ function sections(product: Product, t: Translate, buttons: HeroButton[]) {
         <>
           <section className={section("white")}>
             <div className="mx-auto max-w-7xl">
-              <div className="mx-auto max-w-[70ch] text-center">
-                <h1 className="font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:text-[40px]">{t(`${key}.hero.title`)}</h1>
-                <p className="mt-6 text-[18px] leading-[30px] text-body">{t(`${key}.hero.summary`)}</p>
+              <div className="text-center">
+                <h1 className="font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:whitespace-nowrap md:text-[40px]">{t(`${key}.hero.title`)}</h1>
+                <p className="mx-auto mt-6 max-w-[70ch] text-[18px] leading-[30px] text-body">{t(`${key}.hero.summary`)}</p>
               </div>
               <ul className="mx-auto mt-14 grid max-w-5xl gap-10 md:grid-cols-3">
                 {(t.raw(`${key}.keys.items`) as KeyFact[]).map((item) => (

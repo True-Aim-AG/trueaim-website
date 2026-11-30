@@ -32,7 +32,7 @@ describe("pageMetadata", () => {
 
   it("builds a self-referencing canonical with a trailing slash", () => {
     expect(pageMetadata("en", "/platform/otus").alternates?.canonical).toBe("https://trueaim.ai/en/platform/otus/");
-    expect(pageMetadata("en", "/technology").alternates?.canonical).toBe("https://trueaim.ai/en/technology/");
+    expect(pageMetadata("en", "/trust").alternates?.canonical).toBe("https://trueaim.ai/en/trust/");
     expect(pageMetadata("en", "/").alternates?.canonical).toBe("https://trueaim.ai/en/");
   });
 
@@ -43,7 +43,7 @@ describe("pageMetadata", () => {
   });
 
   it("indexes by default and honours noindex", () => {
-    expect(pageMetadata("en", "/technology").robots).toEqual({ index: true, follow: true });
+    expect(pageMetadata("en", "/trust").robots).toEqual({ index: true, follow: true });
     expect(pageMetadata("en", "/privacy-legacy").robots).toEqual({ index: false, follow: true });
     expect(pageMetadata("en", "/blog/integration-playbook").robots).toEqual({ index: false, follow: false });
   });
@@ -68,7 +68,6 @@ describe("buildPageGraph", () => {
     ["home", "/", ["WebPage", "WebSite", "Organization"]],
     ["about", "/about", ["AboutPage", "Organization", "BreadcrumbList"]],
     ["product", "/platform/otus", ["WebPage", "SoftwareApplication", "BreadcrumbList"]],
-    ["technology", "/technology", ["WebPage", "BreadcrumbList"]],
     ["trust", "/trust", ["WebPage", "BreadcrumbList"]],
     ["contact", "/contact", ["ContactPage", "BreadcrumbList"]],
     ["news", "/blog/why-claims-ai-pilots-stall", ["WebPage", "NewsArticle", "BreadcrumbList"]],
@@ -161,13 +160,13 @@ describe("check-metadata sources", () => {
 
   it("fails on a blank title", () => {
     const broken = clone();
-    broken.en.pages["/technology"].title = "";
-    expect(checkSources(broken)).toContain("en /technology: title is missing or empty");
+    broken.en.pages["/trust"].title = "";
+    expect(checkSources(broken)).toContain("en /trust: title is missing or empty");
   });
 
   it("fails on a duplicate description", () => {
     const broken = clone();
-    broken.en.pages["/trust"].description = broken.en.pages["/technology"].description;
-    expect(checkSources(broken)).toContain("en /trust: same description as /technology");
+    broken.en.pages["/about"].description = broken.en.pages["/trust"].description;
+    expect(checkSources(broken)).toContain("en /about: same description as /trust");
   });
 });

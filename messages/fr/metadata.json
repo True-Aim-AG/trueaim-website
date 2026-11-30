@@ -59,15 +59,6 @@
       "ogDescription": "Otus, expert IA pour chaque membre de l’équipe, dans chaque solution True Aim. Il explique chaque recommandation, rédige et résume, sans pouvoir de décision.",
       "updated": "2026-11-05"
     },
-    "/technology": {
-      "title": "Architecture d’IA neuro-symbolique pour les sinistres | True Aim",
-      "description": "True Aim associe des agents IA à une prise de décision déterministe, conçue pour l’assurance réglementée, avec une trace de chaque décision. Pas une boîte noire.",
-      "h1": "IA neuro-symbolique : l’architecture qui inspire confiance aux autorités de contrôle",
-      "breadcrumb": "Technologie",
-      "ogTitle": "IA neuro-symbolique : l’architecture qui inspire confiance aux autorités de contrôle",
-      "ogDescription": "True Aim associe des agents IA à une prise de décision déterministe, conçue pour l’assurance réglementée, avec une trace de chaque décision. Pas une boîte noire.",
-      "updated": "2026-11-05"
-    },
     "/trust": {
       "title": "Trust Center : ISO 27001, SOC 2, RGPD, LPD, DORA | True Aim",
       "description": "True Aim est certifié ISO/IEC 27001:2022. Notre rapport SOC 2 Type II (Security, du 1er mai au 31 juillet 2026) est disponible sous NDA. Aligné sur le RGPD, la LPD suisse et DORA.",

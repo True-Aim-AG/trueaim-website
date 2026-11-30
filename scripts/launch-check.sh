@@ -53,8 +53,8 @@ echo "Launch check: $BASE ($MODE)"
 # Host, scheme and trailing-slash rules
 expect_redirect "$BASE/" "$BASE/en/" 301
 expect_status "$BASE/en/" 200
-expect_redirect "$BASE/en/technology" "$BASE/en/technology/" 301
-expect_redirect "$BASE/technology" "$BASE/en/technology/" 301
+expect_redirect "$BASE/en/trust" "$BASE/en/trust/" 301
+expect_redirect "$BASE/trust" "$BASE/en/trust/" 301
 expect_status "$BASE/en/this-page-does-not-exist/" 404
 if [ "$MODE" = "production" ]; then
   expect_redirect "http://$HOST/en/" "https://$HOST/en/" 301

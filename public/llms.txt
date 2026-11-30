@@ -28,7 +28,6 @@ True Aim builds AI-powered decisioning software for insurance claims. Our hybrid
 
 ## Links
 
-- Technology: https://trueaim.ai/en/technology/
 - About: https://trueaim.ai/en/about/
 - Case Studies: https://trueaim.ai/en/case-studies/
 - Trust & Compliance: https://trueaim.ai/en/trust/

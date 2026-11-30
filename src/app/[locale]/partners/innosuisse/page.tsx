@@ -129,7 +129,7 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
             {t("cta.description")}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <ButtonLink href="/technology" variant="primary" size="lg">
+            <ButtonLink href="/" variant="primary" size="lg">
               {t("cta.exploreTech")}
             </ButtonLink>
             <ButtonLink href="/contact" variant="on-dark" size="lg">

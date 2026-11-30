@@ -91,7 +91,7 @@ export default async function FifPage({ params }: { params: Promise<{ locale: st
           <h2 className="mb-6 font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:text-[40px]">{t("cta.heading")}</h2>
           <p className="mb-10 mt-6 max-w-[62ch] text-[18px] leading-[30px] text-body">{t("cta.description")}</p>
           <div className="flex flex-col gap-4 sm:flex-row">
-            <ButtonLink href="/technology" variant="primary" size="lg">
+            <ButtonLink href="/" variant="primary" size="lg">
               {t("cta.exploreTech")}
             </ButtonLink>
             <ButtonLink href="/contact" variant="on-dark" size="lg">

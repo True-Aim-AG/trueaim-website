@@ -29,7 +29,7 @@ old_url,new_url,status,note
 /security/,/en/security/,301,English lived at the root until October 2026
 /sub-processors/,/en/sub-processors/,301,English lived at the root until October 2026
 /support/,/en/support/,301,English lived at the root until October 2026
-/technology/,/en/technology/,301,English lived at the root until October 2026
+/technology/,/en/,301,Technology page retired; the home page presents the solutions
 /terms/,/en/terms/,301,English lived at the root until October 2026
 /trust/,/en/trust/,301,English lived at the root until October 2026
 /product/,/en/,301,Old root URL of a renamed page (URL-LIST section 2)
@@ -82,3 +82,7 @@ old_url,new_url,status,note
 /de/platform/,/de/,301,Platform overview removed; the home page presents the products
 /fr/platform/,/fr/,301,Platform overview removed; the home page presents the products
 /it/platform/,/it/,301,Platform overview removed; the home page presents the products
+/en/technology/,/en/,301,Technology page retired; the home page presents the solutions
+/de/technology/,/de/,301,Technology page retired; the home page presents the solutions
+/fr/technology/,/fr/,301,Technology page retired; the home page presents the solutions
+/it/technology/,/it/,301,Technology page retired; the home page presents the solutions

@@ -58,21 +58,6 @@ Otus is an AI-powered expert for every team member, in every True Aim solution. 
 
 ---
 
-## Technology
-
-**URL:** https://trueaim.ai/en/technology/
-
-### Neuro-Symbolic Architecture
-
-True Aim's technology is not probabilistic and not a black box. Our hybrid approach combines:
-
-- **Neural AI (Agentic Layer):** Handles document understanding, extraction, classification, and natural language processing tasks where flexibility is needed.
-- **Symbolic AI (Deterministic Layer):** Executes policy logic, computes coverage, calculates costs, and produces decisions with mathematical certainty.
-
-This combination ensures that while AI handles the messy, unstructured parts of claims processing, every actual decision is made by deterministic, auditable logic.
-
----
-
 ## Security and Compliance
 
 **URL:** https://trueaim.ai/en/trust/
@@ -127,7 +112,6 @@ From the vehicle warranty case study with NSA Services SA (https://trueaim.ai/en
   - Automated Coverage Check: https://trueaim.ai/en/platform/automated-coverage-check/
   - AI Damage Assessment & Reporting: https://trueaim.ai/en/platform/ai-damage-assessment-and-reporting/
   - Otus, True Aim's claims specialist: https://trueaim.ai/en/platform/otus/
-- Technology: https://trueaim.ai/en/technology/
 - About: https://trueaim.ai/en/about/
 - Case Studies: https://trueaim.ai/en/case-studies/
 - Trust & Compliance: https://trueaim.ai/en/trust/

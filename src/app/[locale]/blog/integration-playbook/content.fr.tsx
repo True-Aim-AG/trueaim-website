@@ -570,7 +570,7 @@ export default async function IntegrationPlaybookPage({ params }: { params: Prom
                       Lancer une session de découverte
                       <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </ButtonLink>
-                    <ButtonLink href="/technology" variant="secondary" size="md">
+                    <ButtonLink href="/" variant="secondary" size="md">
                       Comment fonctionne la technologie
                     </ButtonLink>
                   </div>

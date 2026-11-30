@@ -618,7 +618,7 @@ export default async function IntegrationPlaybookPage({ params }: { params: Prom
                       Start a discovery session
                       <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                     </ButtonLink>
-                    <ButtonLink href="/technology" variant="secondary" size="md">
+                    <ButtonLink href="/" variant="secondary" size="md">
                       How the technology works
                     </ButtonLink>
                   </div>
