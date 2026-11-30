@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.25.4](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.3...v1.25.4) (2026-11-26)
+
+
+### Bug Fixes
+
+* **privacy:** close GDPR gaps 2 to 7 from the 14 Nov outside check ([#56](https://github.com/True-Aim-AG/trueaim-website/issues/56)) ([364116c](https://github.com/True-Aim-AG/trueaim-website/commit/364116c335f8b47c147176114b2187f13f73789a))
+* **trust:** shorten the ISO badge text and mark SOC 2 Type II as audited ([#57](https://github.com/True-Aim-AG/trueaim-website/issues/57)) ([7af3c11](https://github.com/True-Aim-AG/trueaim-website/commit/7af3c11ce950796e3971d44b413d960c78cc8ae4))
+
+## [1.25.3](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.2...v1.25.3) (2026-11-23)
+
+
+### Bug Fixes
+
+* **case-studies:** take down the three out-of-date case studies ([#49](https://github.com/True-Aim-AG/trueaim-website/issues/49)) ([0c76407](https://github.com/True-Aim-AG/trueaim-website/commit/0c7640776927490b69afcbcf0e3054d02e43865f))
+
+## [1.25.2](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.1...v1.25.2) (2026-11-21)
+
+
+### Bug Fixes
+
+* **copy:** coverage check FAQ says where the language model is used, as in article 4 ([#47](https://github.com/True-Aim-AG/trueaim-website/issues/47)) ([2fe2816](https://github.com/True-Aim-AG/trueaim-website/commit/2fe28165f299941f68ccad65b40c80f60318e3d2))
+
 ## [1.25.1](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.0...v1.25.1) (2026-11-17)
 
 

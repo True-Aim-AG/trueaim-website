@@ -1,7 +1,7 @@
 // Product scenes: the website's simplified product screens, drawn in HTML
 // from the site's tokens. Every string, number and label arrives as a prop
 // from messages/; the components hold no copy.
-export { type ClaimLine, type ClaimSceneData } from "./ClaimScene";
+export { ClaimScene, type ClaimLine, type ClaimSceneData } from "./ClaimScene";
 export { CoverageGlassScene, type CoverageGlassData } from "./CoverageGlassScene";
 export { DamageGlassScene, type DamageGlassData } from "./DamageGlassScene";
 export { InvoiceGlassScene, type InvoiceGlassData } from "./InvoiceGlassScene";

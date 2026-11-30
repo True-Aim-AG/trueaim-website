@@ -72,7 +72,7 @@ describe("buildPageGraph", () => {
     ["contact", "/contact", ["ContactPage", "BreadcrumbList"]],
     ["news", "/blog/why-claims-ai-pilots-stall", ["WebPage", "NewsArticle", "BreadcrumbList"]],
     ["blogPost", "/blog/why-claims-ai-pilots-stall", ["WebPage", "BlogPosting", "BreadcrumbList"]],
-    ["caseStudy", "/case-studies/motor-claims-pilot", ["WebPage", "Article", "BreadcrumbList"]],
+    ["caseStudy", "/case-studies/vehicle-warranty-claims", ["WebPage", "Article", "BreadcrumbList"]],
     ["collection", "/case-studies", ["CollectionPage", "ItemList", "BreadcrumbList"]],
     ["partner", "/partners/zhaw", ["WebPage", "BreadcrumbList"]],
     ["person", "/authors/reuben-john", ["ProfilePage", "BreadcrumbList"]],
@@ -89,6 +89,25 @@ describe("buildPageGraph", () => {
       const crossPage = id === ORGANIZATION_ID || id === WEBSITE_ID || id.endsWith("#software");
       expect(declared.has(id) || crossPage, `${template}: ${id}`).toBe(true);
     }
+  });
+
+  it("ties the Organization to its registered profiles through sameAs", () => {
+    const org = nodes(buildPageGraph({ locale: "en", path: "/", template: "home" })).find((node) => node["@type"] === "Organization");
+    expect(org?.sameAs).toEqual(
+      expect.arrayContaining([
+        "https://www.linkedin.com/company/true-aim-ag",
+        "https://www.crunchbase.com/organization/true-aim-ag",
+        "https://www.wikidata.org/wiki/Q140354092",
+        "https://app.dealroom.co/companies/true_aim_ag",
+      ]),
+    );
+  });
+
+  it("gives the ProfilePage a dateModified with a time, as Google's ProfilePage spec asks", () => {
+    const profile = nodes(buildPageGraph({ locale: "en", path: "/authors/reuben-john", template: "person" })).find(
+      (node) => node["@type"] === "ProfilePage",
+    );
+    expect(String(profile?.dateModified)).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/);
   });
 
   it("never emits rating, review or price markup", () => {
