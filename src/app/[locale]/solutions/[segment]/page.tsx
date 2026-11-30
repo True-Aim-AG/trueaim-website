@@ -65,11 +65,11 @@ const cardOrder: Record<Solution["key"], Product["key"][]> = {
   claimsTech: ["claimsDecisioning", "dataExtraction", "invoiceBenchmarking", "damageReporting", "otus"],
 };
 
-/** The brand texture and crop behind each hero, as the prototype assigns them. */
+/** The brand texture and crop behind each hero. There are two textures; no two pages share both texture and crop. */
 const textures: Record<Solution["key"], HeroTexture> = {
-  insurers: { name: "circ", position: "50% 50%" },
-  brokers: { name: "glass", position: "88% 78%" },
-  tpas: { name: "circ", position: "88% 78%" },
+  insurers: { name: "glass", position: "50% 50%" },
+  brokers: { name: "circ", position: "88% 78%" },
+  tpas: { name: "glass", position: "88% 78%" },
   warranty: { name: "glass", position: "30% 10%" },
   claimsTech: { name: "circ", position: "30% 10%" },
 };
