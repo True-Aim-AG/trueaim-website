@@ -32,17 +32,17 @@ old_url,new_url,status,note
 /technology/,/en/technology/,301,English lived at the root until October 2026
 /terms/,/en/terms/,301,English lived at the root until October 2026
 /trust/,/en/trust/,301,English lived at the root until October 2026
-/product/,/en/platform/,301,Old root URL of a renamed page (URL-LIST section 2)
+/product/,/en/,301,Old root URL of a renamed page (URL-LIST section 2)
 /company/,/en/about/,301,Old root URL of a renamed page (URL-LIST section 2)
 /products/mira/,/en/platform/automated-coverage-check/,301,Old root URL of a renamed page (URL-LIST section 2)
-/products/contextbuilder/,/en/platform/,301,Old root URL of a retired page (URL-LIST section 3)
-/products/claimeval/,/en/platform/,301,Old root URL of a retired page (URL-LIST section 3)
-/products/claimeval/a/,/en/platform/,301,Old root URL of a retired demo variant (URL-LIST section 3)
-/products/claimeval/b/,/en/platform/,301,Old root URL of a retired demo variant (URL-LIST section 3)
-/en/product/,/en/platform/,301,Product overview renamed Platform overview (URL-LIST section 2)
-/de/product/,/de/platform/,301,Product overview renamed Platform overview (URL-LIST section 2)
-/fr/product/,/fr/platform/,301,Product overview renamed Platform overview (URL-LIST section 2)
-/it/product/,/it/platform/,301,Product overview renamed Platform overview (URL-LIST section 2)
+/products/contextbuilder/,/en/,301,Old root URL of a retired page (URL-LIST section 3)
+/products/claimeval/,/en/,301,Old root URL of a retired page (URL-LIST section 3)
+/products/claimeval/a/,/en/,301,Old root URL of a retired demo variant (URL-LIST section 3)
+/products/claimeval/b/,/en/,301,Old root URL of a retired demo variant (URL-LIST section 3)
+/en/product/,/en/,301,Product overview renamed Platform overview (URL-LIST section 2)
+/de/product/,/de/,301,Product overview renamed Platform overview (URL-LIST section 2)
+/fr/product/,/fr/,301,Product overview renamed Platform overview (URL-LIST section 2)
+/it/product/,/it/,301,Product overview renamed Platform overview (URL-LIST section 2)
 /en/company/,/en/about/,301,Company renamed About (URL-LIST section 2)
 /de/company/,/en/about/,301,Company renamed About; English until the translation lands
 /fr/company/,/en/about/,301,Company renamed About; English until the translation lands
@@ -56,16 +56,16 @@ old_url,new_url,status,note
 /de/products/mira/,/de/platform/automated-coverage-check/,301,MIRA renamed Claims Decisioning (URL-LIST section 2)
 /fr/products/mira/,/fr/platform/automated-coverage-check/,301,MIRA renamed Claims Decisioning (URL-LIST section 2)
 /it/products/mira/,/it/platform/automated-coverage-check/,301,MIRA renamed Claims Decisioning (URL-LIST section 2)
-/en/products/contextbuilder/,/en/platform/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
-/de/products/contextbuilder/,/de/platform/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
-/fr/products/contextbuilder/,/fr/platform/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
-/it/products/contextbuilder/,/it/platform/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
-/en/products/claimeval/,/en/platform/,301,ClaimEval retired; no successor product (URL-LIST section 3)
-/de/products/claimeval/,/de/platform/,301,ClaimEval retired; no successor product (URL-LIST section 3)
-/fr/products/claimeval/,/fr/platform/,301,ClaimEval retired; no successor product (URL-LIST section 3)
-/it/products/claimeval/,/it/platform/,301,ClaimEval retired; no successor product (URL-LIST section 3)
-/en/products/claimeval/a/,/en/platform/,301,ClaimEval demo variant retired (URL-LIST section 3)
-/en/products/claimeval/b/,/en/platform/,301,ClaimEval demo variant retired (URL-LIST section 3)
+/en/products/contextbuilder/,/en/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
+/de/products/contextbuilder/,/de/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
+/fr/products/contextbuilder/,/fr/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
+/it/products/contextbuilder/,/it/,301,ContextBuilder retired; its function is part of the platform (URL-LIST section 3)
+/en/products/claimeval/,/en/,301,ClaimEval retired; no successor product (URL-LIST section 3)
+/de/products/claimeval/,/de/,301,ClaimEval retired; no successor product (URL-LIST section 3)
+/fr/products/claimeval/,/fr/,301,ClaimEval retired; no successor product (URL-LIST section 3)
+/it/products/claimeval/,/it/,301,ClaimEval retired; no successor product (URL-LIST section 3)
+/en/products/claimeval/a/,/en/,301,ClaimEval demo variant retired (URL-LIST section 3)
+/en/products/claimeval/b/,/en/,301,ClaimEval demo variant retired (URL-LIST section 3)
 /opengraph-image.png,/en/opengraph-image.png,301,Old Open Graph image; shared links keep a card
 /products/mira/opengraph-image.png,/en/opengraph-image.png,301,Old Open Graph image; shared links keep a card
 /products/contextbuilder/opengraph-image.png,/en/opengraph-image.png,301,Old Open Graph image; shared links keep a card
@@ -78,3 +78,7 @@ old_url,new_url,status,note
 /de/blog/insurance-claims-automation/,/en/blog/insurance-claims-automation/,301,English only until the translation lands
 /fr/blog/insurance-claims-automation/,/en/blog/insurance-claims-automation/,301,English only until the translation lands
 /it/blog/insurance-claims-automation/,/en/blog/insurance-claims-automation/,301,English only until the translation lands
+/en/platform/,/en/,301,Platform overview removed; the home page presents the products
+/de/platform/,/de/,301,Platform overview removed; the home page presents the products
+/fr/platform/,/fr/,301,Platform overview removed; the home page presents the products
+/it/platform/,/it/,301,Platform overview removed; the home page presents the products

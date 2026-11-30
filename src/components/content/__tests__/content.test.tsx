@@ -216,7 +216,7 @@ describe("CtaBand", () => {
       <CtaBand
         heading="Talk to us"
         lede="Lede"
-        buttons={[{ label: "Book", href: "/contact" }, { label: "Read", href: "/platform" }]}
+        buttons={[{ label: "Book", href: "/contact" }, { label: "Read", href: "/technology" }]}
       />,
     );
     expect(two.match(/<a /g)).toHaveLength(2);

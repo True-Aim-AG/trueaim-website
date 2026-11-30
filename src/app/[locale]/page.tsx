@@ -90,10 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <PageHero
         title={t("hero.title")}
         summary={t("hero.summary")}
-        buttons={[
-          { label: t("hero.ctaDemo"), href: "/contact" },
-          { label: t("hero.ctaHow"), href: "/platform" },
-        ]}
+        buttons={[{ label: t("hero.ctaDemo"), href: "/contact" }]}
         texture={{ name: "glass" }}
         visual={<ClaimScene data={t.raw("hero.scene") as ClaimSceneData} hero />}
       />

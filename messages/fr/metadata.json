@@ -13,15 +13,6 @@
       "ogDescription": "Sinistres évalués selon la police, factures comparées aux prix de référence, rapports préparés. Résultats explicables en minutes. Votre équipe a le dernier mot.",
       "updated": "2026-11-05"
     },
-    "/platform": {
-      "title": "Comment fonctionne notre plateforme | True Aim",
-      "description": "Un dossier sinistre entre, un arbre de décision audité en ressort. Comment nos solutions, Orchestrate et Prove s’articulent. Votre équipe garde le dernier mot.",
-      "h1": "Comment fonctionne notre plateforme",
-      "breadcrumb": "Plateforme",
-      "ogTitle": "Comment fonctionne notre plateforme",
-      "ogDescription": "Un dossier sinistre entre, un arbre de décision audité en ressort. Comment nos solutions, Orchestrate et Prove s’articulent. Votre équipe garde le dernier mot.",
-      "updated": "2026-11-05"
-    },
     "/platform/data-extraction": {
       "title": "Data Extraction : des données sinistres prêtes pour l’IA | True Aim",
       "description": "Informations sinistres lues dans les documents, photos, e-mails et systèmes existants, mises en contexte et stockées dans une base interrogeable par votre IA.",

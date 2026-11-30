@@ -22,8 +22,8 @@ const ease = [0.4, 0, 0.2, 1] as const;
 
 const productLinks: Record<string, string> = {
   mira: "/platform/automated-coverage-check",
-  contextbuilder: "/platform",
-  claimeval: "/platform",
+  contextbuilder: "/platform/automated-coverage-check",
+  claimeval: "/platform/automated-coverage-check",
 };
 
 export default function CaseStudyPage() {

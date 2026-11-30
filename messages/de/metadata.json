@@ -13,15 +13,6 @@
       "ogDescription": "Jeder Schaden auf Deckung geprüft, jede Rechnung mit Referenzpreisen verglichen, jeder Bericht erstellt. Erklärbare Ergebnisse in Minuten. Ihr Team entscheidet.",
       "updated": "2026-11-05"
     },
-    "/platform": {
-      "title": "So funktioniert unsere Plattform | True Aim",
-      "description": "Eine Schadenakte wird eingelesen, ein auditierter Entscheidungsbaum entsteht. Wie unsere Lösungen, Orchestrate und Prove zusammenspielen. Ihr Team entscheidet.",
-      "h1": "So funktioniert unsere Plattform",
-      "breadcrumb": "Plattform",
-      "ogTitle": "So funktioniert unsere Plattform",
-      "ogDescription": "Eine Schadenakte wird eingelesen, ein auditierter Entscheidungsbaum entsteht. Wie unsere Lösungen, Orchestrate und Prove zusammenspielen. Ihr Team entscheidet.",
-      "updated": "2026-11-05"
-    },
     "/platform/data-extraction": {
       "title": "Data Extraction: Schadendaten, bereit für KI | True Aim",
       "description": "Schadendaten aus Dokumenten, Fotos, E-Mails und Altsystemen gelesen, in den Zusammenhang gestellt und als durchsuchbare Datenbank für Ihre KI gespeichert.",

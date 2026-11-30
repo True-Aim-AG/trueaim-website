@@ -25,8 +25,8 @@ function references(value: unknown, found: string[] = []): string[] {
 
 describe("pageMetadata", () => {
   it("uses the entry's title as is, so the suffix appears once", () => {
-    const metadata = pageMetadata("en", "/platform");
-    expect(metadata.title).toEqual({ absolute: en.pages["/platform"].title });
+    const metadata = pageMetadata("en", "/platform/otus");
+    expect(metadata.title).toEqual({ absolute: en.pages["/platform/otus"].title });
     expect(String((metadata.title as { absolute: string }).absolute).match(/\| True Aim/g)).toHaveLength(1);
   });
 
@@ -67,7 +67,6 @@ describe("buildPageGraph", () => {
   const cases: [PageTemplate, string, string[]][] = [
     ["home", "/", ["WebPage", "WebSite", "Organization"]],
     ["about", "/about", ["AboutPage", "Organization", "BreadcrumbList"]],
-    ["platform", "/platform", ["WebPage", "ItemList", "BreadcrumbList"]],
     ["product", "/platform/otus", ["WebPage", "SoftwareApplication", "BreadcrumbList"]],
     ["technology", "/technology", ["WebPage", "BreadcrumbList"]],
     ["trust", "/trust", ["WebPage", "BreadcrumbList"]],
@@ -140,19 +139,6 @@ describe("buildPageGraph", () => {
       (node) => node["@type"] === "FAQPage",
     );
     expect(faq?.mainEntity).toEqual([{ "@type": "Question", name: "Q?", acceptedAnswer: { "@type": "Answer", text: "A." } }]);
-  });
-
-  it("lists the five products on the platform page by their @ids", () => {
-    const list = nodes(buildPageGraph({ locale: "en", path: "/platform", template: "platform" })).find(
-      (node) => node["@type"] === "ItemList",
-    ) as { itemListElement: { item: { "@id": string } }[] };
-    expect(list.itemListElement.map((element) => element.item["@id"])).toEqual([
-      "https://trueaim.ai/en/platform/data-extraction/#software",
-      "https://trueaim.ai/en/platform/automated-coverage-check/#software",
-      "https://trueaim.ai/en/platform/invoice-benchmarking/#software",
-      "https://trueaim.ai/en/platform/ai-damage-assessment-and-reporting/#software",
-      "https://trueaim.ai/en/platform/otus/#software",
-    ]);
   });
 
   it("leaves noindex pages out of a collection's list", () => {

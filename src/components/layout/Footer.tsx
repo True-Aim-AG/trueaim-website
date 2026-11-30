@@ -10,7 +10,6 @@ const columns = [
   {
     titleKey: "platform",
     links: [
-      { nameKey: "platformOverview", href: "/platform" },
       { nameKey: "dataExtraction", href: "/platform/data-extraction" },
       { nameKey: "claimsDecisioning", href: "/platform/automated-coverage-check" },
       { nameKey: "invoiceBenchmarking", href: "/platform/invoice-benchmarking" },

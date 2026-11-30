@@ -13,15 +13,6 @@
       "ogDescription": "Every claim assessed against the policy, every invoice benchmarked, every damage report prepared. Accurate, explainable outcomes in minutes. Your team keeps the final say.",
       "updated": "2026-10-17"
     },
-    "/platform": {
-      "title": "How Our Platform Works | True Aim",
-      "description": "A claim file is ingested. An audited decision tree is produced. How our solutions, Orchestrate and Prove fit together, with your team keeping the final say.",
-      "h1": "How our platform works",
-      "breadcrumb": "Platform",
-      "ogTitle": "How our platform works",
-      "ogDescription": "A claim file is ingested. An audited decision tree is produced. How our solutions, Orchestrate and Prove fit together, with your team keeping the final say.",
-      "updated": "2026-10-17"
-    },
     "/platform/invoice-benchmarking": {
       "title": "Invoice Benchmarking: Never Overpay on an Invoice | True Aim",
       "description": "Every invoice, quote and estimate checked against benchmark data by trade and region. See which lines are too high, by how much and why, with the saving recorded line by line.",

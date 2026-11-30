@@ -30,8 +30,6 @@ True Aim works for insurers, brokers, third-party administrators, warranty provi
 
 ## Platform
 
-**URL:** https://trueaim.ai/en/platform/
-
 We turn the claim file into the finished piece of work: a settled claim, a benchmarked invoice or a completed damage report. AI reads the documents, the decision is calculated from your policy wording and every step is recorded. Your team keeps the final say.
 
 ### Automated Coverage Check
@@ -125,7 +123,6 @@ From the vehicle warranty case study with NSA Services SA (https://trueaim.ai/en
 
 - Home: https://trueaim.ai
 - Products:
-  - Platform overview: https://trueaim.ai/en/platform/
   - Invoice Benchmarking: https://trueaim.ai/en/platform/invoice-benchmarking/
   - Automated Coverage Check: https://trueaim.ai/en/platform/automated-coverage-check/
   - AI Damage Assessment & Reporting: https://trueaim.ai/en/platform/ai-damage-assessment-and-reporting/
