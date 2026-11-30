@@ -44,7 +44,7 @@ export function LogoMarquee({ logos, duration = 38, tone = "white" }: { logos: S
     </ul>
   );
   return (
-    <section className={section(tone, true)}>
+    <section className={section(tone)}>
       <div
         className="mx-auto max-w-7xl overflow-hidden"
         style={{

@@ -135,7 +135,7 @@ export function ProductRail({
   const before = (index - ring.step + count) % count;
 
   return (
-    <section className={cn(section(tone), styles.section, "md:pt-20")}>
+    <section className={cn(section(tone), styles.section)}>
       <div className="mx-auto max-w-7xl">
         <SectionHead heading={heading} center className="mb-10" />
         <div

@@ -5,27 +5,28 @@ import { Link } from "@/i18n/navigation";
 import { BadgeRow, CARD, CARD_HOVER, CtaBand, ExperienceMarquee, type ExperienceLogo, PageHero, SECTION, SECTION_LILAC, SectionHead } from "@/components/content";
 import { cn } from "@/lib/utils";
 
-const team = ["reuben", "frederic", "arnaud", "alin", "kai", "henrique"] as const;
+const team = ["reuben", "frederic", "rolf", "arnaud", "alin", "kai", "henrique"] as const;
 
 // Photo and LinkedIn profile where True Aim has them; the card shows initials otherwise.
 const teamMeta: Record<(typeof team)[number], { image?: string; linkedin?: string }> = {
   reuben: { image: "/team/reuben-john.webp", linkedin: "https://www.linkedin.com/in/reubenj/" },
   frederic: { image: "/team/frederic-brunner.webp", linkedin: "https://www.linkedin.com/in/frdbrunner/" },
+  rolf: { image: "/team/rolf-schafroth.webp" },
   alin: { image: "/team/alin-koppandi.webp", linkedin: "https://www.linkedin.com/in/alinkoppandi/" },
   kai: { image: "/team/kai-praschma.webp", linkedin: "https://www.linkedin.com/in/kai-praschma/" },
   henrique: { image: "/team/henrique-ferreira.webp", linkedin: "https://www.linkedin.com/in/henriquemf213" },
   arnaud: { image: "/team/arnaud-terville.webp", linkedin: "https://www.linkedin.com/in/arnaudterville/" },
 };
 
-type Adviser = "claudio" | "ivo" | "christoph" | "dave" | "kevin" | "eric" | "dandolo" | "lukas";
+type Adviser = "claudio" | "ivo" | "christoph" | "maxence" | "dave" | "kevin" | "eric" | "dandolo" | "lukas";
 
-// Two subsections of four, so each fills one row of the four-column grid.
+// Two subsections on the four-column grid: Insurance has five members, Technology and Growth has four.
 const adviserGroups: { key: "insurance" | "techGrowth"; members: Adviser[] }[] = [
-  { key: "insurance", members: ["claudio", "ivo", "christoph", "dave"] },
+  { key: "insurance", members: ["claudio", "ivo", "christoph", "maxence", "dave"] },
   { key: "techGrowth", members: ["kevin", "eric", "dandolo", "lukas"] },
 ];
 
-const adviserMeta: Record<Adviser, { image?: string; linkedin: string }> = {
+const adviserMeta: Record<Adviser, { image?: string; linkedin?: string }> = {
   claudio: { image: "/team/claudio.png", linkedin: "https://www.linkedin.com/in/claudio-g-48073a/" },
   kevin: { image: "/team/kevin-sartori.webp", linkedin: "https://www.linkedin.com/in/sartorikevin/" },
   dave: { image: "/team/dave.png", linkedin: "https://www.linkedin.com/in/dave-stoll-07905967/" },
@@ -34,6 +35,7 @@ const adviserMeta: Record<Adviser, { image?: string; linkedin: string }> = {
   dandolo: { image: "/team/dandolo-flumini.jpg", linkedin: "https://www.linkedin.com/in/dandolo-flumini-a7971157/" },
   ivo: { image: "/team/ivo-furrer.webp", linkedin: "https://www.linkedin.com/in/ivo-furrer-41511242/" },
   christoph: { image: "/team/christoph-nabholz.webp", linkedin: "https://www.linkedin.com/in/christophnabholz/" },
+  maxence: { image: "/team/maxence-bizien.webp" },
 };
 
 // Where the team and the advisers have worked and studied. Each logo is one
@@ -126,7 +128,7 @@ const PERSON = cn(CARD, "flex h-full flex-col gap-2.5 p-7");
 // A line break in the copy is kept, so a row of titles can break the same way.
 const ROLE = "whitespace-pre-line text-[12px] font-medium uppercase tracking-[0.1em] text-accent";
 const NAME = "font-display text-[20px] font-semibold leading-[1.3] text-strong";
-const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-3";
+const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
 const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
 const GROUP_HEADING = "mb-6 font-display text-[22px] font-semibold leading-[1.3] text-strong";
 
@@ -163,9 +165,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* Sections alternate: white, lilac, white, lilac. */}
 
-      {/* Mission. Every heading on this page has the same space above it: about 99 px on desktop and 76 px on a phone,
-          measured from the visible content above to the heading's text. */}
-      <section className={cn(SECTION, "pb-0 md:pb-0")}>
+      {/* Mission. Every heading on this page has the site's section gap above it, also the headings inside the team section. */}
+      <section className={SECTION}>
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-[70ch] text-center">
             <h2 className="font-display text-[30px] font-bold leading-[1.15] text-accent md:text-[40px]">{t("mission.label")}</h2>
@@ -182,7 +183,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Team and advisers */}
-      <section id="team" className={cn(SECTION_LILAC, "pt-[76px] pb-0 md:pt-[100px] md:pb-0")}>
+      <section id="team" className={SECTION_LILAC}>
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("team.heading")} className="mb-10" />
           <ul className={GRID}>
@@ -211,7 +212,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             })}
           </ul>
 
-          <SectionHead heading={t("advisers.heading")} className="mb-10 mt-20 md:mt-[103px]" />
+          <SectionHead heading={t("advisers.heading")} className="mb-10 mt-24 md:mt-[160px]" />
           {adviserGroups.map((group, index) => (
             <div key={group.key} className={cn(index > 0 && "mt-14")}>
               <h3 className={GROUP_HEADING}>{t(`advisers.groups.${group.key}`)}</h3>
@@ -225,15 +226,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                       <h4 className={cn(NAME, "mt-2")}>{name}</h4>
                       <p className={ROLE}>{t(`advisers.members.${key}.title`)}</p>
                       <p className="text-[15px] leading-[1.55] text-muted">{t(`advisers.members.${key}.bio`)}</p>
-                      <a
-                        href={meta.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-accent hover:underline"
-                      >
-                        <Linkedin strokeWidth={1.5} className="h-4 w-4" />
-                        {t("team.linkedin")}
-                      </a>
+                      {meta.linkedin && (
+                        <a
+                          href={meta.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-accent hover:underline"
+                        >
+                          <Linkedin strokeWidth={1.5} className="h-4 w-4" />
+                          {t("team.linkedin")}
+                        </a>
+                      )}
                     </li>
                   );
                 })}
@@ -242,13 +245,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           ))}
 
           {/* The logo rows sit midway between their heading and the Partners heading (measured on the visible text and logos, not the boxes). */}
-          <SectionHead heading={t("experience.heading")} className="mt-20 mb-[77px] md:mt-[103px] md:mb-[102px]" />
+          <SectionHead heading={t("experience.heading")} className="mt-24 mb-[77px] md:mt-[160px] md:mb-[102px]" />
           <ExperienceMarquee rows={experienceRows} labels={{ pause: t("experience.pause"), play: t("experience.play") }} />
         </div>
       </section>
 
       {/* Partners */}
-      <section className={cn(SECTION, "pt-[23px] pb-0 md:pt-[46px] md:pb-0")}>
+      <section className={SECTION}>
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("partners.heading")} className="mb-10" />
           <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4">
@@ -282,7 +285,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         heading={t("awards.heading")}
         lilac
         threeTwo
-        className="md:pt-[103px]"
         items={awards.map((key) => {
           const meta = awardMeta[key];
           return {

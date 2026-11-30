@@ -17,13 +17,17 @@ export type Tone = "white" | "tint";
 /** Sections are see-through: the page ground shows through every section. The tone is kept so pages can still say which sections belong together. */
 const TONES: Record<Tone, string> = { white: "bg-transparent", tint: "bg-transparent" };
 
-/** The section wrapper for a tone, at full or short height. */
-export function section(tone: Tone = "white", tight = false) {
-  return `${TONES[tone]} px-6 ${tight ? "py-14 md:py-20" : "py-20 md:py-[120px]"}`;
+/**
+ * The section wrapper for a tone. Every section has the same space above it (the
+ * section-y class in globals.css: 160px on desktop, 96px on a phone) and none below,
+ * so the gap between two sections is the same everywhere. The last section before
+ * the dark closing band or the footer gets the same space below it.
+ */
+export function section(tone: Tone = "white") {
+  return `${TONES[tone]} px-6 section-y`;
 }
 
 export const SECTION = section("white");
-export const SECTION_TIGHT = section("white", true);
 export const SECTION_LILAC = section("tint");
 
 /** Product-scene chrome: the rounded card the prototype draws its screens in. */

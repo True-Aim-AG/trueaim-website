@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { CARD, SECTION_LILAC, SECTION_TIGHT } from "./surface";
+import { CARD, SECTION, SECTION_LILAC } from "./surface";
 import { SectionHead } from "./SectionHead";
 
 export type BadgeItem = {
@@ -79,7 +79,7 @@ export function BadgeRow({
     </ul>
   );
   return (
-    <section className={cn(lilac ? SECTION_LILAC : SECTION_TIGHT, className)}>
+    <section className={cn(lilac ? SECTION_LILAC : SECTION, className)}>
       <div className="mx-auto max-w-7xl">
         <SectionHead heading={heading} className="mb-10" />
         {split ? (

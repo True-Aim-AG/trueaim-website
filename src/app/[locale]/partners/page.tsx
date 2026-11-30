@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CARD, CARD_HOVER, PageHero, SECTION } from "@/components/content";
+import { PartnersGlassScene } from "@/components/products/scenes/HubGlassScenes";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -82,7 +83,20 @@ export default async function PartnersHubPage({
     <>
       <PageSeo locale={locale} path="/partners" template="collection" />
 
-      <PageHero eyebrow={t("title")} title={t("subtitle")} summary={t("intro")} texture={{ name: "circ", position: "72% 18%" }} />
+      <PageHero
+        eyebrow={t("title")}
+        title={t("subtitle")}
+        summary={t("intro")}
+        texture={{ name: "circ", position: "72% 18%" }}
+        visualWidth={620}
+        visual={
+          <PartnersGlassScene
+            alt={t("heroAlt")}
+            home={{ name: "True Aim", src: "/brand/logo/logo-horizontal-dark.svg", width: 300, height: 72 }}
+            partners={partners.map((p) => ({ name: p.name, src: p.logo, width: p.width, height: p.height }))}
+          />
+        }
+      />
 
       <section className={SECTION}>
         <div className="mx-auto max-w-7xl">

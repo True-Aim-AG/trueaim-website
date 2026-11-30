@@ -35,7 +35,7 @@ export function RelatedLinks({
   const withIcons = links.some((link) => link.icon);
   const rows = withIcons ? 4 : 3;
   return (
-    <section className={tone ? section(tone, true) : undefined}>
+    <section className={tone ? section(tone) : undefined}>
       <div className={cn(tone && "mx-auto max-w-7xl")}>
         <SectionHead heading={heading} headingLevel={headingLevel} className="mb-8" />
         <ul className={cn("grid gap-6", links.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>

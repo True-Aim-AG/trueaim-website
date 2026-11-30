@@ -28,6 +28,11 @@
         "title": "Co-founder and CTO",
         "bio": "A software engineer for more than 25 years, Fred began his career in the aerospace industry, focusing on data science. He has spent the last 15 years building enterprise claims systems as an enterprise architect at Zurich Insurance as well as at Guidewire."
       },
+      "rolf": {
+        "name": "Rolf Schafroth",
+        "title": "Member of the Board",
+        "bio": "Rolf is a member of the True Aim board and chairs Yarowa, our strategic shareholder. As CEO of Kuoni Global Travel Services, he grew sales from €800 million to over €3 billion and led the €513 million acquisition of GTA, then Kuoni’s largest competitor."
+      },
       "arnaud": {
         "name": "Arnaud Terville",
         "title": "Sales Director",
@@ -61,7 +66,12 @@
       "kevin": {
         "name": "Kevin Sartori",
         "title": "Company building and scaling",
-        "bio": "Co-founder and former co-CEO of Auterion, the ETH Zurich spin-out now valued at more than USD 1.2 billion. Currently a board member at Pionix and a mentor with Project Switzerland. Master in Robotics from ETH Zurich, MBA from UC Berkeley and ex-BCG."
+        "bio": "Co-founder and former co-CEO of Auterion, the ETH Zurich spin-out now valued at more than $1.2 billion. Currently a board member at Pionix and a mentor with Project Switzerland. Master in Robotics from ETH Zurich, MBA from UC Berkeley and ex-BCG."
+      },
+      "maxence": {
+        "name": "Maxence Bizien",
+        "title": "Operational risks in Insurance",
+        "bio": "Executive Director of the French Insurance Fraud Bureau (ALFA) and Communications Director of the Global Insurance Fraud Summit (GIFS), he helps insurers strengthen fraud detection, tighten controls and reduce risks exposure through intelligence and data-based solutions."
       },
       "dave": {
         "name": "Dave Stoll",
@@ -71,7 +81,7 @@
       "lukas": {
         "name": "Dr Lukas Lichtensteiger",
         "title": "Technology architecture & AI",
-        "bio": "Harvard graduate with an MSc in theoretical physics and a PhD in AI and robotics. Currently a lecturer at ZHAW, where he heads the Medical Complex Systems Group. A serial founder whose start-up Siltectra was sold to Infineon for EUR 124 million."
+        "bio": "Harvard graduate with an MSc in theoretical physics and a PhD in AI and robotics. Currently a lecturer at ZHAW, where he heads the Medical Complex Systems Group. A serial founder whose start-up Siltectra was sold to Infineon for €124 million."
       },
       "eric": {
         "name": "Eric Zielinski",

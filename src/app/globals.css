@@ -424,6 +424,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 .nav-dropdown { background: var(--surface-card); box-shadow: var(--shadow-card); }
 [data-theme="light"] .nav-dropdown { background: var(--ta-neutral-0); }
 
+/* Sections: one gap above every section, and the same gap below the last one before the dark closing band or the footer. */
+.section-y { padding-top: 96px; }
+.section-y:has(+ [data-theme="dark"]), .section-y:last-child { padding-bottom: 96px; }
+@media (min-width: 768px) {
+  .section-y { padding-top: 160px; }
+  .section-y:has(+ [data-theme="dark"]), .section-y:last-child { padding-bottom: 160px; }
+}
+
 /* Cookie banner: opaque card */
 .cookie-banner-bg { background: var(--surface-card); box-shadow: var(--shadow-swatch); }
 [data-theme="light"] .cookie-banner-bg { background: var(--ta-neutral-0); }

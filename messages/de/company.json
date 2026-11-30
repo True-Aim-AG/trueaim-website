@@ -28,6 +28,11 @@
           "title": "Mitgründer und CTO",
           "bio": "Fred ist seit mehr als 25 Jahren Softwareingenieur und begann seine Laufbahn in der Luft- und Raumfahrtindustrie mit Schwerpunkt Data Science. Die letzten 15 Jahre hat er als Enterprise Architect bei Zurich Insurance und bei Guidewire Schadensysteme für Großunternehmen gebaut."
         },
+        "rolf": {
+          "name": "Rolf Schafroth",
+          "title": "Mitglied des Verwaltungsrats",
+          "bio": "Rolf ist Mitglied des Verwaltungsrats von True Aim und Verwaltungsratspräsident von Yarowa, unserem strategischen Aktionär. Als CEO von Kuoni Global Travel Services steigerte er den Umsatz von 800 Millionen € auf über 3 Milliarden € und leitete die Übernahme von GTA, dem damals größten Wettbewerber von Kuoni, für 513 Millionen €."
+        },
         "arnaud": {
           "name": "Arnaud Terville",
           "title": "Sales Director",
@@ -61,7 +66,7 @@
         "kevin": {
           "name": "Kevin Sartori",
           "title": "Unternehmensaufbau und Skalierung",
-          "bio": "Mitgründer und ehemaliger Co-CEO von Auterion, dem Spin-off der ETH Zürich, das heute mit mehr als 1,2 Milliarden USD bewertet wird. Derzeit Board-Mitglied bei Pionix und Mentor bei Project Switzerland. Master in Robotik der ETH Zürich, MBA der UC Berkeley und ehemals BCG."
+          "bio": "Mitgründer und ehemaliger Co-CEO von Auterion, dem Spin-off der ETH Zürich, das heute mit mehr als 1,2 Milliarden $ bewertet wird. Derzeit Board-Mitglied bei Pionix und Mentor bei Project Switzerland. Master in Robotik der ETH Zürich, MBA der UC Berkeley und ehemals BCG."
         },
         "dave": {
           "name": "Dave Stoll",
@@ -71,7 +76,7 @@
         "lukas": {
           "name": "Dr. Lukas Lichtensteiger",
           "title": "Technologiearchitektur und KI",
-          "bio": "Harvard-Absolvent mit einem MSc in theoretischer Physik und einem PhD in KI und Robotik. Derzeit Dozent an der ZHAW, wo er die Medical Complex Systems Group leitet. Seriengründer, dessen Start-up Siltectra für 124 Millionen EUR an Infineon verkauft wurde."
+          "bio": "Harvard-Absolvent mit einem MSc in theoretischer Physik und einem PhD in KI und Robotik. Derzeit Dozent an der ZHAW, wo er die Medical Complex Systems Group leitet. Seriengründer, dessen Start-up Siltectra für 124 Millionen € an Infineon verkauft wurde."
         },
         "eric": {
           "name": "Eric Zielinski",
@@ -92,6 +97,11 @@
           "name": "Dr. Christoph Nabholz",
           "title": "KI-Forschung und Versicherung",
           "bio": "War 23 Jahre bei Swiss Re, zuletzt als Managing Director des Swiss Re Institute, wo er weltweit 80 Fachleute leitete, die zu neu entstehenden Risiken, KI, digitalem Vertrauen und der Einführung von GenAI forschten. Ehemaliger Research Fellow in Harvard, berät heute zu KI-Strategie, Governance und neu entstehenden Risiken."
+        },
+        "maxence": {
+          "name": "Maxence Bizien",
+          "title": "Operationelle Risiken in der Versicherung",
+          "bio": "Geschäftsführer der französischen Agentur zur Bekämpfung von Versicherungsbetrug (ALFA) und Kommunikationsdirektor des Global Insurance Fraud Summit (GIFS). Er unterstützt Versicherer dabei, die Betrugserkennung zu stärken, Kontrollen zu verschärfen und ihre Risikoexposition durch Erkenntnisse und datenbasierte Lösungen zu verringern."
         }
       },
       "groups": {

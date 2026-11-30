@@ -232,6 +232,7 @@
       }
     },
     "hub": {
+      "heroAlt": "True Aim au centre, relié à ses six partenaires : Yarowa, Innosuisse, ZHAW, Norton Rose Fulbright, Swiss InsurTech Hub et FIF Portugal.",
       "title": "Partenaires",
       "subtitle": "L’écosystème d’innovation derrière True Aim",
       "intro": "True Aim s’appuie sur les forces de l’assurance suisse, de la recherche et des institutions fédérales d’innovation. Chaque partenaire apporte une expertise métier, du capital ou de la recherche qui façonnent notre manière de construire une IA auditable.",

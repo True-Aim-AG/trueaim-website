@@ -4,6 +4,8 @@ import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { ButtonLink } from "@/components/brand/Button";
 import { CARD, CARD_HOVER, PageHero, SECTION, SECTION_LILAC } from "@/components/content";
+import { BlogGlassScene } from "@/components/products/scenes/HubGlassScenes";
+import { findAuthor } from "@/data/authors";
 import { localizedBlogPosts } from "@/lib/blog-posts";
 import type { Metadata } from "next";
 import { PageSeo } from "@/components/seo/PageSeo";
@@ -34,6 +36,16 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         title="Approfondimenti e analisi tecniche"
         summary="IA, automazione, regolamentazione e le sfide pratiche di operare in settori regolamentati."
         texture={{ name: "circ", position: "88% 78%" }}
+        visualWidth={620}
+        visual={
+          <BlogGlassScene
+            alt="I tre articoli più recenti di True Aim, ciascuno con argomento, titolo e autore."
+            posts={posts.slice(0, 3).map((post) => {
+              const author = post.author ? findAuthor(post.author) : undefined;
+              return { title: post.title, category: post.category, date: post.displayDate, readTime: post.readTime, author: author && { name: author.name, image: author.image } };
+            })}
+          />
+        }
       />
 
       {/* Featured Post */}

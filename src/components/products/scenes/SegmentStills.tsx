@@ -12,10 +12,10 @@ import styles from "./SegmentStills.module.css";
 /** The blue of the links, as the coverage scene draws its own: thin, round-ended, half transparent. */
 const LINK = { fill: "none", stroke: "#5151DB", strokeWidth: 2, strokeLinecap: "round" } as const;
 
-const at = (x: number, y: number, w: number, h?: number) => ({ "--x": x, "--y": y, "--w": w, "--h": h }) as CSSProperties;
+export const at = (x: number, y: number, w: number, h?: number) => ({ "--x": x, "--y": y, "--w": w, "--h": h }) as CSSProperties;
 
 /** A link from one point to another: level out of the first card, level into the next, a point at its end. */
-function Link({ from, to, strong }: { from: [number, number]; to: [number, number]; strong?: boolean }) {
+export function Link({ from, to, strong }: { from: [number, number]; to: [number, number]; strong?: boolean }) {
   const mid = (from[0] + to[0]) / 2;
   return (
     <g opacity={strong ? 0.75 : 0.32}>
@@ -29,7 +29,7 @@ function Link({ from, to, strong }: { from: [number, number]; to: [number, numbe
  * The frame every glass picture shares with the coverage hero: the scene card, the film's ground,
  * and a world of `ww` by `wh` units that scales as one picture.
  */
-function Stage({
+export function Stage({
   alt,
   ww,
   wh,

@@ -31,7 +31,7 @@ export function Quote({
   );
   if (inline) return <Reveal delay={0.1}>{figure}</Reveal>;
   return (
-    <section className={section(tone, true)}>
+    <section className={section(tone)}>
       <Reveal>{figure}</Reveal>
     </section>
   );

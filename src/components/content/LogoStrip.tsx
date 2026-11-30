@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { SECTION_TIGHT } from "./surface";
+import { SECTION } from "./surface";
 
 export type StripLogo = {
   src: string;
@@ -17,7 +17,7 @@ const LOGO_CLASS =
 /** Caption over a centred row of partner logos, one tone until hovered. A logo with an href opens its page. */
 export function LogoStrip({ caption, logos }: { caption: string; logos: StripLogo[] }) {
   return (
-    <section className={SECTION_TIGHT}>
+    <section className={SECTION}>
       <div className="mx-auto max-w-7xl">
         <p className="mb-7 text-center text-caption-sm text-subtle">{caption}</p>
         <ul className="flex flex-wrap items-center justify-center gap-x-14 gap-y-10">
