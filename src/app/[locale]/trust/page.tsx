@@ -92,7 +92,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("trust");
 
   const badgeItems: BadgeItem[] = badges.map((key) => {
-    const status = t(`badges.items.${key}.status`) as "certified" | "nda" | "pending" | "aligned";
+    const status = t(`badges.items.${key}.status`) as "certified" | "nda" | "aligned";
     return {
       icon:
         status === "certified" || status === "nda" ? <ShieldTick strokeWidth={1.5} className="h-7 w-7" /> : <Shield strokeWidth={1.5} className="h-7 w-7" />,

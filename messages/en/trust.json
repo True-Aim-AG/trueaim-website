@@ -39,7 +39,6 @@
       "statusLabels": {
         "certified": "Certified",
         "nda": "Audited",
-        "pending": "Audit window completed, report pending",
         "aligned": "Aligned"
       }
     },

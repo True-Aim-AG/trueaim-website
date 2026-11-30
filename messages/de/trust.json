@@ -39,7 +39,6 @@
       "statusLabels": {
         "certified": "Zertifiziert",
         "nda": "Geprüft",
-        "pending": "Prüfzeitraum abgeschlossen, Bericht ausstehend",
         "aligned": "Ausgerichtet"
       }
     },
