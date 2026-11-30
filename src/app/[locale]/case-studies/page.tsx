@@ -53,6 +53,8 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
     localizeCaseStudy(cs, t.has(`studies.${cs.slug}`) ? (t.raw(`studies.${cs.slug}`) as CaseStudyCopy) : undefined),
   );
   const featured = studies[0];
+  const single = studies.length === 1;
+
   return (
     <>
       <PageSeo locale={locale} path="/case-studies" template="collection" />
@@ -67,12 +69,13 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
 
       <section className={SECTION}>
         <div className="mx-auto max-w-7xl">
-          <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-3">
+          {/* A single study fills the row as one wide card, texture on the left and text on the right; more than one stand in a grid. */}
+          <ul className={cn("grid grid-cols-1 gap-[29px]", !single && "md:grid-cols-2 lg:grid-cols-3")}>
             {studies.map((study) => (
               <li key={study.slug}>
-                <Link href={`/case-studies/${study.slug}`} className={cn(CARD, CARD_HOVER, "flex h-full flex-col overflow-hidden")}>
+                <Link href={`/case-studies/${study.slug}`} className={cn(CARD, CARD_HOVER, "flex h-full flex-col overflow-hidden", single && "lg:flex-row")}>
                   <div
-                    className="relative h-32 bg-cover"
+                    className={cn("relative h-32 bg-cover", single && "lg:h-auto lg:min-h-[300px] lg:w-[42%] lg:shrink-0")}
                     style={{ backgroundImage: "url(/brand/textures/circular-light-section.webp)", backgroundPosition: "12% 88%" }}
                   >
                     {study.customer.logo && (
@@ -85,11 +88,11 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
                       />
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col gap-4 p-8">
+                  <div className={cn("flex flex-1 flex-col gap-4 p-8", single && "lg:justify-center lg:p-12")}>
                     <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-accent">{study.customer.industry}</p>
-                    <h2 className="font-display text-[20px] font-semibold leading-[1.3] tracking-[0.01em] text-strong">{study.title}</h2>
-                    <p className="text-[15px] leading-[1.55] text-muted">{study.challenge}</p>
-                    <span className={cn(READ_LINK, "mt-auto pt-2")}>
+                    <h2 className={cn("font-display text-[20px] font-semibold leading-[1.3] tracking-[0.01em] text-strong", single && "lg:text-[26px]")}>{study.title}</h2>
+                    <p className={cn("text-[15px] leading-[1.55] text-muted", single && "lg:max-w-[52ch] lg:text-[17px]")}>{study.challenge}</p>
+                    <span className={cn(READ_LINK, "pt-2", !single && "mt-auto")}>
                       {t("featured.readFullStudy")}
                       <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
                     </span>
