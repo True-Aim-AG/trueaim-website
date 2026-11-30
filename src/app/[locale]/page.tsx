@@ -7,9 +7,9 @@ import {
   LogoMarquee,
   RelatedLinks,
   SplitText,
-  VideoHero,
+  HeroFilm,
+  PageHero,
   VisionSection,
-  type VideoHeroLabels,
   type Award,
 } from "@/components/content";
 import {
@@ -86,14 +86,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <PageSeo locale={locale} path="/" template="home" />
-      <VideoHero
+      <PageHero
         title={t("hero.title")}
         summary={t("hero.summary")}
-        button={{ label: t("hero.ctaDemo"), href: "/contact" }}
-        labels={t.raw("hero.video") as VideoHeroLabels}
-        desktop={{ film: "/media/home/demo-film.mp4", poster: "/media/home/demo-poster.webp", width: 1920, height: 1080 }}
-        phone={{ film: "/media/home/demo-film-phone.mp4", poster: "/media/home/demo-poster-phone.webp", width: 1280, height: 720 }}
-        captions="/media/home/demo-captions.en.vtt"
+        buttons={[{ label: t("hero.ctaDemo"), href: "/contact" }]}
+        texture={{ name: "glass" }}
+        visualWidth={620}
+        visual={
+          <HeroFilm
+            alt={t("hero.video.alt")}
+            desktop={{ film: "/media/home/demo-film.mp4", poster: "/media/home/demo-poster.webp", width: 1920, height: 1080 }}
+            phone={{ film: "/media/home/demo-film-phone.mp4", poster: "/media/home/demo-poster-phone.webp", width: 1280, height: 720 }}
+            captions="/media/home/demo-captions.en.vtt"
+          />
+        }
       />
       <ProductRail
         heading={t("benefits.heading")}

@@ -5,11 +5,7 @@
       "summary": "Chaque sinistre évalué au regard de la police, chaque facture comparée aux prix de référence, chaque rapport de dommages préparé.\n\nDes résultats précis et explicables en quelques minutes.",
       "ctaDemo": "Réserver une démo",
       "video": {
-        "alt": "Un film de deux minutes sur la plateforme True Aim au travail sur un sinistre",
-        "play": "Lire le film",
-        "pause": "Mettre le film en pause",
-        "soundOn": "Activer le son",
-        "soundOff": "Couper le son"
+        "alt": "Un film de deux minutes sur la plateforme True Aim au travail sur un sinistre"
       }
     },
     "benefits": {

@@ -5,11 +5,7 @@
       "summary": "Every claim assessed against the policy, every invoice benchmarked, every damage report prepared.\n\nAccurate, explainable outcomes in minutes.",
       "ctaDemo": "Book a demo",
       "video": {
-        "alt": "A two-minute film of the True Aim platform at work on a claim",
-        "play": "Play the film",
-        "pause": "Pause the film",
-        "soundOn": "Turn sound on",
-        "soundOff": "Turn sound off"
+        "alt": "A two-minute film of the True Aim platform at work on a claim"
       }
     },
     "benefits": {

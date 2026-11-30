@@ -21,7 +21,7 @@ export { ComparisonTable, type ComparisonRow } from "./ComparisonTable";
 export { FaqBlock } from "./FaqBlock";
 export { FaqSection } from "./FaqSection";
 export { PageHero, TextureBackdrop, type HeroButton, type HeroTexture } from "./PageHero";
-export { VideoHero, type VideoHeroFiles, type VideoHeroLabels } from "./VideoHero";
+export { HeroFilm, type HeroFilmFiles } from "./HeroFilm";
 export { RelatedLinks, type RelatedLink } from "./RelatedLinks";
 export { SectionHead } from "./SectionHead";
 export { StepList, type Step } from "./StepList";

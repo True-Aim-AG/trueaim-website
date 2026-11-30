@@ -9,7 +9,7 @@ export type VisionPerson = { name: string; role: string; photo: string; alt: str
 /**
  * The founders' vision: the heading and the founders' portraits on the left,
  * the text in two columns on the right. The portraits are square, cropped
- * the same way, and never shown
+ * the same way, shown in neutral grey so both have the same hue, and never shown
  * larger than their source stays sharp (about 400 px).
  */
 export function VisionSection({
@@ -40,7 +40,7 @@ export function VisionSection({
                   width={640}
                   height={640}
                   sizes="(min-width: 1024px) 220px, 45vw"
-                  className="aspect-square h-auto w-full max-w-[220px] rounded-[20px] object-cover shadow-[0_12px_32px_-10px_rgba(44,43,42,.28)]"
+                  className="aspect-square h-auto w-full max-w-[220px] rounded-[20px] object-cover grayscale shadow-[0_12px_32px_-10px_rgba(44,43,42,.28)]"
                 />
                 <p className="mt-4 font-display text-[16px] font-semibold leading-[1.3] text-strong">{person.name}</p>
                 <p className="mt-0.5 text-[14px] leading-[1.4] text-muted">{person.role}</p>
