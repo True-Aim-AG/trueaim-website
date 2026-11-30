@@ -131,7 +131,7 @@ const NAME = "font-display text-[20px] font-semibold leading-[1.3] text-strong";
 const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
 const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2";
 // A row of advisers by its length; a row of two stands centred under a row of three.
-const ADVISER_ROW: Record<number, string> = { 4: "lg:grid-cols-4", 3: "lg:grid-cols-3", 2: "lg:mx-auto lg:w-2/3" };
+const ADVISER_ROW: Record<number, string> = { 4: "lg:grid-cols-4", 3: "lg:grid-cols-3", 2: "lg:mx-auto lg:w-[calc((200%-29px)/3)]" };
 const GROUP_HEADING = "mb-6 font-display text-[22px] font-semibold leading-[1.3] text-strong";
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
