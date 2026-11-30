@@ -91,7 +91,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         summary={t("hero.summary")}
         buttons={[{ label: t("hero.ctaDemo"), href: "/contact" }]}
         texture={{ name: "glass" }}
-        visualWidth={620}
+        visualWidth={760}
         visual={
           <HeroFilm
             alt={t("hero.video.alt")}
