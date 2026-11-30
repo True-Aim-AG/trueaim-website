@@ -59,10 +59,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** The solutions each page links to, in the order that reader meets them. The card copy is written per page. */
 const cardOrder: Record<Solution["key"], Product["key"][]> = {
   insurers: ["dataExtraction", "claimsDecisioning", "invoiceBenchmarking", "damageReporting", "otus"],
-  brokers: ["dataExtraction", "claimsDecisioning", "damageReporting", "otus"],
-  tpas: ["claimsDecisioning", "invoiceBenchmarking", "damageReporting", "otus"],
-  warranty: ["claimsDecisioning", "invoiceBenchmarking", "dataExtraction", "otus"],
-  claimsTech: ["claimsDecisioning", "dataExtraction", "invoiceBenchmarking", "otus"],
+  brokers: ["dataExtraction", "claimsDecisioning", "damageReporting", "invoiceBenchmarking", "otus"],
+  tpas: ["dataExtraction", "claimsDecisioning", "invoiceBenchmarking", "damageReporting", "otus"],
+  warranty: ["claimsDecisioning", "invoiceBenchmarking", "dataExtraction", "damageReporting", "otus"],
+  claimsTech: ["claimsDecisioning", "dataExtraction", "invoiceBenchmarking", "damageReporting", "otus"],
 };
 
 /** The brand texture and crop behind each hero, as the prototype assigns them. */
@@ -143,11 +143,12 @@ function sections(solution: Solution, t: Translate) {
         heading={t(`${key}.gains.heading`)}
         paragraphs={t.raw(`${key}.gains.paragraphs`) as string[]}
         image={{ ...gainsImage[key], alt: t(`${key}.gains.heading`).replace(/\n/g, " ") }}
+        largeImage
         tone="white"
       >
         <Points items={t.raw(`${key}.gains.items`) as Point[]} />
       </SplitText>
-      <FeatureCards heading={t(`${key}.solutions.heading`)} wide columns={cards.length === 4 ? 4 : 3} items={cards} tone="tint" />
+      <FeatureCards heading={t(`${key}.solutions.heading`)} wide threeTwo items={cards} tone="tint" />
       <FigureSection heading={t(`${key}.example.heading`)} tone="white" wide>
         {example(solution, t)}
       </FigureSection>

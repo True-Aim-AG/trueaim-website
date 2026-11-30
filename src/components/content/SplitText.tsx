@@ -21,6 +21,7 @@ export function SplitText({
   align = "left",
   link,
   tone = "white",
+  largeImage,
   children,
 }: {
   cap?: string;
@@ -34,6 +35,8 @@ export function SplitText({
   align?: "left" | "right";
   link?: { href: string; label: string };
   tone?: Tone;
+  /** A larger render, where the text beside it is long. */
+  largeImage?: boolean;
   children?: React.ReactNode;
 }) {
   const Heading = headingLevel;
@@ -43,7 +46,7 @@ export function SplitText({
       alt={image.alt}
       width={image.width}
       height={image.height}
-      className="mx-auto h-auto w-full max-w-[380px]"
+      className={cn("mx-auto h-auto w-full", largeImage ? "max-w-[480px]" : "max-w-[380px]")}
       style={{ WebkitMaskImage: FEATHER, maskImage: FEATHER }}
     />
   ));

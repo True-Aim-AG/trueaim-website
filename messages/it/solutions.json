@@ -361,6 +361,11 @@
             "link": "Scopri AI Damage Assessment & Reporting"
           },
           {
+            "title": "Invoice Benchmarking",
+            "text": "All’arrivo della fattura. Ogni voce viene confrontata con prezzi di riferimento, perché il sinistro del vostro cliente sia liquidato a costi equi.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
             "title": "Otus",
             "text": "Al vostro fianco. Chiedete in parole semplici lo stato del sinistro di un cliente, un riepilogo o una bozza di aggiornamento.",
             "link": "Scopri Otus"
@@ -514,6 +519,11 @@
       "solutions": {
         "heading": "Una soluzione per ogni mandato che gestite",
         "items": [
+          {
+            "title": "Data Extraction",
+            "text": "All’ingresso. Ogni documento diventa un dato strutturato, a qualunque assicuratore appartenga il sinistro.",
+            "link": "Scopri Data Extraction"
+          },
           {
             "title": "Automated Coverage Check",
             "text": "Per mandato. Ogni sinistro viene verificato rispetto alle condizioni e ai limiti dell’assicuratore a cui appartiene.",
@@ -709,6 +719,11 @@
             "title": "Data Extraction",
             "text": "Dai documenti dell’officina. Preventivi, fatture e libretto di manutenzione diventano dati strutturati, voce per voce.",
             "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Da foto e documenti. Un preventivo quantificato e un ambito dei lavori da confrontare con il preventivo dell’officina.",
+            "link": "Scopri AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",
@@ -932,6 +947,11 @@
             "title": "Invoice Benchmarking",
             "text": "Il controllo dei costi. Ogni voce di fattura viene confrontata con prezzi di riferimento per categoria di lavori e regione.",
             "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "La stima del danno. Foto e documenti diventano un preventivo quantificato e un ambito dei lavori, nel vostro flusso di lavoro.",
+            "link": "Scopri AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",

@@ -361,6 +361,11 @@
             "link": "Découvrir AI Damage Assessment & Reporting"
           },
           {
+            "title": "Invoice Benchmarking",
+            "text": "À l’arrivée de la facture. Chaque ligne est comparée à des prix de référence, pour que le sinistre de votre client soit réglé à un coût juste.",
+            "link": "Découvrir Invoice Benchmarking"
+          },
+          {
             "title": "Otus",
             "text": "À vos côtés. Demandez en langage courant où en est le sinistre d’un client, un résumé ou un projet de message.",
             "link": "Découvrir Otus"
@@ -514,6 +519,11 @@
       "solutions": {
         "heading": "Une solution pour chaque mandat que vous gérez",
         "items": [
+          {
+            "title": "Data Extraction",
+            "text": "À la réception. Chaque document devient une donnée structurée, quel que soit l’assureur auquel le sinistre appartient.",
+            "link": "Découvrir Data Extraction"
+          },
           {
             "title": "Automated Coverage Check",
             "text": "Par mandat. Chaque sinistre est vérifié au regard des conditions et des limites de l’assureur auquel il appartient.",
@@ -709,6 +719,11 @@
             "title": "Data Extraction",
             "text": "À partir des documents du garage. Devis, factures et carnet d’entretien deviennent des données structurées, ligne par ligne.",
             "link": "Découvrir Data Extraction"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "À partir de photos et de documents. Un devis chiffré et une étendue des travaux à comparer avec le devis du garage.",
+            "link": "Découvrir AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",
@@ -932,6 +947,11 @@
             "title": "Invoice Benchmarking",
             "text": "Le contrôle des coûts. Chaque ligne de facture est comparée à des prix de référence par corps de métier et par région.",
             "link": "Découvrir Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "L’estimation des dommages. Photos et documents deviennent un devis chiffré et une étendue des travaux, dans votre flux de travail.",
+            "link": "Découvrir AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",

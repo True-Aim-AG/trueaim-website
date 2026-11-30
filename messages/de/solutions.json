@@ -361,6 +361,11 @@
             "link": "AI Damage Assessment & Reporting entdecken"
           },
           {
+            "title": "Invoice Benchmarking",
+            "text": "Wenn die Rechnung eintrifft. Jede Position wird an Referenzpreisen gemessen, damit der Schaden Ihres Kunden zu fairen Kosten reguliert wird.",
+            "link": "Invoice Benchmarking entdecken"
+          },
+          {
             "title": "Otus",
             "text": "An Ihrer Seite. Fragen Sie in einfachen Worten nach dem Stand eines Schadens, einer Zusammenfassung oder einem Entwurf für Ihren Kunden.",
             "link": "Otus kennenlernen"
@@ -514,6 +519,11 @@
       "solutions": {
         "heading": "Eine Lösung für jedes Mandat, das Sie führen",
         "items": [
+          {
+            "title": "Data Extraction",
+            "text": "Bei der Erfassung. Jedes Dokument wird zu strukturierten Daten, gleich zu welchem Versicherer der Schaden gehört.",
+            "link": "Data Extraction entdecken"
+          },
           {
             "title": "Automated Coverage Check",
             "text": "Je Mandat. Jeder Schaden wird anhand der Bedingungen und Limiten des Versicherers geprüft, zu dem er gehört.",
@@ -709,6 +719,11 @@
             "title": "Data Extraction",
             "text": "Aus den Dokumenten der Werkstatt. Kostenvoranschläge, Rechnungen und Serviceheft werden zu strukturierten Daten, Position für Position.",
             "link": "Data Extraction entdecken"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Aus Fotos und Dokumenten. Ein Kostenvoranschlag und ein Reparaturumfang zum Vergleich mit dem Voranschlag der Werkstatt.",
+            "link": "AI Damage Assessment & Reporting entdecken"
           },
           {
             "title": "Otus",
@@ -932,6 +947,11 @@
             "title": "Invoice Benchmarking",
             "text": "Die Kostenprüfung. Jede Rechnungsposition wird an Referenzpreisen nach Gewerk und Region gemessen.",
             "link": "Invoice Benchmarking entdecken"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Die Schadenschätzung. Fotos und Dokumente werden zu einem Kostenvoranschlag und einem Reparaturumfang, direkt in Ihrem Workflow.",
+            "link": "AI Damage Assessment & Reporting entdecken"
           },
           {
             "title": "Otus",

@@ -361,6 +361,11 @@
             "link": "Explore AI Damage Assessment & Reporting"
           },
           {
+            "title": "Invoice Benchmarking",
+            "text": "When the invoice arrives. Each line is measured against benchmark prices, so your client's claim is settled on fair costs.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
             "title": "Otus",
             "text": "At your side. Ask for the status of any client's claim, a summary or a drafted update, in plain language.",
             "link": "Meet Otus"
@@ -514,6 +519,11 @@
       "solutions": {
         "heading": "A solution for every mandate you handle",
         "items": [
+          {
+            "title": "Data Extraction",
+            "text": "At intake. Every document becomes structured data, whichever insurer the claim belongs to.",
+            "link": "Explore Data Extraction"
+          },
           {
             "title": "Automated Coverage Check",
             "text": "Per mandate. Each claim is checked against the wording and limits of the insurer it belongs to.",
@@ -709,6 +719,11 @@
             "title": "Data Extraction",
             "text": "From the garage's documents. Estimates, invoices and service history become structured data, line by line.",
             "link": "Explore Data Extraction"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "From photographs and documents. A priced estimate and a scope of work to set beside the garage's estimate.",
+            "link": "Explore AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",
@@ -932,6 +947,11 @@
             "title": "Invoice Benchmarking",
             "text": "The cost check. Every invoice line is measured against benchmark prices by trade and region.",
             "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "The damage estimate. Photographs and documents become a priced estimate and a scope of work inside your workflow.",
+            "link": "Explore AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",

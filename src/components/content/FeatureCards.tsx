@@ -41,6 +41,7 @@ export function FeatureCards({
   tone = "white",
   oneLine,
   wide,
+  threeTwo,
 }: {
   cap?: string;
   heading: string;
@@ -51,17 +52,20 @@ export function FeatureCards({
   tone?: Tone;
   oneLine?: boolean;
   wide?: boolean;
+  /** Five cards as three over two on desktop, the lower two centred under the three. */
+  threeTwo?: boolean;
 }) {
   const ItemHeading = headingLevel === "h2" ? "h3" : "h4";
   const withIcons = items.some((item) => item.icon);
   const withLinks = items.some((item) => item.href && item.linkLabel);
   const numbered = items.some((item) => item.number);
   const rows = 2 + (withIcons ? 1 : 0) + (withLinks ? 1 : 0);
+  const split = threeTwo && items.length === 5;
   return (
     <section className={section(tone)}>
       <div className="mx-auto max-w-7xl">
         <SectionHead cap={cap} heading={heading} headingLevel={headingLevel} lede={intro} oneLine={oneLine} wide={wide} />
-        <ul className={cn("grid grid-cols-1 gap-[29px]", COLS[columns])}>
+        <ul className={cn("grid grid-cols-1 gap-[29px]", split ? "md:grid-cols-2 lg:grid-cols-6" : COLS[columns])}>
           {items.map((item, index) => {
             const linked = Boolean(item.href);
             return (
@@ -69,7 +73,7 @@ export function FeatureCards({
                 key={item.title}
                 as="li"
                 delay={index * 0.1}
-                className={cn(CARD, CARD_GRID, ROW_SPAN[rows], "relative p-8", linked && CARD_HOVER)}
+                className={cn(CARD, CARD_GRID, ROW_SPAN[rows], "relative p-8", linked && CARD_HOVER, split && "lg:col-span-2", split && index === 3 && "lg:col-start-2")}
               >
                 {withIcons && <div className="flex h-10 items-center">{item.icon && <BrandIcon name={item.icon} size={40} />}</div>}
                 <ItemHeading className={cn(CARD_TITLE, numbered && NUMBER)}>

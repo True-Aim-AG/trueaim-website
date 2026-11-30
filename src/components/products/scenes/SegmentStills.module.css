@@ -17,6 +17,12 @@
   position: absolute;
   inset: 0;
 }
+/* a figure in a section: as wide as its cards were inside the box, centred, with room for their shadows */
+.bare {
+  width: 87%;
+  margin: 0 auto;
+  overflow: visible;
+}
 .links {
   position: absolute;
   inset: 0;
@@ -186,6 +192,13 @@
   .stage {
     --u: calc(100cqw / 720);
     aspect-ratio: auto;
+  }
+  .bare {
+    width: auto;
+  }
+  .bare .world {
+    padding-left: 0;
+    padding-right: 0;
   }
   .world {
     position: relative;

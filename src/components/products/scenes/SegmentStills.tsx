@@ -29,11 +29,26 @@ function Link({ from, to, strong }: { from: [number, number]; to: [number, numbe
  * The frame every glass picture shares with the coverage hero: the scene card, the film's ground,
  * and a world of `ww` by `wh` units that scales as one picture.
  */
-function Stage({ alt, ww, wh, links, children }: { alt: string; ww: number; wh: number; links?: React.ReactNode; children: React.ReactNode }) {
+function Stage({
+  alt,
+  ww,
+  wh,
+  bare,
+  links,
+  children,
+}: {
+  alt: string;
+  ww: number;
+  wh: number;
+  /** A figure in a section: the cards stand straight on the page, with no box and no ground. */
+  bare?: boolean;
+  links?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <div className={cn(SCENE_CARD, SCENE_CARD_HERO, "@container rounded-[10px]")}>
-      <div role="img" aria-label={alt} className={cn(g.stage, styles.stage)} style={{ "--ww": ww, "--wh": wh } as CSSProperties}>
-        <div className={g.ground} />
+    <div className={cn("@container", !bare && cn(SCENE_CARD, SCENE_CARD_HERO, "rounded-[10px]"))}>
+      <div role="img" aria-label={alt} className={cn(g.stage, styles.stage, bare && styles.bare)} style={{ "--ww": ww, "--wh": wh } as CSSProperties}>
+        {!bare && <div className={g.ground} />}
         <div className={styles.world}>
           {links && (
             <svg className={styles.links} viewBox={`0 0 ${ww} ${wh}`} aria-hidden>
@@ -42,7 +57,7 @@ function Stage({ alt, ww, wh, links, children }: { alt: string; ww: number; wh: 
           )}
           {children}
         </div>
-        <div className={g.vignette} />
+        {!bare && <div className={g.vignette} />}
       </div>
     </div>
   );
@@ -152,29 +167,30 @@ export function ExchangeGlassScene({ data }: { data: ExchangeGlassData }) {
  */
 export function MandateGlassScene({ data }: { data: RoutingGlassData }) {
   const desks = data.items.slice(0, 4);
-  const top = (i: number) => 80 + i * 150;
+  const top = (i: number) => 30 + i * 150;
   return (
     <Stage
       alt={data.alt}
-      ww={2000}
-      wh={760}
+      bare
+      ww={1740}
+      wh={640}
       links={
         <>
-          <Link from={[420, 380]} to={[600, 380]} strong />
+          <Link from={[290, 330]} to={[470, 330]} strong />
           {desks.map((desk, i) => (
-            <Link key={desk.id} from={[1080, 380]} to={[1290, top(i) + 60]} strong={i === 0} />
+            <Link key={desk.id} from={[950, 330]} to={[1160, top(i) + 60]} strong={i === 0} />
           ))}
         </>
       }
     >
-      <div className={cn(g.gloss, styles.card, styles.fixed)} style={at(130, 320, 290, 120)}>
+      <div className={cn(g.gloss, styles.card, styles.fixed)} style={at(0, 270, 290, 120)}>
         <p className={styles.title}>{data.claimLabel}</p>
       </div>
-      <div className={cn(g.gloss, styles.card, styles.large, styles.mid)} style={at(608, 380, 472)}>
+      <div className={cn(g.gloss, styles.card, styles.large, styles.mid)} style={at(478, 330, 472)}>
         <p className={styles.title}>{data.rulesLabel}</p>
       </div>
       {desks.map((desk, i) => (
-        <div key={desk.id} className={cn(g.gloss, styles.card, styles.fixed)} style={at(1298, top(i), 572, 120)}>
+        <div key={desk.id} className={cn(g.gloss, styles.card, styles.fixed)} style={at(1168, top(i), 572, 120)}>
           <p className={styles.name}>{desk.desk}</p>
           <p className={styles.note}>{desk.when}</p>
         </div>
@@ -191,35 +207,36 @@ export function PartiesGlassScene({ data }: { data: FlowGlassData }) {
   const cols = { "--cols": "auto minmax(0,1fr)" } as CSSProperties;
   const channels = data.channels.slice(0, 4);
   const parties = data.parties.slice(0, 4);
-  const channelTop = (i: number) => 215 + i * 122;
-  const partyTop = (i: number) => 140 + i * 154;
+  const channelTop = (i: number) => 135 + i * 122;
+  const partyTop = (i: number) => 60 + i * 154;
   return (
     <Stage
       alt={data.alt}
-      ww={2000}
-      wh={880}
+      bare
+      ww={1740}
+      wh={700}
       links={
         <>
           {channels.map((channel, i) => (
-            <Link key={channel} from={[470, channelTop(i) + 46]} to={[722, 380 + i * 40]} strong={i === 0} />
+            <Link key={channel} from={[340, channelTop(i) + 46]} to={[592, 300 + i * 40]} strong={i === 0} />
           ))}
           {parties.map((party, i) => (
-            <Link key={party.name} from={[1290, 380 + i * 40]} to={[1432, partyTop(i) + 63]} strong={i === 0} />
+            <Link key={party.name} from={[1160, 300 + i * 40]} to={[1302, partyTop(i) + 63]} strong={i === 0} />
           ))}
         </>
       }
     >
-      <p className={cn(g.lab, styles.tag)} style={{ ...at(130, 180, 0), transform: "none" }}>
+      <p className={cn(g.lab, styles.tag)} style={{ ...at(0, 100, 0), transform: "none" }}>
         {data.channelsLabel}
       </p>
       <div className={styles.pairup}>
         {channels.map((channel, i) => (
-          <div key={channel} className={cn(g.gloss, styles.card, styles.fixed)} style={at(130, channelTop(i), 340, 92)}>
+          <div key={channel} className={cn(g.gloss, styles.card, styles.fixed)} style={at(0, channelTop(i), 340, 92)}>
             <p className={styles.name}>{channel}</p>
           </div>
         ))}
       </div>
-      <div className={cn(g.gloss, styles.card, styles.large, styles.mid)} style={at(730, 440, 560)}>
+      <div className={cn(g.gloss, styles.card, styles.large, styles.mid)} style={at(600, 360, 560)}>
         <div className={styles.head}>
           <p className={styles.title}>{data.record.title}</p>
           <p className={g.lab}>{data.record.status}</p>
@@ -233,11 +250,11 @@ export function PartiesGlassScene({ data }: { data: FlowGlassData }) {
           ))}
         </div>
       </div>
-      <p className={cn(g.lab, styles.tag)} style={{ ...at(1440, 105, 0), transform: "none" }}>
+      <p className={cn(g.lab, styles.tag)} style={{ ...at(1310, 25, 0), transform: "none" }}>
         {data.partiesLabel}
       </p>
       {parties.map((party, i) => (
-        <div key={party.name} className={cn(g.gloss, styles.card, styles.fixed)} style={at(1440, partyTop(i), 430, 126)}>
+        <div key={party.name} className={cn(g.gloss, styles.card, styles.fixed)} style={at(1310, partyTop(i), 430, 126)}>
           <p className={styles.name}>{party.name}</p>
           <p className={styles.note}>{party.text}</p>
         </div>
