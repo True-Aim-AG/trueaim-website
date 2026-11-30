@@ -19,5 +19,6 @@ export { RecordScene, type RecordSceneData } from "./RecordScene";
 export { LineBenchGlassScene, type LineBenchGlassData } from "./LineBenchGlassScene";
 export { LineBenchScene, type LineBenchSceneData } from "./LineBenchScene";
 export { QueueScene, type QueueSceneData } from "./QueueScene";
+export { ExchangeGlassScene, QueueGlassScene, type ExchangeGlassData } from "./SegmentStills";
 export { SceneCard } from "./SceneCard";
 export { HexCheck, HexDot, type Outcome } from "./marks";

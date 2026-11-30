@@ -10,6 +10,14 @@
   --u: calc(100cqw / 720);
   --fs: calc(27 * var(--u));
 }
+/* as the animated picture in a hero's card (neither a tile nor the whole hero): a closer stage, the conversation in its middle */
+.desktop:not(.still):not(.bleed) {
+  --u: calc(100cqw / 1120);
+  aspect-ratio: 1120 / 860;
+}
+.desktop:not(.still):not(.bleed) .world {
+  justify-content: center;
+}
 /* as a picture in a tile the stage is narrower and fills the tile */
 .desktop.still {
   --u: calc(100cqw / 1080);

@@ -3,29 +3,6 @@
     "common": {
       "ctaDemo": "Demo buchen",
       "faqHeading": "Häufige Fragen",
-      "helpHeading": "Unsere Lösungen entdecken",
-      "help": {
-        "claimsDecisioning": {
-          "title": "Automated Coverage Check",
-          "text": "Eine automatisierte Deckungsprüfung: Jeder Schaden wird anhand der Versicherungsbedingungen geprüft, mit offengelegter Begründung und berechneter Auszahlung.",
-          "link": "Automated Coverage Check entdecken"
-        },
-        "invoiceBenchmarking": {
-          "title": "Invoice Benchmarking",
-          "text": "Jede Rechnung und jedes Angebot daran gemessen, was die Arbeit in der jeweiligen Region kosten sollte.",
-          "link": "Invoice Benchmarking entdecken"
-        },
-        "damageReporting": {
-          "title": "AI Damage Assessment & Reporting",
-          "text": "Fotos und Dokumente werden zu einem Kostenvoranschlag und einem vollständigen Reparaturumfang.",
-          "link": "AI Damage Assessment & Reporting entdecken"
-        },
-        "otus": {
-          "title": "Otus",
-          "text": "Antworten für jedes Mitglied der Teams Ihrer Kunden, im KI-Assistenten, den sie bereits freigegeben haben.",
-          "link": "Otus kennenlernen"
-        }
-      },
       "cta": {
         "heading": "Erleben Sie True Aim an Ihren eigenen Schadenfällen",
         "lede": "Bringen Sie aktuelle Schäden, Rechnungen oder Schadenberichte mit, und wir zeigen Ihnen das fertige Ergebnis.",
@@ -304,92 +281,39 @@
         "title": "Schäden vom ersten Anruf an erfasst und bearbeitet",
         "summary": "Makler sind nach einem Schaden oft die erste Anlaufstelle. Mit True Aim werden Sach-, Kfz- und Haftpflichtschäden beim ersten Kontakt erfasst, anhand der Police geprüft und in Bewegung gehalten. Ihr Kunde ist bei jedem Schritt informiert, und die Entscheidung des Versicherers wird vollständig erklärt, Position für Position.",
         "scene": {
-          "alt": "Ein Wasserschaden, Position für Position geprüft: Jede Position ist mit der Klausel der Police verknüpft, auf der sie beruht, die Auszahlung wird berechnet, und der Sachbearbeiter trifft die endgültige Entscheidung",
-          "title": "Wasserschaden",
-          "reference": "Schaden 62850",
-          "columns": {
-            "description": "Beschreibung",
-            "quantity": "Menge",
-            "claimed": "Gefordert",
-            "covered": "Gedeckt"
-          },
-          "groups": [
+          "alt": "Otus beantwortet nacheinander zwei Fragen eines Maklers: wo der Schaden eines Kunden steht und warum eine Position ausgeschlossen wurde. Otus hat keine Entscheidungsrechte.",
+          "otusLabel": "Otus",
+          "placeholder": "Fragen Sie Otus alles zu einem Schaden",
+          "items": [
             {
-              "kind": "approved",
-              "label": "Gedeckt",
-              "total": "4.086,33",
+              "id": "status",
+              "prompt": "Wo steht der Schaden Meier? Mein Kunde fragt nach.",
               "lines": [
-                {
-                  "description": "Boden ersetzen",
-                  "quantity": "18 × m²",
-                  "claimed": "2.860,00",
-                  "covered": "2.860,00"
-                },
-                {
-                  "description": "Trocknung",
-                  "quantity": "3 × Tag",
-                  "claimed": "540,00",
-                  "covered": "540,00"
-                },
-                {
-                  "description": "Verputzen und Streichen",
-                  "quantity": "2 × Wand",
-                  "claimed": "686,33",
-                  "covered": "686,33"
-                }
+                "Schaden 62850 wurde am Montag über das Kundenportal gemeldet.",
+                "Alle vier Dokumente sind gelesen. Es fehlt nichts.",
+                "Der Sachbearbeiter des Versicherers prüft heute die Empfehlung.",
+                "Eine Nachricht an Ihren Kunden ist entworfen. Nichts geht raus, bevor Sie senden."
+              ],
+              "actions": [
+                "Entwurf öffnen",
+                "Akte zeigen"
               ]
             },
             {
-              "kind": "denied",
-              "label": "Ausgeschlossen",
-              "total": "0,00",
+              "id": "explain",
+              "prompt": "Warum wurde Position 4 ausgeschlossen? Ich muss es meinem Kunden erklären.",
               "lines": [
-                {
-                  "description": "Geschirrspüler, Ersatz",
-                  "quantity": "1 × Stück",
-                  "claimed": "1.126,30",
-                  "covered": "0,00"
-                }
-              ]
-            },
-            {
-              "kind": "referred",
-              "label": "Zur Prüfung zurückgestellt",
-              "total": "321,10",
-              "lines": [
-                {
-                  "description": "Hotel",
-                  "quantity": "4 × Nacht",
-                  "claimed": "642,18",
-                  "covered": "321,10"
-                }
+                "Position 4 wurde nach Klausel 4.2 der Police ausgeschlossen.",
+                "Die Klausel schließt das Gerät aus, das den Schaden verursacht hat.",
+                "Der Bericht des Reparaturbetriebs nennt es als Ursache.",
+                "Eine verständliche Erklärung für Ihren Kunden liegt bereit."
+              ],
+              "actions": [
+                "Erklärung öffnen",
+                "Klausel 4.2 zeigen"
               ]
             }
           ],
-          "deductibleLabel": "Selbstbeteiligung",
-          "deductible": "150,00",
-          "payoutLabel": "Auszahlung",
-          "payout": "3.936,33",
-          "policyLabel": "Police",
-          "clauseWord": "Klausel",
-          "clauses": [
-            {
-              "ref": "3.1",
-              "text": "Plötzlicher Wasserschaden am Gebäude ist gedeckt."
-            },
-            {
-              "ref": "4.2",
-              "text": "Haushaltsgeräte sind ausgeschlossen."
-            },
-            {
-              "ref": "5.4",
-              "text": "Hotelkosten sind bis zur Prüfung auf die Hälfte begrenzt."
-            }
-          ],
-          "adjuster": {
-            "label": "Ihr Sachbearbeiter",
-            "action": "Auszahlung freigeben"
-          },
           "pause": "Animation anhalten",
           "play": "Animation abspielen"
         }
@@ -401,16 +325,45 @@
         ],
         "items": [
           {
-            "title": "Verwaltungsaufwand entfällt",
-            "text": "Schäden werden erfasst, gelesen und abgelegt, sobald sie eintreffen. Ihr Team gibt keine Angaben mehr neu ein und muss keinen Dokumenten mehr hinterherlaufen."
+            "title": "Die Schadenmeldung nur einmal erfasst",
+            "text": "Der Schaden wird beim ersten Kontakt aufgenommen, per Anruf, E-Mail oder Nachricht, und die Dokumente werden beim Eingang gelesen. Nichts wird doppelt eingegeben."
           },
           {
-            "title": "Konsistente Entscheidungen",
-            "text": "Dieselben Fakten führen zur selben Antwort, wer auch immer den Schaden prüft."
+            "title": "Jederzeit ein klarer Stand",
+            "text": "Kunde, Versicherer und Reparaturbetrieb arbeiten mit derselben Schadenakte. Sie wissen immer, wo der Schaden steht."
           },
           {
-            "title": "Eine Akte für alle Beteiligten",
-            "text": "Ihr Kunde, der Versicherer und der Reparaturbetrieb arbeiten alle mit derselben Schadenakte, so dass jeder denselben Status sieht."
+            "title": "Ergebnisse, die Sie erklären können",
+            "text": "Jede Position zeigt die Klausel dahinter. So erläutern Sie Ihrem Kunden die Entscheidung des Versicherers mit Sicherheit."
+          },
+          {
+            "title": "Servicelevel im Protokoll",
+            "text": "Servicelevel und Pflichten aus Vollmachten werden Schritt für Schritt nachverfolgt, bereit für jede Prüfung."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "Eine Lösung für jeden Schritt im Schaden Ihres Kunden",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "Bei der Schadenmeldung. Die Dokumente Ihres Kunden werden beim Eingang gelesen und in einer Schadenakte zusammengeführt.",
+            "link": "Data Extraction entdecken"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Bevor Sie mit Ihrem Kunden sprechen. Jede Position wird anhand der Versicherungsbedingungen geprüft, mit der Klausel dazu. Das Ergebnis ist klar.",
+            "link": "Automated Coverage Check entdecken"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Aus den Fotos Ihres Kunden. Ein Kostenvoranschlag und ein Reparaturumfang, bereit für den Versicherer.",
+            "link": "AI Damage Assessment & Reporting entdecken"
+          },
+          {
+            "title": "Otus",
+            "text": "An Ihrer Seite. Fragen Sie in einfachen Worten nach dem Stand eines Schadens, einer Zusammenfassung oder einem Entwurf für Ihren Kunden.",
+            "link": "Otus kennenlernen"
           }
         ]
       },
@@ -494,33 +447,44 @@
         "title": "Mehr Schäden pro Sachbearbeiter, im Rahmen jedes Mandats",
         "summary": "True Aim ist Ihre agentenbasierte Orchestrierungsschicht und berechnet die Deckung Position für Position anhand der Bedingungen jedes einzelnen Versicherers. Wir prüfen jede Rechnung anhand empirischer Marktreferenzen und halten jedes Ergebnis mit Herkunftsnachweis auf Positionsebene fest. Ohne den Aufwand des Hin- und Herwechselns zwischen Systemen bleibt Ihren Sachbearbeitern Zeit für die Beurteilungen, auf die es ankommt, und Ihr Portfolio hat Raum zu wachsen.",
         "scene": {
-          "alt": "Ein Schadenfall wird nach den eigenen Regeln des Versicherers zugewiesen: an Sachbearbeiter 1, an Sachbearbeiter 2, wenn der erste ausgelastet ist, an einen Senior-Sachbearbeiter, wenn eine Beurteilung nötig ist, oder an einen Gutachter vor Ort, wenn eine Besichtigung erforderlich ist",
-          "claimLabel": "Schadenfall",
-          "rulesLabel": "Ihre Zuweisungsregeln",
-          "items": [
+          "alt": "Eine Arbeitsliste mit dem Status jedes Schadens und der verbleibenden Zeit bis zu seinem Servicelevel",
+          "title": "Offene Schäden",
+          "subtitle": "34 offen · 5 Sachbearbeiter · nach Servicelevel sortiert",
+          "tabs": [
+            "Alle",
+            "Meine Liste",
+            "Dringend"
+          ],
+          "columns": {
+            "claim": "Schaden",
+            "status": "Status",
+            "sla": "SLA"
+          },
+          "rows": [
             {
-              "id": "desk",
-              "desk": "Sachbearbeiter 1",
-              "when": "Der Bericht ist anhand der Fotos vollständig."
+              "reference": "CLM-02988",
+              "kind": "Glas",
+              "status": "open",
+              "label": "Neu",
+              "sla": "4 h"
             },
             {
-              "id": "next",
-              "desk": "Sachbearbeiter 2",
-              "when": "Der erste Sachbearbeiter ist ausgelastet."
+              "reference": "CLM-02981",
+              "kind": "Sach",
+              "status": "open",
+              "label": "In Bearbeitung",
+              "sla": "2 Tage"
             },
             {
-              "id": "senior",
-              "desk": "Senior-Sachbearbeiter",
-              "when": "Eine Beurteilung ist nötig oder die Angaben widersprechen sich."
-            },
-            {
-              "id": "site",
-              "desk": "Gutachter vor Ort",
-              "when": "Eine Besichtigung vor Ort ist erforderlich."
+              "reference": "CLM-02979",
+              "kind": "Kfz",
+              "status": "referred",
+              "label": "Wartet auf Werkstatt",
+              "sla": "1 Tag"
             }
           ],
-          "pause": "Animation anhalten",
-          "play": "Animation abspielen"
+          "totalLabel": "34 offene Schäden",
+          "showingLabel": "3 angezeigt"
         }
       },
       "gains": {
@@ -530,92 +494,76 @@
         ],
         "items": [
           {
-            "title": "Mehr Schäden pro Sachbearbeiter",
-            "text": "Lesen, Prüfen und Berechnen sind erledigt, bevor der Schaden geöffnet wird."
+            "title": "Mehr Volumen mit demselben Team",
+            "text": "Lesen, Prüfen und Berechnen sind erledigt, bevor ein Sachbearbeiter den Schaden öffnet."
           },
           {
-            "title": "Jedes Mandat exakt angewandt",
-            "text": "Jeder Schaden wird innerhalb der Bedingungen, Limits und des Mandats des jeweiligen Versicherers entschieden."
+            "title": "Jedes Mandat exakt angewendet",
+            "text": "Jeder Schaden wird innerhalb der Bedingungen, Limiten und der Regulierungsvollmacht des jeweiligen Versicherers bearbeitet."
           },
           {
-            "title": "Audits aus der Akte beantwortet",
-            "text": "Die Auditfrage eines Kunden braucht Minuten, kein Projekt."
+            "title": "Servicelevel eingehalten und belegt",
+            "text": "Fristen werden über alle Auftraggeber hinweg laufend überwacht. Nichts wird versäumt, und jeder Schritt steht im Protokoll."
+          },
+          {
+            "title": "Prüfungen der Auftraggeber in Minuten beantwortet",
+            "text": "Jede Entscheidung behält ihre Klausel, ihre Nachweise und ihren Urheber. Die Schadenprüfung lässt sich als PDF exportieren."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "Eine Lösung für jedes Mandat, das Sie führen",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "Je Mandat. Jeder Schaden wird anhand der Bedingungen und Limiten des Versicherers geprüft, zu dem er gehört.",
+            "link": "Automated Coverage Check entdecken"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Vor der Zahlung. Jede Rechnungsposition wird an Referenzpreisen gemessen. Das schützt den Schadenaufwand jedes Auftraggebers.",
+            "link": "Invoice Benchmarking entdecken"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Bei der Schadenbewertung. Aus Fotos wird ein Kostenvoranschlag, sodass weniger Schäden auf eine Besichtigung warten.",
+            "link": "AI Damage Assessment & Reporting entdecken"
+          },
+          {
+            "title": "Otus",
+            "text": "Für jeden Sachbearbeiter. Eine Zusammenfassung jeder Akte und ein Plan für den Arbeitsvorrat des Tages, über alle Auftraggeber hinweg.",
+            "link": "Otus kennenlernen"
           }
         ]
       },
       "example": {
-        "heading": "Jede Prüfung eines Auftraggebers aus dem Protokoll beantwortet",
+        "heading": "Jeder Schaden innerhalb seines Mandats zugewiesen",
         "scene": {
-          "alt": "Die Schadenakte: jede Aktion in ihrer Reihenfolge mit Akteur und Hash, und eine forensische Ansicht nach Akteur gruppiert",
-          "title": "Akte zu Schaden 62850",
-          "subtitle": "Jede Handlung, der Reihe nach",
-          "tabs": {
-            "timeline": "Zeitleiste",
-            "forensic": "Forensische Ansicht"
-          },
-          "phases": [
-            "Eingegangen",
-            "Gelesen",
-            "Geprüft",
-            "Berechnet",
-            "Entschieden",
-            "Reguliert"
-          ],
-          "rows": [
+          "alt": "Ein Schaden wird nach dem Mandat des jeweiligen Versicherers zugewiesen: an den Sachbearbeiter für Versicherer A, an den Sachbearbeiter für Versicherer B, an einen Senior-Sachbearbeiter oberhalb der Regulierungsvollmacht oder zurück an den Versicherer, wenn das Mandat die Entscheidung vorbehält",
+          "claimLabel": "Schadenfall",
+          "rulesLabel": "Das Mandat jedes Versicherers",
+          "items": [
             {
-              "time": "09:14:02",
-              "actor": "agent",
-              "who": "Agent",
-              "text": "Vier Dokumente gelesen und klassifiziert",
-              "hash": "a7f3"
+              "id": "desk",
+              "desk": "Sachbearbeiter, Versicherer A",
+              "when": "Der Schaden fällt unter das Mandat von Versicherer A."
             },
             {
-              "time": "09:14:19",
-              "actor": "agent",
-              "who": "Agent",
-              "text": "Integritätsprüfung der Nachweise bestanden",
-              "hash": "4c19"
+              "id": "next",
+              "desk": "Sachbearbeiter, Versicherer B",
+              "when": "Der Schaden fällt unter das Mandat von Versicherer B."
             },
             {
-              "time": "09:14:31",
-              "actor": "engine",
-              "who": "Regel-Engine",
-              "text": "Jede Position anhand der Bedingungen geprüft",
-              "hash": "b028"
+              "id": "senior",
+              "desk": "Senior-Sachbearbeiter",
+              "when": "Der Betrag liegt über der Regulierungsvollmacht."
             },
             {
-              "time": "09:14:33",
-              "actor": "engine",
-              "who": "Regel-Engine",
-              "text": "Auszahlung berechnet: 3.936,33",
-              "hash": "3f6a"
-            },
-            {
-              "time": "09:21:40",
-              "actor": "human",
-              "who": "Sachbearbeiter",
-              "text": "Empfehlung geprüft, Auszahlung freigegeben",
-              "hash": "e5d1"
-            },
-            {
-              "time": "09:21:41",
-              "actor": "engine",
-              "who": "Regel-Engine",
-              "text": "Prüfung protokolliert",
-              "hash": "c90d"
+              "id": "site",
+              "desk": "Zurück an den Versicherer",
+              "when": "Das Mandat behält diese Entscheidung dem Versicherer vor."
             }
           ],
-          "groups": {
-            "agent": "Agenten",
-            "engine": "Regel-Engine",
-            "human": "Sachbearbeiter"
-          },
-          "actions": {
-            "one": "Aktion",
-            "many": "Aktionen"
-          },
-          "verified": "6 Aktionen, jede mit Bearbeiter und Zeitpunkt",
-          "exportLabel": "PDF exportieren",
           "pause": "Animation anhalten",
           "play": "Animation abspielen"
         }
@@ -644,76 +592,77 @@
         "title": "Jede Garantierechnung anhand der Bedingungen geprüft",
         "summary": "True Aim zerlegt Rechnungen bis auf die Position und prüft Ersatzteile, Arbeitskosten und Gebühren in Echtzeit anhand der Garantiebedingungen und regionaler Referenzpreise. Jede Abweichung löst eine versandfertige Aufforderung zur Neuausstellung aus, in der die betroffenen Positionen genau benannt sind. So werden teure Streitfälle zu schnellen, sachlichen Abstimmungen.",
         "scene": {
-          "alt": "Eine Rechnung, Position für Position mit dem Referenzpreis abgeglichen: Eine Position liegt über der erwarteten Spanne, dafür ist eine Korrekturanfrage entworfen, und der Sachbearbeiter sendet sie",
-          "title": "Rechnung INV-2204",
-          "supplier": "Rénovations du Lac, Lausanne",
+          "alt": "Ein Kfz-Garantieschaden, wie der Sachbearbeiter ihn sieht: Ersatzteile, Arbeitskosten und ein Ersatzfahrzeug, jede Position anhand der Garantiebedingungen geprüft",
+          "title": "Kfz-Garantieschaden",
+          "reference": "Schaden 5964",
           "columns": {
-            "line": "Position",
-            "benchmark": "Referenzpreis",
-            "amount": "Betrag"
+            "description": "Beschreibung",
+            "quantity": "Menge",
+            "claimed": "Gefordert",
+            "covered": "Gedeckt"
           },
-          "lines": [
+          "groups": [
             {
               "kind": "approved",
-              "description": "Laminatboden",
-              "amount": "1.260,00",
-              "position": 52
-            },
-            {
-              "kind": "referred",
-              "description": "Putzausbesserung",
-              "amount": "285,00",
-              "position": 66
-            },
-            {
-              "kind": "approved",
-              "description": "Wandanstrich",
-              "amount": "340,00",
-              "position": 46
+              "label": "Gedeckt",
+              "total": "1.980,00",
+              "lines": [
+                {
+                  "description": "Turbolader, Ersatz",
+                  "quantity": "1 × Teil",
+                  "claimed": "1.980,00",
+                  "covered": "1.980,00"
+                }
+              ]
             },
             {
               "kind": "denied",
-              "description": "Trocknungsgeräte",
-              "amount": "640,00",
-              "position": 88
-            },
-            {
-              "kind": "approved",
-              "description": "Sockelleisten",
-              "amount": "210,00",
-              "position": 50
-            }
-          ],
-          "totalLabel": "Rechnungsbetrag",
-          "total": "2.735,00",
-          "summaryLabel": "Gegenüber dem Referenzpreis",
-          "tally": [
-            {
-              "kind": "approved",
-              "label": "Im Rahmen"
+              "label": "Ausgeschlossen",
+              "total": "0,00",
+              "lines": [
+                {
+                  "description": "Öl und Filter",
+                  "quantity": "1 × Service",
+                  "claimed": "148,00",
+                  "covered": "0,00"
+                }
+              ]
             },
             {
               "kind": "referred",
-              "label": "Prüfen"
-            },
-            {
-              "kind": "denied",
-              "label": "Über Referenzpreis"
+              "label": "Zur Prüfung zurückgestellt",
+              "total": "325,00",
+              "lines": [
+                {
+                  "description": "Ersatzfahrzeug",
+                  "quantity": "9 × Tag",
+                  "claimed": "585,00",
+                  "covered": "325,00"
+                }
+              ]
             }
           ],
-          "reissue": {
-            "title": "Korrekturanfrage entworfen",
-            "line": "Trocknungsgeräte",
-            "invoicedLabel": "In Rechnung gestellt",
-            "invoiced": "640,00",
-            "expectedLabel": "Erwartet",
-            "expected": "460,00",
-            "saveLabel": "Mögliche Einsparung",
-            "save": "180,00"
-          },
+          "payoutLabel": "Auszahlung",
+          "payout": "2.305,00",
+          "policyLabel": "Police",
+          "clauseWord": "Klausel",
+          "clauses": [
+            {
+              "ref": "2.1",
+              "text": "Aufgeführte Bauteile sind gedeckt, Teile und Arbeit."
+            },
+            {
+              "ref": "2.4",
+              "text": "Verbrauchsmaterial wie Öl und Filter ist ausgeschlossen."
+            },
+            {
+              "ref": "6.2",
+              "text": "Ein Ersatzfahrzeug ist bis zur Prüfung für fünf Tage gedeckt."
+            }
+          ],
           "adjuster": {
             "label": "Ihr Sachbearbeiter",
-            "action": "Anfrage senden"
+            "action": "Auszahlung freigeben"
           },
           "pause": "Animation anhalten",
           "play": "Animation abspielen"
@@ -726,16 +675,45 @@
         ],
         "items": [
           {
-            "title": "Position für Position, in zwei Minuten",
-            "text": "Ersatzteile, Arbeitskosten und Gebühren, jeweils anhand der Bedingungen geprüft."
+            "title": "Eine Antwort für die Werkstatt in Minuten",
+            "text": "Teile, Arbeit und Gebühren werden aus dem Kostenvoranschlag gelesen und anhand der Bedingungen geprüft, in der Regel innerhalb von zwei Minuten."
           },
           {
-            "title": "Die richtige Reparatur",
-            "text": "Die vorgeschlagene Reparatur wird anhand des Schadens geprüft, nicht nur anhand der Deckung."
+            "title": "Die Bedingungen jedes Mal gleich angewendet",
+            "text": "Gedeckte Bauteile, Ausschlüsse und Verbrauchsmaterial folgen festen Regeln, jede mit ihrer Klausel."
           },
           {
-            "title": "Die Werkstatt bleibt informiert",
-            "text": "Abgelehnte Positionen werden durchgestrichen, und eine Aufforderung zur Neuausstellung wird vorformuliert."
+            "title": "Faire Preise für Teile und Arbeit",
+            "text": "Jede Position wird an Referenzpreisen gemessen. Positionen über dem Rahmen werden benannt."
+          },
+          {
+            "title": "Klare Antworten für Werkstatt und Kunde",
+            "text": "Nicht gedeckte Positionen werden auf dem Kostenvoranschlag durchgestrichen, und eine Bitte um Neuausstellung wird entworfen."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "Eine Lösung für jede Position der Rechnung",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "Anhand Ihrer Garantiebedingungen. Jede Position für Teile, Arbeit und Gebühren wird geprüft, mit Klausel und Betrag.",
+            "link": "Automated Coverage Check entdecken"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Im Marktvergleich. Teile und Arbeit werden an Referenzpreisen nach Region gemessen.",
+            "link": "Invoice Benchmarking entdecken"
+          },
+          {
+            "title": "Data Extraction",
+            "text": "Aus den Dokumenten der Werkstatt. Kostenvoranschläge, Rechnungen und Serviceheft werden zu strukturierten Daten, Position für Position.",
+            "link": "Data Extraction entdecken"
+          },
+          {
+            "title": "Otus",
+            "text": "Für Ihre Sachbearbeiter. Fragen Sie, warum eine Position ausgeschlossen wurde, oder nach einem Antwortentwurf an die Werkstatt.",
+            "link": "Otus kennenlernen"
           }
         ]
       },
@@ -767,7 +745,7 @@
           "lines": [
             {
               "kind": "approved",
-              "description": "Laminatboden",
+              "description": "Turbolader, Teil",
               "status": "Im Rahmen",
               "amount": "1.260,00",
               "range": "Erwartet für dieses Gewerk in dieser Region: 1.150,00 bis 1.340,00",
@@ -786,7 +764,7 @@
             },
             {
               "kind": "denied",
-              "description": "Trocknungsgeräte",
+              "description": "Arbeit, 6,5 Stunden",
               "status": "39 % über dem Erwartungswert",
               "amount": "640,00",
               "range": "Erwartet für dieses Gewerk in dieser Region: 420,00 bis 500,00",
@@ -811,7 +789,7 @@
             },
             {
               "kind": "approved",
-              "description": "Wandanstrich",
+              "description": "Diagnose",
               "status": "Im Rahmen",
               "amount": "340,00",
               "range": "Erwartet für dieses Gewerk in dieser Region: 310,00 bis 390,00",
@@ -872,94 +850,45 @@
         "title": "Die Deckungsprüfung im Workflow, den Ihre Kunden schon nutzen",
         "summary": "Der Workflow gehört Ihnen, und True Aim bereitet jede Entscheidung vor. Wir arbeiten mit Ihrem Team zusammen, um die Schadenbearbeitung in Ihrer Plattform einfacher zu machen, mit einem Protokoll, wie jede Entscheidung zustande kam, das Sie an Ihre Kunden weitergeben können.",
         "scene": {
-          "alt": "Ein Wasserschaden, Position für Position geprüft: Jede Position ist mit der Klausel der Police verknüpft, auf der sie beruht, die Auszahlung wird berechnet, und der Sachbearbeiter trifft die endgültige Entscheidung",
-          "title": "Wasserschaden",
-          "reference": "Schaden 62850",
-          "columns": {
-            "description": "Beschreibung",
-            "quantity": "Menge",
-            "claimed": "Gefordert",
-            "covered": "Gedeckt"
-          },
-          "groups": [
+          "alt": "Ihre Plattform sendet einen Schaden an True Aim und erhält die Empfehlung, die Klausel dahinter, den berechneten Betrag und das Protokoll",
+          "platform": "Ihre Plattform",
+          "sent": "Schaden gesendet",
+          "fields": [
             {
-              "kind": "approved",
-              "label": "Gedeckt",
-              "total": "4.086,33",
-              "lines": [
-                {
-                  "description": "Boden ersetzen",
-                  "quantity": "18 × m²",
-                  "claimed": "2.860,00",
-                  "covered": "2.860,00"
-                },
-                {
-                  "description": "Trocknung",
-                  "quantity": "3 × Tag",
-                  "claimed": "540,00",
-                  "covered": "540,00"
-                },
-                {
-                  "description": "Verputzen und Streichen",
-                  "quantity": "2 × Wand",
-                  "claimed": "686,33",
-                  "covered": "686,33"
-                }
-              ]
+              "label": "Schaden",
+              "value": "62850"
             },
             {
-              "kind": "denied",
-              "label": "Ausgeschlossen",
-              "total": "0,00",
-              "lines": [
-                {
-                  "description": "Geschirrspüler, Ersatz",
-                  "quantity": "1 × Stück",
-                  "claimed": "1.126,30",
-                  "covered": "0,00"
-                }
-              ]
+              "label": "Regeln",
+              "value": "Bedingungen des Kunden, Version 4"
             },
             {
-              "kind": "referred",
-              "label": "Zur Prüfung zurückgestellt",
-              "total": "321,10",
-              "lines": [
-                {
-                  "description": "Hotel",
-                  "quantity": "4 × Nacht",
-                  "claimed": "642,18",
-                  "covered": "321,10"
-                }
-              ]
+              "label": "Dokumente",
+              "value": "4 angehängt"
             }
           ],
-          "deductibleLabel": "Selbstbeteiligung",
-          "deductible": "150,00",
-          "payoutLabel": "Auszahlung",
-          "payout": "3.936,33",
-          "policyLabel": "Police",
-          "clauseWord": "Klausel",
-          "clauses": [
+          "out": "Schaden",
+          "back": "Ergebnis",
+          "engine": "True Aim",
+          "returned": "Ergebnis zurück",
+          "rows": [
             {
-              "ref": "3.1",
-              "text": "Plötzlicher Wasserschaden am Gebäude ist gedeckt."
+              "label": "Empfehlung",
+              "value": "Freigeben"
             },
             {
-              "ref": "4.2",
-              "text": "Haushaltsgeräte sind ausgeschlossen."
+              "label": "Begründung",
+              "value": "Klausel 3.1"
             },
             {
-              "ref": "5.4",
-              "text": "Hotelkosten sind bis zur Prüfung auf die Hälfte begrenzt."
+              "label": "Betrag",
+              "value": "3.936,33"
+            },
+            {
+              "label": "Protokoll",
+              "value": "6 Aktionen, jede mit Urheber"
             }
-          ],
-          "adjuster": {
-            "label": "Ihr Sachbearbeiter",
-            "action": "Auszahlung freigeben"
-          },
-          "pause": "Animation anhalten",
-          "play": "Animation abspielen"
+          ]
         }
       },
       "gains": {
@@ -969,16 +898,45 @@
         ],
         "items": [
           {
-            "title": "Arbeitet mit Ihrem Produkt zusammen",
-            "text": "Angebunden über eine API, so dass Ihre Kunden das System behalten, das sie kennen."
+            "title": "Eine Entscheidungs-Engine ohne Eigenentwicklung",
+            "text": "Ergänzen Sie Ihre Plattform um Deckungsentscheidungen, ohne eine eigene Regel-Engine zu bauen und zu pflegen."
           },
           {
-            "title": "Jedes Regelwerk",
-            "text": "Versicherungsbedingungen, ein Branchenkatalog oder die eigenen Regeln eines Kunden."
+            "title": "In den Oberflächen, die Ihre Kunden kennen",
+            "text": "Ihre Plattform sendet den Schaden und erhält die Empfehlung, die Begründung und den berechneten Betrag."
           },
           {
-            "title": "Ein vollständiges Protokoll jeder Entscheidung",
-            "text": "Jede Entscheidung trägt ihre Regelversion, ihre Begründung und ihren Bearbeiter."
+            "title": "Das eigene Regelwerk jedes Kunden",
+            "text": "Versicherungsbedingungen, ein Branchenkatalog oder die eigenen Regeln eines Kunden, je Kunde eingerichtet und versioniert."
+          },
+          {
+            "title": "Ein Protokoll zur Weitergabe",
+            "text": "Jede Entscheidung kommt mit ihren Eingaben, den angewandten Klauseln und der Berechnung zurück, bereit für die Prüfungen Ihrer Kunden."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "Die Bausteine für Ihre Plattform",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "Die Entscheidung, zurück in Ihrem Workflow. Jede Position wird anhand der Bedingungen Ihres Kunden geprüft, mit Klausel, Begründung und Betrag.",
+            "link": "Automated Coverage Check entdecken"
+          },
+          {
+            "title": "Data Extraction",
+            "text": "Die Dokumente, für Sie gelesen. Jede Datei wird zu strukturierten Daten, die Ihre Plattform nutzen kann.",
+            "link": "Data Extraction entdecken"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Die Kostenprüfung. Jede Rechnungsposition wird an Referenzpreisen nach Gewerk und Region gemessen.",
+            "link": "Invoice Benchmarking entdecken"
+          },
+          {
+            "title": "Otus",
+            "text": "Antworten für jedes Mitglied der Teams Ihrer Kunden, im KI-Assistenten, den sie bereits freigegeben haben.",
+            "link": "Otus kennenlernen"
           }
         ]
       },

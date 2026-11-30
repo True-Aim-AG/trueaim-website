@@ -20,16 +20,20 @@ import {
 } from "@/components/content";
 import {
   CoverageGlassScene,
+  ExchangeGlassScene,
   FlowGlassScene,
-  InvoiceGlassScene,
   LineBenchGlassScene,
+  OtusGlassScene,
+  QueueGlassScene,
   RecordGlassScene,
   RoutingGlassScene,
   productIcons,
   type CoverageGlassData,
+  type ExchangeGlassData,
   type FlowGlassData,
-  type InvoiceGlassData,
   type LineBenchGlassData,
+  type OtusGlassData,
+  type QueueSceneData,
   type RecordGlassData,
   type RoutingGlassData,
 } from "@/components/products";
@@ -52,12 +56,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(locale, `/solutions/${solution.segment}`);
 }
 
-/** The solutions each page links to, in the order a claim meets them. Insurers has its own card copy for all five. */
-const help: Partial<Record<Solution["key"], Product["key"][]>> = {
-  brokers: ["claimsDecisioning", "damageReporting", "invoiceBenchmarking"],
-  tpas: ["claimsDecisioning", "invoiceBenchmarking", "damageReporting"],
-  warranty: ["invoiceBenchmarking", "claimsDecisioning", "damageReporting"],
-  claimsTech: ["claimsDecisioning", "invoiceBenchmarking", "otus"],
+/** The solutions each page links to, in the order that reader meets them. The card copy is written per page. */
+const cardOrder: Record<Solution["key"], Product["key"][]> = {
+  insurers: ["dataExtraction", "claimsDecisioning", "invoiceBenchmarking", "damageReporting", "otus"],
+  brokers: ["dataExtraction", "claimsDecisioning", "damageReporting", "otus"],
+  tpas: ["claimsDecisioning", "invoiceBenchmarking", "damageReporting", "otus"],
+  warranty: ["claimsDecisioning", "invoiceBenchmarking", "dataExtraction", "otus"],
+  claimsTech: ["claimsDecisioning", "dataExtraction", "invoiceBenchmarking", "otus"],
 };
 
 /** The brand texture and crop behind each hero, as the prototype assigns them. */
@@ -78,31 +83,38 @@ const gainsImage: Record<Solution["key"], Omit<SplitImage, "alt">> = {
   claimsTech: { src: "/brand/3d/render-04.webp", width: 560, height: 560 },
 };
 
-/** The glass scene in each hero: the one piece of the platform that segment meets first. */
+/**
+ * The glass scene in each hero, chosen through that reader's eyes: an insurer sees a claim checked line by
+ * line; a broker asks where a client's claim stands; an administrator sees the queue across mandates; a
+ * warranty provider sees a garage estimate against the terms; a claims platform sees what it sends and
+ * what comes back.
+ */
 function visual(solution: Solution, t: Translate) {
   const scene = `${solution.key}.hero.scene`;
   switch (solution.key) {
     case "insurers":
-    case "brokers":
-    case "claimsTech":
-      return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} />;
-    case "tpas":
-      return <RoutingGlassScene data={t.raw(scene) as RoutingGlassData} />;
     case "warranty":
-      return <InvoiceGlassScene data={t.raw(scene) as InvoiceGlassData} />;
+      return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} />;
+    case "brokers":
+      return <OtusGlassScene data={t.raw(scene) as OtusGlassData} />;
+    case "tpas":
+      return <QueueGlassScene data={t.raw(scene) as QueueSceneData} />;
+    case "claimsTech":
+      return <ExchangeGlassScene data={t.raw(scene) as ExchangeGlassData} />;
   }
 }
 
-/** The glass scene under "one claim": the record, the flow between the parties, or one line on the benchmark. */
+/** The glass scene lower on the page: the record, the flow between the parties, routing by mandate, or a line on the benchmark. */
 function example(solution: Solution, t: Translate) {
   const scene = `${solution.key}.example.scene`;
   switch (solution.key) {
     case "insurers":
-    case "tpas":
     case "claimsTech":
       return <RecordGlassScene data={t.raw(scene) as RecordGlassData} />;
     case "brokers":
       return <FlowGlassScene data={t.raw(scene) as FlowGlassData} />;
+    case "tpas":
+      return <RoutingGlassScene data={t.raw(scene) as RoutingGlassData} />;
     case "warranty":
       return <LineBenchGlassScene data={t.raw(scene) as LineBenchGlassData} />;
   }
@@ -115,22 +127,16 @@ function example(solution: Solution, t: Translate) {
  */
 function sections(solution: Solution, t: Translate) {
   const key = solution.key;
-  const cards =
-    key === "insurers"
-      ? (t.raw(`${key}.solutions.items`) as { title: string; text: string; link: string }[]).map((item, index) => ({
-          title: item.title,
-          text: item.text,
-          icon: productIcons[products[index].key],
-          href: `/platform/${products[index].slug}`,
-          linkLabel: item.link,
-        }))
-      : (help[key] ?? []).map((product) => ({
-          title: t(`common.help.${product}.title`),
-          text: t(`common.help.${product}.text`),
-          icon: productIcons[product],
-          href: `/platform/${products.find((p) => p.key === product)!.slug}`,
-          linkLabel: t(`common.help.${product}.link`),
-        }));
+  const cards = (t.raw(`${key}.solutions.items`) as { title: string; text: string; link: string }[]).map((item, index) => {
+    const product = cardOrder[key][index];
+    return {
+      title: item.title,
+      text: item.text,
+      icon: productIcons[product],
+      href: `/platform/${products.find((p) => p.key === product)!.slug}`,
+      linkLabel: item.link,
+    };
+  });
   return (
     <>
       <SplitText
@@ -141,7 +147,7 @@ function sections(solution: Solution, t: Translate) {
       >
         <Points items={t.raw(`${key}.gains.items`) as Point[]} />
       </SplitText>
-      <FeatureCards heading={key === "insurers" ? t(`${key}.solutions.heading`) : t("common.helpHeading")} items={cards} tone="tint" />
+      <FeatureCards heading={t(`${key}.solutions.heading`)} columns={cards.length === 4 ? 4 : 3} items={cards} tone="tint" />
       <FigureSection heading={t(`${key}.example.heading`)} tone="white">
         {example(solution, t)}
       </FigureSection>
