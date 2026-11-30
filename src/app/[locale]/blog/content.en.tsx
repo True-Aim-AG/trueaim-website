@@ -1,11 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
-import { Eyebrow } from "@/components/brand/Eyebrow";
 import { ButtonLink } from "@/components/brand/Button";
-import { CARD, CARD_HOVER, PageHero, SECTION, SECTION_LILAC } from "@/components/content";
-import { AuthorCollage } from "@/components/products/scenes/HubHeroes";
-import { authors } from "@/data/authors";
+import { CARD, CARD_HOVER, section } from "@/components/content";
 import { localizedBlogPosts } from "@/lib/blog-posts";
 import type { Metadata } from "next";
 import { PageSeo } from "@/components/seo/PageSeo";
@@ -19,95 +16,57 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const ARTICLE = cn(CARD, CARD_HOVER, "block h-full p-8");
+const DATE = "mb-4 text-[12px] font-medium uppercase tracking-[0.14em] text-subtle";
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const posts = localizedBlogPosts(locale);
-  const featuredPost = posts.find((post) => post.featured);
-  const otherPosts = posts.filter((post) => !post.featured);
+  // The featured article leads and is two cards wide; the others follow, newest first.
+  const ordered = [...posts.filter((post) => post.featured), ...posts.filter((post) => !post.featured)];
 
   return (
     <>
       <PageSeo locale={locale} path="/blog" template="collection" />
 
-      <PageHero
-        eyebrow="Blog"
-        title="Insights and technical deep dives"
-        summary="Exploring AI, automation, regulation and the practical challenges of operating in regulated industries."
-        texture={{ name: "circ", position: "88% 78%" }}
-        visual={<AuthorCollage authors={authors.map(({ slug, name, image }) => ({ slug, name, image }))} />}
-      />
+      {/* A thin header: the title alone, then the articles three to a row. */}
+      <section className={cn(section(), "pt-14 md:pt-24")}>
+        <div className="mx-auto max-w-7xl">
+          <h1 className="font-display text-[34px] font-bold leading-[1.15] text-strong md:text-[46px]">The latest from True Aim</h1>
 
-      {/* Featured Post */}
-      {featuredPost && (
-        <section className={SECTION}>
-          <div className="max-w-4xl mx-auto">
-            <Eyebrow className="mb-6">Featured</Eyebrow>
+          <div className="mt-10 grid grid-cols-1 gap-[29px] md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+            {ordered.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className={cn(ARTICLE, post.featured && "md:col-span-2")}>
+                {/* The read time sits bottom left and the link bottom right on every card. */}
+                <article className="flex h-full flex-col">
+                  <p className={DATE}>{post.featured ? `Featured · ${post.displayDate}` : post.displayDate}</p>
+                  <h2
+                    className={cn(
+                      "font-display font-bold text-strong",
+                      post.featured ? "mb-4 text-2xl md:text-[28px] md:leading-[1.25]" : "mb-3 text-lg line-clamp-3",
+                    )}
+                  >
+                    {post.title}
+                  </h2>
 
-            <Link href={`/blog/${featuredPost.slug}`} className={ARTICLE}>
-              <article>
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-strong mb-4">
-                  {featuredPost.title}
-                </h2>
+                  <p className={cn("mb-6 leading-relaxed text-body", post.featured ? "max-w-[70ch] line-clamp-3" : "text-sm line-clamp-3")}>{post.excerpt}</p>
 
-                <p className="text-body leading-relaxed mb-6">
-                  {featuredPost.excerpt}
-                </p>
-
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-sm text-subtle">
-                    <Clock className="w-4 h-4" strokeWidth={1.5} />
-                    {featuredPost.readTime}
-                  </div>
-
-                  <span className="inline-flex items-center gap-2 text-link font-medium">
-                    Read Article
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                  </span>
-                </div>
-              </article>
-            </Link>
-          </div>
-        </section>
-      )}
-
-      {/* Other Posts */}
-      {otherPosts.length > 0 && (
-        <section className={SECTION_LILAC}>
-          <div className="max-w-4xl mx-auto">
-            <Eyebrow className="mb-6">All</Eyebrow>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {otherPosts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} className={ARTICLE}>
-                  {/* The read time sits bottom left and the link bottom right on every card. */}
-                  <article className="flex h-full flex-col">
-                    <h2 className="font-display text-lg font-bold text-strong mb-3 line-clamp-2">
-                      {post.title}
-                    </h2>
-
-                    <p className="text-sm text-body leading-relaxed mb-6 line-clamp-3">
-                      {post.excerpt}
-                    </p>
-
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex items-center gap-2 text-xs text-subtle">
-                        <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        {post.readTime}
-                      </div>
-                      <span className="inline-flex items-center gap-2 text-sm text-link font-medium">
-                        Read Article
-                        <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                      </span>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 text-xs text-subtle">
+                      <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      {post.readTime}
                     </div>
-                  </article>
-                </Link>
-              ))}
-            </div>
+                    <span className="inline-flex items-center gap-2 text-sm text-link font-medium">
+                      Read Article
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                    </span>
+                  </div>
+                </article>
+              </Link>
+            ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* Newsletter CTA */}
       <section data-theme="dark" className="bg-page-tint px-6 py-20 md:py-[120px]">

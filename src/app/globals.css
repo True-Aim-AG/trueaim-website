@@ -57,7 +57,8 @@
 [data-theme="dark"] {
   /* ----- Semantic aliases (dark band) ----- */
   --surface-page: var(--ta-primary-dark);
-  --surface-page-tint: var(--ta-gradient-dark);
+  /* one flat dark for every dark band and the footer, so two that meet show no seam */
+  --surface-page-tint: var(--ta-primary-dark);
   --surface-card: var(--ta-charcoal);
   --surface-card-accent: var(--ta-blue);
   --surface-dark: var(--ta-neutral-950);

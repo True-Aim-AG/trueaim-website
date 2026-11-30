@@ -3,8 +3,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { CARD, CARD_HOVER, PageHero, SECTION } from "@/components/content";
-import { PartnerOrbit } from "@/components/products/scenes/HubHeroes";
+import { CARD, CARD_HOVER, SECTION } from "@/components/content";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -16,6 +15,8 @@ type Partner = {
   width: number;
   height: number;
   translationKey?: string;
+  /** The logo's height in the quiet row under the heading, set so every logo covers about the same area. */
+  rowHeight: number;
 };
 
 const partners: Partner[] = [
@@ -25,6 +26,7 @@ const partners: Partner[] = [
     logo: "/partners/yarowa.png",
     width: 978,
     height: 273,
+    rowHeight: 24,
   },
   {
     slug: "innosuisse",
@@ -32,6 +34,7 @@ const partners: Partner[] = [
     logo: "/partners/innosuisse.webp",
     width: 720,
     height: 487,
+    rowHeight: 50,
   },
   {
     slug: "zhaw",
@@ -39,6 +42,7 @@ const partners: Partner[] = [
     logo: "/partners/zhaw-logo.png",
     width: 288,
     height: 302,
+    rowHeight: 44,
   },
   {
     slug: "nortonrosefulbright",
@@ -46,6 +50,7 @@ const partners: Partner[] = [
     logo: "/awards/norton-rose-fulbright.svg",
     width: 380,
     height: 42,
+    rowHeight: 15,
     translationKey: "nortonRoseFulbright",
   },
   {
@@ -54,6 +59,7 @@ const partners: Partner[] = [
     logo: "/partners/swiss-insurtech-hub.png",
     width: 376,
     height: 193,
+    rowHeight: 46,
     translationKey: "swissInsurtechHub",
   },
   {
@@ -62,6 +68,7 @@ const partners: Partner[] = [
     logo: "/awards/fif-portugal.png",
     width: 518,
     height: 231,
+    rowHeight: 38,
   },
 ];
 
@@ -78,28 +85,28 @@ export default async function PartnersHubPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("partners.hub");
-  const motion = await getTranslations("company.experience");
 
   return (
     <>
       <PageSeo locale={locale} path="/partners" template="collection" />
 
-      <PageHero
-        eyebrow={t("title")}
-        title={t("subtitle")}
-        summary={t("intro")}
-        texture={{ name: "circ", position: "72% 18%" }}
-        visual={
-          <PartnerOrbit
-            alt={t("heroAlt")}
-            logos={partners.map((p) => ({ name: p.name, src: p.logo, width: p.width, height: p.height }))}
-            pause={motion("pause")}
-            play={motion("play")}
-          />
-        }
-      />
+      {/* A centred header across the page, with the partners' logos as one quiet grey row. The cards below name each partner. */}
+      <section className="px-6 pt-14 md:pt-24">
+        <div className="mx-auto max-w-7xl text-center">
+          <p className="mb-5 font-body text-[14px] font-medium uppercase tracking-[0.16em] text-accent">{t("title")}</p>
+          <h1 className="mx-auto max-w-[22ch] font-display text-[34px] font-bold leading-[1.15] text-strong text-balance md:text-[46px]">{t("subtitle")}</h1>
+          <p className="mx-auto mt-6 max-w-[68ch] text-[18px] leading-[1.6] text-body md:text-[20px] md:leading-[1.5]">{t("intro")}</p>
+          <ul aria-hidden className="mt-12 flex flex-wrap items-center justify-center gap-x-14 gap-y-8 md:mt-16">
+            {partners.map((p) => (
+              <li key={p.slug}>
+                <Image src={p.logo} alt="" width={p.width} height={p.height} className="w-auto opacity-55 grayscale" style={{ height: p.rowHeight }} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <section className={SECTION}>
+      <section className={cn(SECTION, "pt-16 md:pt-24")}>
         <div className="mx-auto max-w-7xl">
           <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-6">
             {partners.map((p) => {
