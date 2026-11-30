@@ -139,6 +139,24 @@
   box-shadow: inset 0 0 0 1.5px rgba(81, 81, 219, 0.45);
 }
 
+/* the bar and, unseen, each whole question in the same place: the slot is as tall as the tallest bar.
+   The bar is fixed at the slot's head and grows downwards into the room kept for it, so its first line,
+   its send button and everything round it stay where they are while a long question wraps. */
+.barSlot {
+  display: grid;
+  align-items: start;
+}
+.barSlot > * {
+  grid-area: 1 / 1;
+}
+.ghost {
+  visibility: hidden;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
 /* the composer at the foot of the conversation: the glass material of the page (globals.css) */
 .bar {
   position: relative;
@@ -172,6 +190,9 @@
   position: relative;
   flex: 1;
   min-width: 0;
+  /* the first line sits where one centred line would: half of the 62-unit inner height less one line */
+  align-self: flex-start;
+  margin: calc((62 * var(--u) - 1.3 * var(--fs)) / 2) 0;
   font-size: var(--fs);
   line-height: 1.3;
   color: var(--main);
@@ -181,6 +202,10 @@
   left: 0;
   top: 0;
   white-space: nowrap;
+  /* a long placeholder ends in an ellipsis before the send button */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--muted);
 }
 /* keeps the bar's height while it is empty */
@@ -200,6 +225,7 @@
 .send {
   position: relative;
   flex: none;
+  align-self: flex-start;
   display: flex;
   align-items: center;
   justify-content: center;

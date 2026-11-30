@@ -192,17 +192,30 @@ export function OtusGlassScene({
                   </div>
                 ))}
               </div>
-              <div data-bar className={styles.bar}>
-                <span className={styles.field}>
-                  <span data-placeholder className={styles.placeholder}>
-                    {data.placeholder}
+              {/* The bar grows as a long question wraps. Each whole question sits unseen in the same place,
+                  so the room for the tallest bar is kept from the start and nothing below moves. */}
+              <div className={styles.barSlot}>
+                {items.map((item) => (
+                  <div key={item.id} aria-hidden className={cn(styles.bar, styles.ghost)}>
+                    <span className={styles.field}>
+                      {item.prompt}
+                      <i />
+                    </span>
+                    <span className={styles.send} />
+                  </div>
+                ))}
+                <div data-bar className={styles.bar}>
+                  <span className={styles.field}>
+                    <span data-placeholder className={styles.placeholder}>
+                      {data.placeholder}
+                    </span>
+                    <span data-typed />
+                    <i data-caret />
                   </span>
-                  <span data-typed />
-                  <i data-caret />
-                </span>
-                <span data-send className={styles.send}>
-                  <ArrowUp aria-hidden strokeWidth={2.2} />
-                </span>
+                  <span data-send className={styles.send}>
+                    <ArrowUp aria-hidden strokeWidth={2.2} />
+                  </span>
+                </div>
               </div>
               </div>
             </div>
