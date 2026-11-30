@@ -346,6 +346,9 @@ body::before {
   inset: 0;
   z-index: -1;
   background: var(--surface-ground);
+  /* For review: a soft shade at the window's edges, top, bottom and sides, so the ground reads as a room
+     with depth. It is fixed to the window, so it stays in place while the page scrolls under it. */
+  box-shadow: inset 0 0 clamp(90px, 14vw, 260px) clamp(10px, 2vw, 40px) color-mix(in oklab, var(--ta-primary-dark) 30%, transparent);
   pointer-events: none;
 }
 
