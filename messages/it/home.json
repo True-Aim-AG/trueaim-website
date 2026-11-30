@@ -4,73 +4,12 @@
       "title": "Liquidazioni più rapide, decisioni più intelligenti, costi più bassi",
       "summary": "Ogni sinistro valutato rispetto alla polizza, ogni fattura confrontata con i prezzi di riferimento, ogni rapporto danni preparato.\n\nEsiti precisi e spiegabili in pochi minuti.",
       "ctaDemo": "Prenota una demo",
-      "scene": {
-        "alt": "Un sinistro come lo vede il liquidatore: le voci raggruppate per esito, ciascuna con l’importo coperto, e l’indennizzo",
-        "title": "Sinistro danno da acqua",
-        "reference": "Sinistro 62850",
-        "columns": {
-          "description": "Descrizione",
-          "quantity": "Q.tà",
-          "claimed": "Richiesto",
-          "covered": "Coperto"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Coperto",
-            "total": "4.086,33",
-            "lines": [
-              {
-                "description": "Sostituzione pavimento",
-                "quantity": "18 × m²",
-                "claimed": "2.860,00",
-                "covered": "2.860,00"
-              },
-              {
-                "description": "Asciugatura",
-                "quantity": "3 × giorno",
-                "claimed": "540,00",
-                "covered": "540,00"
-              },
-              {
-                "description": "Intonaco e pittura",
-                "quantity": "2 × parete",
-                "claimed": "686,33",
-                "covered": "686,33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Escluso",
-            "total": "0,00",
-            "lines": [
-              {
-                "description": "Lavastoviglie, sostituzione",
-                "quantity": "1 × pezzo",
-                "claimed": "1.126,30",
-                "covered": "0,00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "In attesa di esame",
-            "total": "321,10",
-            "lines": [
-              {
-                "description": "Hotel",
-                "quantity": "4 × notte",
-                "claimed": "642,18",
-                "covered": "321,10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Franchigia",
-        "deductible": "150,00",
-        "payoutLabel": "Indennizzo",
-        "payout": "3.936,33"
+      "video": {
+        "alt": "Un filmato di due minuti della piattaforma True Aim al lavoro su un sinistro",
+        "play": "Riproduci il filmato",
+        "pause": "Metti in pausa il filmato",
+        "soundOn": "Attiva l'audio",
+        "soundOff": "Disattiva l'audio"
       }
     },
     "benefits": {

@@ -4,73 +4,12 @@
       "title": "Des sinistres réglés plus vite, des décisions plus éclairées, des coûts plus bas",
       "summary": "Chaque sinistre évalué au regard de la police, chaque facture comparée aux prix de référence, chaque rapport de dommages préparé.\n\nDes résultats précis et explicables en quelques minutes.",
       "ctaDemo": "Réserver une démo",
-      "scene": {
-        "alt": "Un sinistre tel que le gestionnaire le voit : les lignes groupées par résultat, chacune avec son montant couvert, et l’indemnisation",
-        "title": "Sinistre dégât des eaux",
-        "reference": "Sinistre 62850",
-        "columns": {
-          "description": "Désignation",
-          "quantity": "Qté",
-          "claimed": "Réclamé",
-          "covered": "Couvert"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Couvert",
-            "total": "4 086,33",
-            "lines": [
-              {
-                "description": "Remplacement du sol",
-                "quantity": "18 × m²",
-                "claimed": "2 860,00",
-                "covered": "2 860,00"
-              },
-              {
-                "description": "Séchage",
-                "quantity": "3 × jour",
-                "claimed": "540,00",
-                "covered": "540,00"
-              },
-              {
-                "description": "Plâtre et peinture",
-                "quantity": "2 × mur",
-                "claimed": "686,33",
-                "covered": "686,33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Exclu",
-            "total": "0,00",
-            "lines": [
-              {
-                "description": "Lave-vaisselle, remplacement",
-                "quantity": "1 × unité",
-                "claimed": "1 126,30",
-                "covered": "0,00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "À examiner",
-            "total": "321,10",
-            "lines": [
-              {
-                "description": "Hôtel",
-                "quantity": "4 × nuit",
-                "claimed": "642,18",
-                "covered": "321,10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Franchise",
-        "deductible": "150,00",
-        "payoutLabel": "Indemnisation",
-        "payout": "3 936,33"
+      "video": {
+        "alt": "Un film de deux minutes sur la plateforme True Aim au travail sur un sinistre",
+        "play": "Lire le film",
+        "pause": "Mettre le film en pause",
+        "soundOn": "Activer le son",
+        "soundOff": "Couper le son"
       }
     },
     "benefits": {

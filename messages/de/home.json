@@ -4,73 +4,12 @@
       "title": "Schnellere Schadenregulierung, klügere Entscheidungen, geringere Kosten",
       "summary": "Jeder Schaden anhand der Police geprüft, jede Rechnung mit Referenzpreisen abgeglichen, jeder Schadenbericht vorbereitet.\n\nPräzise, erklärbare Ergebnisse in Minuten.",
       "ctaDemo": "Demo buchen",
-      "scene": {
-        "alt": "Ein Schaden, wie der Sachbearbeiter ihn sieht: die Positionen nach Ergebnis gruppiert, jede mit ihrem gedeckten Betrag, und die Auszahlung",
-        "title": "Wasserschaden",
-        "reference": "Schaden 62850",
-        "columns": {
-          "description": "Beschreibung",
-          "quantity": "Menge",
-          "claimed": "Gefordert",
-          "covered": "Gedeckt"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Gedeckt",
-            "total": "4.086,33",
-            "lines": [
-              {
-                "description": "Boden ersetzen",
-                "quantity": "18 × m²",
-                "claimed": "2.860,00",
-                "covered": "2.860,00"
-              },
-              {
-                "description": "Trocknung",
-                "quantity": "3 × Tag",
-                "claimed": "540,00",
-                "covered": "540,00"
-              },
-              {
-                "description": "Verputzen und Streichen",
-                "quantity": "2 × Wand",
-                "claimed": "686,33",
-                "covered": "686,33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Ausgeschlossen",
-            "total": "0,00",
-            "lines": [
-              {
-                "description": "Geschirrspüler, Ersatz",
-                "quantity": "1 × Stück",
-                "claimed": "1.126,30",
-                "covered": "0,00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "Zur Prüfung zurückgestellt",
-            "total": "321,10",
-            "lines": [
-              {
-                "description": "Hotel",
-                "quantity": "4 × Nacht",
-                "claimed": "642,18",
-                "covered": "321,10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Selbstbeteiligung",
-        "deductible": "150,00",
-        "payoutLabel": "Auszahlung",
-        "payout": "3.936,33"
+      "video": {
+        "alt": "Zweiminütiger Film der True Aim Plattform bei der Bearbeitung eines Schadenfalls",
+        "play": "Film abspielen",
+        "pause": "Film anhalten",
+        "soundOn": "Ton einschalten",
+        "soundOff": "Ton ausschalten"
       }
     },
     "benefits": {

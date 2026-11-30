@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
-  ClaimScene,
   CoverageGlassScene,
   DamageGlassScene,
   FlowGlassScene,
@@ -81,31 +80,6 @@ describe("OtusPrompts", () => {
 });
 
 describe("Product scenes", () => {
-  it("renders the claim scene as one image with its lines and payout", () => {
-    const html = renderToStaticMarkup(
-      <ClaimScene
-        data={{
-          alt: "A claim",
-          title: "Water damage claim",
-          reference: "Claim 1",
-          columns: { description: "Description", quantity: "Qty", claimed: "Claimed", covered: "Covered" },
-          groups: [
-            { kind: "approved", label: "Covered", total: "10", lines: [{ description: "Floor", quantity: "1", claimed: "10", covered: "10" }] },
-            { kind: "denied", label: "Excluded", total: "0", lines: [{ description: "Dishwasher", quantity: "1", claimed: "5", covered: "0" }] },
-          ],
-          deductibleLabel: "Deductible",
-          deductible: "1",
-          payoutLabel: "Payout",
-          payout: "9",
-        }}
-      />,
-    );
-    expect(html).toContain('role="img"');
-    expect(html).toContain('aria-label="A claim"');
-    expect(html).toContain("Dishwasher");
-    expect(html).toContain("Payout");
-  });
-
   it("renders the coverage hero as one image, each line linked to its clause, with a pause control", () => {
     const html = renderToStaticMarkup(
       <CoverageGlassScene

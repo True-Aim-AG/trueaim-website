@@ -4,73 +4,12 @@
       "title": "Faster claims, smarter decisions, lower costs",
       "summary": "Every claim assessed against the policy, every invoice benchmarked, every damage report prepared.\n\nAccurate, explainable outcomes in minutes.",
       "ctaDemo": "Book a demo",
-      "scene": {
-        "alt": "A claim as the adjuster sees it: the lines grouped by outcome, each with its covered amount, and the payout",
-        "title": "Water damage claim",
-        "reference": "Claim 62850",
-        "columns": {
-          "description": "Description",
-          "quantity": "Qty",
-          "claimed": "Claimed",
-          "covered": "Covered"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Covered",
-            "total": "4'086.33",
-            "lines": [
-              {
-                "description": "Replace floor",
-                "quantity": "18 × m²",
-                "claimed": "2'860.00",
-                "covered": "2'860.00"
-              },
-              {
-                "description": "Drying",
-                "quantity": "3 × day",
-                "claimed": "540.00",
-                "covered": "540.00"
-              },
-              {
-                "description": "Plaster and paint",
-                "quantity": "2 × wall",
-                "claimed": "686.33",
-                "covered": "686.33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Excluded",
-            "total": "0.00",
-            "lines": [
-              {
-                "description": "Dishwasher, replacement",
-                "quantity": "1 × unit",
-                "claimed": "1'126.30",
-                "covered": "0.00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "Set aside for review",
-            "total": "321.10",
-            "lines": [
-              {
-                "description": "Hotel",
-                "quantity": "4 × night",
-                "claimed": "642.18",
-                "covered": "321.10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Deductible",
-        "deductible": "150.00",
-        "payoutLabel": "Payout",
-        "payout": "3'936.33"
+      "video": {
+        "alt": "A two-minute film of the True Aim platform at work on a claim",
+        "play": "Play the film",
+        "pause": "Pause the film",
+        "soundOn": "Turn sound on",
+        "soundOff": "Turn sound off"
       }
     },
     "benefits": {

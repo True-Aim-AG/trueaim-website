@@ -5,14 +5,14 @@ import {
   Awards,
   CtaBand,
   LogoMarquee,
-  PageHero,
   RelatedLinks,
   SplitText,
+  VideoHero,
   VisionSection,
+  type VideoHeroLabels,
   type Award,
 } from "@/components/content";
 import {
-  ClaimScene,
   CoverageGlassScene,
   DamageGlassScene,
   DataRecordStill,
@@ -20,7 +20,6 @@ import {
   OtusGlassScene,
   ProductRail,
   productIcons,
-  type ClaimSceneData,
   type CoverageGlassData,
   type DamageGlassData,
   type DataRecordStillData,
@@ -87,12 +86,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <PageSeo locale={locale} path="/" template="home" />
-      <PageHero
+      <VideoHero
         title={t("hero.title")}
         summary={t("hero.summary")}
-        buttons={[{ label: t("hero.ctaDemo"), href: "/contact" }]}
-        texture={{ name: "glass" }}
-        visual={<ClaimScene data={t.raw("hero.scene") as ClaimSceneData} hero />}
+        button={{ label: t("hero.ctaDemo"), href: "/contact" }}
+        labels={t.raw("hero.video") as VideoHeroLabels}
+        desktop={{ film: "/media/home/demo-film.mp4", poster: "/media/home/demo-poster.webp", width: 1920, height: 1080 }}
+        phone={{ film: "/media/home/demo-film-phone.mp4", poster: "/media/home/demo-poster-phone.webp", width: 1280, height: 720 }}
+        captions="/media/home/demo-captions.en.vtt"
       />
       <ProductRail
         heading={t("benefits.heading")}
