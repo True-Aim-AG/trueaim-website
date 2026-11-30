@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { CARD, CARD_HOVER, SECTION } from "@/components/content";
+import { CARD, CARD_HOVER, SECTION, TextureBackdrop } from "@/components/content";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -91,8 +91,10 @@ export default async function PartnersHubPage({
       <PageSeo locale={locale} path="/partners" template="collection" />
 
       {/* A centred header across the page, with the partners' logos as one quiet grey row. The cards below name each partner. */}
-      <section className="px-6 pt-14 md:pt-24">
-        <div className="mx-auto max-w-7xl text-center">
+      <section className="relative overflow-hidden px-6 pb-14 pt-14 md:pb-20 md:pt-24">
+        {/* The glass texture and crop of the Data Extraction hero. */}
+        <TextureBackdrop texture={{ name: "glass", position: "72% 18%" }} />
+        <div className="relative mx-auto max-w-7xl text-center">
           <h1 className="mx-auto max-w-[22ch] font-display text-[34px] font-bold leading-[1.15] text-strong text-balance md:text-[46px]">{t("subtitle")}</h1>
           <p className="mx-auto mt-6 max-w-[68ch] text-[18px] leading-[1.6] text-body md:text-[20px] md:leading-[1.5]">{t("intro")}</p>
           <ul aria-hidden className="mt-12 flex flex-wrap items-center justify-center gap-x-14 gap-y-8 md:mt-16">
