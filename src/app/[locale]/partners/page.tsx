@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CARD, CARD_HOVER, PageHero, SECTION } from "@/components/content";
-import { PartnersGlassScene } from "@/components/products/scenes/HubGlassScenes";
+import { PartnerOrbit } from "@/components/products/scenes/HubHeroes";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -78,6 +78,7 @@ export default async function PartnersHubPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("partners.hub");
+  const motion = await getTranslations("company.experience");
 
   return (
     <>
@@ -88,12 +89,12 @@ export default async function PartnersHubPage({
         title={t("subtitle")}
         summary={t("intro")}
         texture={{ name: "circ", position: "72% 18%" }}
-        visualWidth={620}
         visual={
-          <PartnersGlassScene
+          <PartnerOrbit
             alt={t("heroAlt")}
-            home={{ name: "True Aim", src: "/brand/logo/logo-horizontal-dark.svg", width: 300, height: 72 }}
-            partners={partners.map((p) => ({ name: p.name, src: p.logo, width: p.width, height: p.height }))}
+            logos={partners.map((p) => ({ name: p.name, src: p.logo, width: p.width, height: p.height }))}
+            pause={motion("pause")}
+            play={motion("play")}
           />
         }
       />

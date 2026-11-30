@@ -11,7 +11,7 @@ const team = ["reuben", "frederic", "rolf", "arnaud", "alin", "kai", "henrique"]
 const teamMeta: Record<(typeof team)[number], { image?: string; linkedin?: string }> = {
   reuben: { image: "/team/reuben-john.webp", linkedin: "https://www.linkedin.com/in/reubenj/" },
   frederic: { image: "/team/frederic-brunner.webp", linkedin: "https://www.linkedin.com/in/frdbrunner/" },
-  rolf: { image: "/team/rolf-schafroth.webp" },
+  rolf: { image: "/team/rolf-schafroth.webp", linkedin: "https://www.linkedin.com/in/rolfschafroth/" },
   alin: { image: "/team/alin-koppandi.webp", linkedin: "https://www.linkedin.com/in/alinkoppandi/" },
   kai: { image: "/team/kai-praschma.webp", linkedin: "https://www.linkedin.com/in/kai-praschma/" },
   henrique: { image: "/team/henrique-ferreira.webp", linkedin: "https://www.linkedin.com/in/henriquemf213" },
@@ -20,10 +20,10 @@ const teamMeta: Record<(typeof team)[number], { image?: string; linkedin?: strin
 
 type Adviser = "claudio" | "ivo" | "christoph" | "maxence" | "dave" | "kevin" | "eric" | "dandolo" | "lukas";
 
-// Two subsections on the four-column grid: Insurance has five members, Technology and Growth has four.
-const adviserGroups: { key: "insurance" | "techGrowth"; members: Adviser[] }[] = [
-  { key: "insurance", members: ["claudio", "ivo", "christoph", "maxence", "dave"] },
-  { key: "techGrowth", members: ["kevin", "eric", "dandolo", "lukas"] },
+// Two subsections, each in rows: Insurance is three over two with the lower two centred, Technology and Growth is one row of four.
+const adviserGroups: { key: "insurance" | "techGrowth"; rows: Adviser[][] }[] = [
+  { key: "insurance", rows: [["claudio", "ivo", "christoph"], ["maxence", "dave"]] },
+  { key: "techGrowth", rows: [["kevin", "eric", "dandolo", "lukas"]] },
 ];
 
 const adviserMeta: Record<Adviser, { image?: string; linkedin?: string }> = {
@@ -129,7 +129,9 @@ const PERSON = cn(CARD, "flex h-full flex-col gap-2.5 p-7");
 const ROLE = "whitespace-pre-line text-[12px] font-medium uppercase tracking-[0.1em] text-accent";
 const NAME = "font-display text-[20px] font-semibold leading-[1.3] text-strong";
 const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
-const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
+const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2";
+// A row of advisers by its length; a row of two stands centred under a row of three.
+const ADVISER_ROW: Record<number, string> = { 4: "lg:grid-cols-4", 3: "lg:grid-cols-3", 2: "lg:mx-auto lg:w-2/3" };
 const GROUP_HEADING = "mb-6 font-display text-[22px] font-semibold leading-[1.3] text-strong";
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -216,8 +218,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {adviserGroups.map((group, index) => (
             <div key={group.key} className={cn(index > 0 && "mt-14")}>
               <h3 className={GROUP_HEADING}>{t(`advisers.groups.${group.key}`)}</h3>
-              <ul className={ADVISER_GRID}>
-                {group.members.map((key) => {
+              {group.rows.map((row, rowIndex) => (
+              <ul key={row[0]} className={cn(ADVISER_GRID, ADVISER_ROW[row.length], rowIndex > 0 && "mt-[29px]")}>
+                {row.map((key) => {
                   const name = t(`advisers.members.${key}.name`);
                   const meta = adviserMeta[key];
                   return (
@@ -241,6 +244,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   );
                 })}
               </ul>
+              ))}
             </div>
           ))}
 

@@ -4,8 +4,8 @@ import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { ButtonLink } from "@/components/brand/Button";
 import { CARD, CARD_HOVER, PageHero, SECTION, SECTION_LILAC } from "@/components/content";
-import { BlogGlassScene } from "@/components/products/scenes/HubGlassScenes";
-import { findAuthor } from "@/data/authors";
+import { AuthorCollage } from "@/components/products/scenes/HubHeroes";
+import { authors } from "@/data/authors";
 import { localizedBlogPosts } from "@/lib/blog-posts";
 import type { Metadata } from "next";
 import { PageSeo } from "@/components/seo/PageSeo";
@@ -36,16 +36,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         title="Analyses et approfondissements techniques"
         summary="IA, automatisation, réglementation et les défis pratiques du travail dans les secteurs réglementés."
         texture={{ name: "circ", position: "88% 78%" }}
-        visualWidth={620}
-        visual={
-          <BlogGlassScene
-            alt="Les trois derniers articles de True Aim, chacun avec son sujet, son titre et son auteur."
-            posts={posts.slice(0, 3).map((post) => {
-              const author = post.author ? findAuthor(post.author) : undefined;
-              return { title: post.title, category: post.category, date: post.displayDate, readTime: post.readTime, author: author && { name: author.name, image: author.image } };
-            })}
-          />
-        }
+        visual={<AuthorCollage authors={authors.map(({ slug, name, image }) => ({ slug, name, image }))} />}
       />
 
       {/* Featured Post */}
