@@ -37,7 +37,7 @@
         "title": "Sinistres IARD, réglés plus vite",
         "summary": "True Aim est conçu pour vos équipes sinistres. Chaque sinistre est évalué au regard des conditions de la police, chaque facture comparée aux prix de référence et chaque rapport de dommages préparé, chacun pour le bon montant. Vos gestionnaires gardent la décision finale et récupèrent les heures autrefois perdues à lire, ressaisir et relancer.",
         "scene": {
-          "alt": "Un sinistre tel que le gestionnaire le voit : chaque ligne groupée par résultat avec son montant couvert, et l’indemnisation",
+          "alt": "Un sinistre dégât des eaux vérifié ligne par ligne : chaque ligne est reliée à la clause de la police sur laquelle elle repose, l’indemnisation est calculée et le gestionnaire prend la décision finale",
           "title": "Sinistre dégât des eaux",
           "reference": "Sinistre 62850",
           "columns": {
@@ -50,13 +50,25 @@
             {
               "kind": "approved",
               "label": "Couvert",
-              "total": "2 860,00",
+              "total": "4 086,33",
               "lines": [
                 {
                   "description": "Remplacement du sol",
                   "quantity": "18 × m²",
                   "claimed": "2 860,00",
                   "covered": "2 860,00"
+                },
+                {
+                  "description": "Séchage",
+                  "quantity": "3 × jour",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Plâtre et peinture",
+                  "quantity": "2 × mur",
+                  "claimed": "686,33",
+                  "covered": "686,33"
                 }
               ]
             },
@@ -90,37 +102,124 @@
           "deductibleLabel": "Franchise",
           "deductible": "150,00",
           "payoutLabel": "Indemnisation",
-          "payout": "2 710,00"
+          "payout": "3 936,33",
+          "policyLabel": "Police",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Les dégâts d’eau soudains au bâtiment sont couverts."
+            },
+            {
+              "ref": "4.2",
+              "text": "Les appareils ménagers sont exclus."
+            },
+            {
+              "ref": "5.4",
+              "text": "Les frais d’hôtel sont plafonnés à la moitié, en attente d’examen."
+            }
+          ],
+          "adjuster": {
+            "label": "Votre gestionnaire",
+            "action": "Valider l’indemnisation"
+          },
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
-      "benefits": {
-        "heading": "Ce que cela change pour votre équipe",
+      "problems": {
+        "heading": "Là où les équipes sinistres perdent du temps",
         "items": [
           {
-            "title": "Du temps rendu aux gestionnaires",
-            "text": "Lire, ressaisir et relancer ne remplissent plus leur journée."
+            "title": "Des documents dans tous les formats",
+            "text": "Déclarations, factures, devis et photos arrivent par e-mail, portail et courrier. Les gestionnaires les lisent page par page et ressaisissent les données."
           },
           {
-            "title": "Des décisions cohérentes",
-            "text": "Les mêmes faits mènent à la même réponse, quelle que soit la personne qui examine le sinistre."
+            "title": "Une couverture vérifiée à la main",
+            "text": "Chaque ligne est comparée aux conditions de la police de mémoire ou par recherche. Deux gestionnaires peuvent donc conclure différemment sur les mêmes faits."
           },
           {
-            "title": "Des coûts que vous pouvez expliquer",
-            "text": "Chaque montant porte son motif, prêt pour l’audit."
+            "title": "Des factures difficiles à contester",
+            "text": "Sans prix de référence, il est difficile de savoir si le prix d’un réparateur est dans la norme, et un prix trop élevé passe facilement inaperçu."
           },
           {
-            "title": "Des provisions estimées plus tôt",
-            "text": "Une estimation des dommages et un montant de provision dès la déclaration de sinistre."
-          },
-          {
-            "title": "Moins d’appels de suivi",
-            "text": "Les clients voient l’avancement de leur sinistre et ont moins de raisons d’appeler."
-          },
-          {
-            "title": "Chaque facture contrôlée",
-            "text": "Chaque facture et chaque devis sont confrontés à vos prix de référence."
+            "title": "Des décisions difficiles à reconstituer",
+            "text": "Quand un client, un auditeur ou une autorité demande pourquoi, la réponse est dispersée entre e-mails, notes et systèmes."
           }
         ]
+      },
+      "products": {
+        "heading": "Les produits adaptés à votre processus sinistres",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "À la réception. Chaque document du sinistre est lu et transformé en données structurées, chaque valeur étant reliée à son emplacement dans la source.",
+            "link": "Découvrir Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "À l’évaluation. Chaque ligne est vérifiée au regard des conditions de votre police et de vos règles, avec la clause, le motif et le montant.",
+            "link": "Découvrir Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Au contrôle des coûts. Chaque ligne de facture est comparée à des prix de référence par corps de métier et par région, et les lignes au-dessus de la fourchette sont signalées.",
+            "link": "Découvrir Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "À l’évaluation des dommages. Photos et documents deviennent un devis chiffré et une étendue des travaux que votre gestionnaire vérifie.",
+            "link": "Découvrir AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "À chaque étape. Un assistant pour chaque gestionnaire, qui résume un sinistre, rédige des e-mails et aide à organiser la journée. Il n’a aucun pouvoir de décision.",
+            "link": "Découvrir Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un dégât d’eau, étape par étape",
+        "items": [
+          {
+            "title": "Le sinistre arrive",
+            "text": "Les documents du client sont lus dès leur arrivée. Un document ou une information manquante est demandé aussitôt."
+          },
+          {
+            "title": "Chaque ligne est vérifiée",
+            "text": "Le devis de réparation est confronté à la police. Le sol est couvert, le lave-vaisselle est exclu selon la clause 4.2 et l’hôtel est mis de côté pour examen."
+          },
+          {
+            "title": "Le montant est calculé",
+            "text": "La franchise, les limites et les plafonds sont appliqués, et l’indemnisation est présentée avec son calcul complet."
+          },
+          {
+            "title": "Votre gestionnaire décide",
+            "text": "Le gestionnaire examine la recommandation, modifie une ligne en indiquant le motif et valide l’indemnisation. Chaque étape reste dans la piste d’audit."
+          }
+        ]
+      },
+      "trust": {
+        "heading": "Sécurité et intégration",
+        "paragraphs": [
+          "True Aim travaille aux côtés des systèmes que votre équipe sinistres utilise déjà. Chaque action, d’une personne ou de l’IA, est enregistrée avec son heure et sa source."
+        ],
+        "items": [
+          {
+            "title": "Sécurité certifiée",
+            "text": "Certifié ISO/IEC 27001:2022. Notre rapport SOC 2 Type II est disponible sous NDA."
+          },
+          {
+            "title": "Hébergement en Suisse",
+            "text": "L’hébergement et l’inférence IA restent en Suisse, dans l’EEE ou au Royaume-Uni."
+          },
+          {
+            "title": "Vos systèmes restent",
+            "text": "Les documents arrivent par n’importe quel canal ou directement depuis vos systèmes de gestion des sinistres et de gestion documentaire."
+          }
+        ],
+        "link": "Voir le Trust Center",
+        "imageAlt": "Un bouclier portant le symbole True Aim"
       },
       "faq": [
         {
@@ -132,12 +231,12 @@
           "answer": "Vos gestionnaires. True Aim prépare une recommandation avec son raisonnement complet, et une personne la confirme. L’automatisation complète ne s’applique que là où vous et votre autorité de contrôle l’autorisez."
         },
         {
-          "question": "Devons-nous remplacer notre système de gestion des sinistres ?",
-          "answer": "Non. True Aim se place au-dessus du système de gestion des sinistres ou de l’ERP que vous utilisez déjà, y lit chaque sinistre et y réinjecte ses résultats."
+          "question": "Nos gestionnaires peuvent-ils modifier une recommandation ?",
+          "answer": "Oui. Un gestionnaire peut faire passer une ligne de couverte à non couverte, ajouter une ligne ou accorder un geste commercial. Chaque modification exige un motif, et les totaux sont recalculés aussitôt."
         },
         {
-          "question": "Comment True Aim est-il facturé ?",
-          "answer": "Par résultat, pas par utilisateur. Vous payez chaque sinistre réglé, chaque facture comparée aux prix de référence ou chaque rapport de dommages établi, de sorte que les coûts n’augmentent qu’avec la valeur que vous recevez."
+          "question": "Pouvons-nous définir nos propres règles et seuils ?",
+          "answer": "Oui. Les vérifications reposent sur les conditions de votre police et sur vos règles métier. Votre équipe fixe les seuils, par exemple l’écart au-dessus du prix de référence à partir duquel un prix est signalé."
         }
       ]
     },

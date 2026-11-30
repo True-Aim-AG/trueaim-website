@@ -37,7 +37,7 @@
         "title": "P&C claims, settled faster",
         "summary": "True Aim is built for your claims teams. Every claim is assessed against the policy wording, every invoice is benchmarked and every damage report is prepared, each for the right amount. Your adjusters keep the final decision and regain the hours once lost to reading, re-keying and chasing.",
         "scene": {
-          "alt": "A claim as the adjuster sees it: each line grouped by outcome with its covered amount, and the payout",
+          "alt": "A water damage claim checked line by line: each line is linked to the policy clause it rests on, the payout is calculated, and the adjuster makes the final decision",
           "title": "Water damage claim",
           "reference": "Claim 62850",
           "columns": {
@@ -50,13 +50,25 @@
             {
               "kind": "approved",
               "label": "Covered",
-              "total": "2'860.00",
+              "total": "4'086.33",
               "lines": [
                 {
                   "description": "Replace floor",
                   "quantity": "18 × m²",
                   "claimed": "2'860.00",
                   "covered": "2'860.00"
+                },
+                {
+                  "description": "Drying",
+                  "quantity": "3 × day",
+                  "claimed": "540.00",
+                  "covered": "540.00"
+                },
+                {
+                  "description": "Plaster and paint",
+                  "quantity": "2 × wall",
+                  "claimed": "686.33",
+                  "covered": "686.33"
                 }
               ]
             },
@@ -90,37 +102,124 @@
           "deductibleLabel": "Deductible",
           "deductible": "150.00",
           "payoutLabel": "Payout",
-          "payout": "2'710.00"
+          "payout": "3'936.33",
+          "policyLabel": "Policy",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Sudden water damage to the building is covered."
+            },
+            {
+              "ref": "4.2",
+              "text": "Household appliances are excluded."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotel costs are capped at half, pending review."
+            }
+          ],
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Approve payout"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
-      "benefits": {
-        "heading": "What this means for your team",
+      "problems": {
+        "heading": "Where claims teams lose time",
         "items": [
           {
-            "title": "Time back for adjusters",
-            "text": "Reading, re-keying and chasing no longer fill their day."
+            "title": "Documents in every format",
+            "text": "Claim forms, invoices, estimates and photographs arrive by email, portal and post. Adjusters read them page by page and re-key the details."
           },
           {
-            "title": "Consistent decisions",
-            "text": "The same facts lead to the same answer, whoever reviews the claim."
+            "title": "Coverage checked by hand",
+            "text": "Each line is compared with the policy wording from memory or by search, so two adjusters can reach different answers on the same facts."
           },
           {
-            "title": "Costs you can explain",
-            "text": "Every amount carries its reason, ready for audit."
+            "title": "Invoices hard to challenge",
+            "text": "Without a benchmark it is difficult to tell whether a repairer's price is in range, and a high price is easy to miss."
           },
           {
-            "title": "Earlier reserve estimates",
-            "text": "A damage estimate and a reserve figure from first notification."
-          },
-          {
-            "title": "Fewer status calls",
-            "text": "Customers see their claim progress, so they have less reason to call."
-          },
-          {
-            "title": "Every invoice checked",
-            "text": "Each invoice and quote is tested against your benchmark."
+            "title": "Decisions hard to reconstruct",
+            "text": "When a customer, an auditor or a regulator asks why, the answer is spread across emails, notes and systems."
           }
         ]
+      },
+      "products": {
+        "heading": "The products that fit your claims workflow",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "At intake. Every document on the claim is read and turned into structured data, with each value linked to its place in the source.",
+            "link": "Explore Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "At assessment. Each line is checked against your policy wording and rules, with the clause, the reason and the amount shown.",
+            "link": "Explore Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "At cost control. Each invoice line is compared with a benchmark by trade and region, and lines above the range are marked.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "At damage assessment. Photographs and documents become a priced estimate and a scope of work for your adjuster to review.",
+            "link": "Explore AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "At every step. An assistant for each adjuster that summarises a claim, drafts emails and helps plan the day. It has no decision rights.",
+            "link": "Meet Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "One water damage claim, step by step",
+        "items": [
+          {
+            "title": "The claim arrives",
+            "text": "The customer's documents are read as they come in. A missing document or detail is requested at once."
+          },
+          {
+            "title": "Each line is checked",
+            "text": "The repair estimate is tested against the policy. The floor is covered, the dishwasher is excluded under clause 4.2 and the hotel is set aside for review."
+          },
+          {
+            "title": "The amount is calculated",
+            "text": "The deductible, limits and caps are applied, and the payout is shown with its full calculation."
+          },
+          {
+            "title": "Your adjuster decides",
+            "text": "The adjuster reviews the recommendation, changes any line with a reason and approves the payout. Every step is kept in the audit trail."
+          }
+        ]
+      },
+      "trust": {
+        "heading": "Security and integration",
+        "paragraphs": [
+          "True Aim works alongside the systems your claims team already uses. Every action, by a person or by the AI, is recorded with its time and its source."
+        ],
+        "items": [
+          {
+            "title": "Certified security",
+            "text": "ISO/IEC 27001:2022 certified. Our SOC 2 Type II report is available under NDA."
+          },
+          {
+            "title": "Swiss hosting",
+            "text": "Hosting and AI inference stay in Switzerland, the EEA or the UK."
+          },
+          {
+            "title": "Your systems stay",
+            "text": "Documents arrive from any channel or straight from your claims and document systems."
+          }
+        ],
+        "link": "Visit the Trust Centre",
+        "imageAlt": "A shield with the True Aim symbol"
       },
       "faq": [
         {
@@ -132,12 +231,12 @@
           "answer": "Your adjusters. True Aim prepares a recommendation with its full reasoning, and a person confirms it. Full automation runs only where you and your regulator permit it."
         },
         {
-          "question": "Do we have to replace our claims system?",
-          "answer": "No. True Aim sits above the claims or ERP system you already run, reads each claim from it and writes its results back."
+          "question": "Can our adjusters change a recommendation?",
+          "answer": "Yes. An adjuster can switch any line between covered and not covered, add a line or grant goodwill. Each change needs a reason, and the totals update at once."
         },
         {
-          "question": "How is True Aim priced?",
-          "answer": "Per outcome, not per seat. You pay for each settled claim, benchmarked invoice or completed damage report, so costs rise only with the value you receive."
+          "question": "Can we set our own rules and thresholds?",
+          "answer": "Yes. The checks run on your policy wording and your business rules. Your team sets the thresholds, such as how far above the benchmark a price must be before it is marked."
         }
       ]
     },

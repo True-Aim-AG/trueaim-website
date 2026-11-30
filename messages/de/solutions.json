@@ -37,7 +37,7 @@
         "title": "Sach-, Kfz- und Haftpflichtschäden, schneller reguliert",
         "summary": "True Aim ist für Ihre Schadenteams gebaut. Jeder Schaden wird anhand der Versicherungsbedingungen geprüft, jede Rechnung mit Referenzpreisen abgeglichen und jeder Schadenbericht vorbereitet, jeweils in der richtigen Höhe. Ihre Sachbearbeiter behalten die endgültige Entscheidung und gewinnen die Stunden zurück, die bisher für Lesen, Neueingabe und Nachfassen verloren gingen.",
         "scene": {
-          "alt": "Ein Schaden, wie der Sachbearbeiter ihn sieht: jede Position nach Ergebnis gruppiert mit ihrem gedeckten Betrag, und die Auszahlung",
+          "alt": "Ein Wasserschaden, Position für Position geprüft: Jede Position ist mit der Klausel der Police verknüpft, auf der sie beruht, die Auszahlung wird berechnet, und der Sachbearbeiter trifft die endgültige Entscheidung",
           "title": "Wasserschaden",
           "reference": "Schaden 62850",
           "columns": {
@@ -50,13 +50,25 @@
             {
               "kind": "approved",
               "label": "Gedeckt",
-              "total": "2.860,00",
+              "total": "4.086,33",
               "lines": [
                 {
                   "description": "Boden ersetzen",
                   "quantity": "18 × m²",
                   "claimed": "2.860,00",
                   "covered": "2.860,00"
+                },
+                {
+                  "description": "Trocknung",
+                  "quantity": "3 × Tag",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Verputzen und Streichen",
+                  "quantity": "2 × Wand",
+                  "claimed": "686,33",
+                  "covered": "686,33"
                 }
               ]
             },
@@ -90,37 +102,124 @@
           "deductibleLabel": "Selbstbeteiligung",
           "deductible": "150,00",
           "payoutLabel": "Auszahlung",
-          "payout": "2.710,00"
+          "payout": "3.936,33",
+          "policyLabel": "Police",
+          "clauseWord": "Klausel",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Plötzlicher Wasserschaden am Gebäude ist gedeckt."
+            },
+            {
+              "ref": "4.2",
+              "text": "Haushaltsgeräte sind ausgeschlossen."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotelkosten sind bis zur Prüfung auf die Hälfte begrenzt."
+            }
+          ],
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Auszahlung freigeben"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
-      "benefits": {
-        "heading": "Was das für Ihr Team bedeutet",
+      "problems": {
+        "heading": "Wo Schadenteams Zeit verlieren",
         "items": [
           {
-            "title": "Zeit zurück für Sachbearbeiter",
-            "text": "Lesen, Neueingabe und Nachfassen füllen nicht länger ihren Tag."
+            "title": "Dokumente in jedem Format",
+            "text": "Schadenmeldungen, Rechnungen, Kostenvoranschläge und Fotos kommen per E-Mail, Portal und Post. Sachbearbeiter lesen sie Seite für Seite und geben die Angaben neu ein."
           },
           {
-            "title": "Konsistente Entscheidungen",
-            "text": "Dieselben Fakten führen zur selben Antwort, wer auch immer den Schaden prüft."
+            "title": "Deckung von Hand geprüft",
+            "text": "Jede Position wird aus dem Gedächtnis oder per Suche mit den Versicherungsbedingungen verglichen. So kommen zwei Sachbearbeiter bei gleichen Fakten zu verschiedenen Ergebnissen."
           },
           {
-            "title": "Kosten, die Sie erklären können",
-            "text": "Jeder Betrag trägt seine Begründung, bereit für die Prüfung."
+            "title": "Rechnungen schwer zu hinterfragen",
+            "text": "Ohne Referenzpreise ist kaum zu erkennen, ob der Preis eines Handwerkers im üblichen Rahmen liegt. Ein zu hoher Preis wird leicht übersehen."
           },
           {
-            "title": "Frühere Reserveschätzungen",
-            "text": "Eine Schadenschätzung und ein Reservewert schon bei der Schadenmeldung."
-          },
-          {
-            "title": "Weniger Statusanrufe",
-            "text": "Kunden sehen den Fortschritt ihres Schadens und haben weniger Grund anzurufen."
-          },
-          {
-            "title": "Jede Rechnung geprüft",
-            "text": "Jede Rechnung und jedes Angebot wird anhand Ihrer Referenzpreise geprüft."
+            "title": "Entscheidungen schwer nachzuvollziehen",
+            "text": "Fragt ein Kunde, ein Prüfer oder die Aufsicht nach dem Grund, liegt die Antwort verteilt in E-Mails, Notizen und Systemen."
           }
         ]
+      },
+      "products": {
+        "heading": "Die Produkte für Ihren Schadenprozess",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "Bei der Erfassung. Jedes Dokument zum Schaden wird gelesen und in strukturierte Daten überführt. Jeder Wert ist mit seiner Stelle in der Quelle verknüpft.",
+            "link": "Data Extraction entdecken"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Bei der Prüfung. Jede Position wird anhand Ihrer Versicherungsbedingungen und Regeln geprüft, mit Klausel, Begründung und Betrag.",
+            "link": "Automated Coverage Check entdecken"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Bei der Kostenkontrolle. Jede Rechnungsposition wird mit Referenzpreisen nach Gewerk und Region verglichen. Positionen über dem Rahmen werden markiert.",
+            "link": "Invoice Benchmarking entdecken"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Bei der Schadenbewertung. Fotos und Dokumente werden zu einem Kostenvoranschlag und einem Reparaturumfang, die Ihr Sachbearbeiter prüft.",
+            "link": "AI Damage Assessment & Reporting entdecken"
+          },
+          {
+            "title": "Otus",
+            "text": "In jedem Schritt. Ein Assistent für jeden Sachbearbeiter, der einen Schaden zusammenfasst, E-Mails entwirft und den Tag planen hilft. Er hat keine Entscheidungsrechte.",
+            "link": "Otus kennenlernen"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Ein Wasserschaden, Schritt für Schritt",
+        "items": [
+          {
+            "title": "Der Schaden geht ein",
+            "text": "Die Dokumente des Kunden werden beim Eingang gelesen. Fehlt ein Dokument oder eine Angabe, wird sofort nachgefragt."
+          },
+          {
+            "title": "Jede Position wird geprüft",
+            "text": "Der Kostenvoranschlag wird anhand der Police geprüft. Der Boden ist gedeckt, der Geschirrspüler nach Klausel 4.2 ausgeschlossen und das Hotel zur Prüfung zurückgestellt."
+          },
+          {
+            "title": "Der Betrag wird berechnet",
+            "text": "Selbstbehalt, Limiten und Obergrenzen werden angewendet. Die Auszahlung wird mit der vollständigen Berechnung gezeigt."
+          },
+          {
+            "title": "Ihr Sachbearbeiter entscheidet",
+            "text": "Der Sachbearbeiter prüft die Empfehlung, ändert Positionen mit Begründung und gibt die Auszahlung frei. Jeder Schritt bleibt im Audit-Trail."
+          }
+        ]
+      },
+      "trust": {
+        "heading": "Sicherheit und Integration",
+        "paragraphs": [
+          "True Aim arbeitet neben den Systemen, die Ihr Schadenteam bereits nutzt. Jede Handlung, von einem Menschen oder von der KI, wird mit Zeitpunkt und Quelle festgehalten."
+        ],
+        "items": [
+          {
+            "title": "Zertifizierte Sicherheit",
+            "text": "Zertifiziert nach ISO/IEC 27001:2022. Unser Bericht nach SOC 2 Type II ist unter NDA erhältlich."
+          },
+          {
+            "title": "Hosting in der Schweiz",
+            "text": "Hosting und KI-Inferenz bleiben in der Schweiz, im EWR oder im Vereinigten Königreich."
+          },
+          {
+            "title": "Ihre Systeme bleiben",
+            "text": "Dokumente kommen aus jedem Kanal oder direkt aus Ihren Schaden- und Dokumentensystemen."
+          }
+        ],
+        "link": "Zum Trust Center",
+        "imageAlt": "Ein Schild mit dem True Aim Symbol"
       },
       "faq": [
         {
@@ -132,12 +231,12 @@
           "answer": "Ihre Sachbearbeiter. True Aim bereitet eine Empfehlung mit vollständiger Begründung vor, und eine Person bestätigt sie. Vollautomatisierung läuft nur dort, wo Sie und Ihre Aufsichtsbehörde es erlauben."
         },
         {
-          "question": "Müssen wir unser Schadensystem ersetzen?",
-          "answer": "Nein. True Aim setzt auf dem Schaden- oder ERP-System auf, das Sie bereits betreiben, liest jeden Schaden daraus und schreibt seine Ergebnisse zurück."
+          "question": "Können unsere Sachbearbeiter eine Empfehlung ändern?",
+          "answer": "Ja. Ein Sachbearbeiter kann jede Position zwischen gedeckt und nicht gedeckt umstellen, eine Position ergänzen oder Kulanz gewähren. Jede Änderung braucht eine Begründung, und die Summen werden sofort neu berechnet."
         },
         {
-          "question": "Wie wird True Aim abgerechnet?",
-          "answer": "Pro Ergebnis, nicht pro Nutzer. Sie zahlen für jeden regulierten Schaden, jede abgeglichene Rechnung oder jeden fertigen Schadenbericht, so dass die Kosten nur mit dem Nutzen steigen, den Sie erhalten."
+          "question": "Können wir eigene Regeln und Schwellenwerte festlegen?",
+          "answer": "Ja. Die Prüfungen laufen auf Ihren Versicherungsbedingungen und Ihren Geschäftsregeln. Ihr Team legt die Schwellenwerte fest, zum Beispiel wie weit ein Preis über dem Referenzpreis liegen muss, bevor er markiert wird."
         }
       ]
     },

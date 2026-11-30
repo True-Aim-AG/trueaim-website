@@ -20,11 +20,13 @@ import {
 } from "@/components/content";
 import {
   ClaimScene,
+  CoverageGlassScene,
   FlowScene,
   QueueScene,
   RecordScene,
   productIcons,
   type ClaimSceneData,
+  type CoverageGlassData,
   type FlowSceneData,
   type QueueSceneData,
   type RecordSceneData,
@@ -49,9 +51,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(locale, `/solutions/${solution.segment}`);
 }
 
-/** Brand icons for each page's benefit cards, in the order of the copy (V5). */
+/** Brand icons for each page's first row of cards, in the order of the copy (V5). */
 const icons: Partial<Record<Solution["key"], BrandIconName[]>> = {
-  insurers: ["human-review", "decision", "traceability", "data", "ingestion", "match"],
+  insurers: ["ingestion", "rules", "match", "traceability"],
   brokers: ["ingestion", "decision", "structure"],
   tpas: ["learning-loop", "rules", "traceability"],
   warranty: ["decision", "quality", "human-review"],
@@ -59,7 +61,6 @@ const icons: Partial<Record<Solution["key"], BrandIconName[]>> = {
 
 /** The products each page links to under "Where True Aim can help", in the prototype's order. */
 const help: Partial<Record<Solution["key"], Product["key"][]>> = {
-  insurers: ["claimsDecisioning", "invoiceBenchmarking", "damageReporting"],
   brokers: ["claimsDecisioning", "damageReporting", "invoiceBenchmarking"],
   tpas: ["claimsDecisioning", "invoiceBenchmarking", "damageReporting"],
   claimsTech: ["claimsDecisioning", "invoiceBenchmarking", "otus"],
@@ -87,6 +88,7 @@ function visual(solution: Solution, t: Translate) {
   const scene = `${solution.key}.hero.scene`;
   switch (solution.key) {
     case "insurers":
+      return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} />;
     case "warranty":
       return <ClaimScene data={t.raw(scene) as ClaimSceneData} hero />;
     case "brokers":
@@ -122,11 +124,43 @@ function sections(solution: Solution, t: Translate) {
   );
 
   switch (key) {
+    // The pilot of the fuller page: the segment's problems, the products along its workflow in the
+    // order a claim meets them, one claim step by step, then security and integration in short.
     case "insurers":
       return (
         <>
-          {benefits("white")}
-          {helpCards("tint")}
+          <FeatureCards
+            heading={t(`${key}.problems.heading`)}
+            columns={4}
+            items={(t.raw(`${key}.problems.items`) as FeatureCard[]).map((item, index) => ({ ...item, icon: icons[key]?.[index] }))}
+            tone="white"
+          />
+          <FeatureCards
+            heading={t(`${key}.products.heading`)}
+            items={(t.raw(`${key}.products.items`) as { title: string; text: string; link: string }[]).map((item, index) => ({
+              title: item.title,
+              text: item.text,
+              icon: productIcons[products[index].key],
+              href: `/platform/${products[index].slug}`,
+              linkLabel: item.link,
+            }))}
+            tone="tint"
+          />
+          <FeatureCards
+            heading={t(`${key}.example.heading`)}
+            columns={4}
+            items={(t.raw(`${key}.example.items`) as FeatureCard[]).map((item, index) => ({ ...item, number: String(index + 1) }))}
+            tone="white"
+          />
+          <SplitText
+            heading={t(`${key}.trust.heading`)}
+            paragraphs={t.raw(`${key}.trust.paragraphs`) as string[]}
+            image={{ src: "/brand/3d/shield.webp", alt: t(`${key}.trust.imageAlt`), width: 600, height: 600 }}
+            link={{ href: "/trust", label: t(`${key}.trust.link`) }}
+            tone="tint"
+          >
+            <Points items={t.raw(`${key}.trust.items`) as Point[]} />
+          </SplitText>
         </>
       );
     case "brokers":
@@ -200,6 +234,7 @@ export default async function SolutionPage({ params }: Props) {
         summary={t(`${key}.hero.summary`)}
         buttons={[{ label: t("common.ctaDemo"), href: "/contact" }]}
         visual={visual(solution, t)}
+        visualWidth={key === "insurers" ? 620 : undefined}
         texture={textures[key]}
       />
       {sections(solution, t)}

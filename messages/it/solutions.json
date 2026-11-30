@@ -37,7 +37,7 @@
         "title": "Sinistri rami danni, liquidati più rapidamente",
         "summary": "True Aim è costruito per i vostri team sinistri. Ogni sinistro viene valutato rispetto alle condizioni di polizza, ogni fattura confrontata con i prezzi di riferimento e ogni rapporto danni preparato, ciascuno per l’importo corretto. I vostri liquidatori mantengono la decisione finale e recuperano le ore prima perse a leggere, reinserire dati e sollecitare.",
         "scene": {
-          "alt": "Un sinistro come lo vede il liquidatore: ogni voce raggruppata per esito con il suo importo coperto, e l’indennizzo",
+          "alt": "Un sinistro danno da acqua verificato voce per voce: ogni voce è collegata alla clausola di polizza su cui si basa, l’indennizzo viene calcolato e il liquidatore prende la decisione finale",
           "title": "Sinistro danno da acqua",
           "reference": "Sinistro 62850",
           "columns": {
@@ -50,13 +50,25 @@
             {
               "kind": "approved",
               "label": "Coperto",
-              "total": "2.860,00",
+              "total": "4.086,33",
               "lines": [
                 {
                   "description": "Sostituzione pavimento",
                   "quantity": "18 × m²",
                   "claimed": "2.860,00",
                   "covered": "2.860,00"
+                },
+                {
+                  "description": "Asciugatura",
+                  "quantity": "3 × giorno",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Intonaco e pittura",
+                  "quantity": "2 × parete",
+                  "claimed": "686,33",
+                  "covered": "686,33"
                 }
               ]
             },
@@ -90,37 +102,124 @@
           "deductibleLabel": "Franchigia",
           "deductible": "150,00",
           "payoutLabel": "Indennizzo",
-          "payout": "2.710,00"
+          "payout": "3.936,33",
+          "policyLabel": "Polizza",
+          "clauseWord": "Clausola",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "I danni improvvisi da acqua all’edificio sono coperti."
+            },
+            {
+              "ref": "4.2",
+              "text": "Gli elettrodomestici sono esclusi."
+            },
+            {
+              "ref": "5.4",
+              "text": "Le spese d’albergo sono limitate alla metà, in attesa di esame."
+            }
+          ],
+          "adjuster": {
+            "label": "Il vostro liquidatore",
+            "action": "Approva l’indennizzo"
+          },
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
       },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
+      "problems": {
+        "heading": "Dove i team sinistri perdono tempo",
         "items": [
           {
-            "title": "Tempo restituito ai liquidatori",
-            "text": "Leggere, reinserire dati e sollecitare non riempiono più la loro giornata."
+            "title": "Documenti in ogni formato",
+            "text": "Denunce, fatture, preventivi e foto arrivano per e-mail, portale e posta. I liquidatori li leggono pagina per pagina e reinseriscono i dati."
           },
           {
-            "title": "Decisioni coerenti",
-            "text": "Gli stessi fatti portano alla stessa risposta, chiunque esamini il sinistro."
+            "title": "Copertura verificata a mano",
+            "text": "Ogni voce viene confrontata con le condizioni di polizza a memoria o con una ricerca. Così due liquidatori possono arrivare a esiti diversi sugli stessi fatti."
           },
           {
-            "title": "Costi che potete spiegare",
-            "text": "Ogni importo porta la sua motivazione, pronta per l’audit."
+            "title": "Fatture difficili da contestare",
+            "text": "Senza prezzi di riferimento è difficile capire se il prezzo di un riparatore è nella norma, e un prezzo troppo alto sfugge facilmente."
           },
           {
-            "title": "Stime di riserva più tempestive",
-            "text": "Una stima del danno e un importo di riserva già alla denuncia di sinistro."
-          },
-          {
-            "title": "Meno chiamate per avere notizie",
-            "text": "I clienti vedono l’avanzamento del loro sinistro e hanno meno motivi per chiamare."
-          },
-          {
-            "title": "Ogni fattura controllata",
-            "text": "Ogni fattura e ogni preventivo vengono confrontati con i vostri prezzi di riferimento."
+            "title": "Decisioni difficili da ricostruire",
+            "text": "Quando un cliente, un revisore o un’autorità chiede il perché, la risposta è dispersa tra e-mail, note e sistemi."
           }
         ]
+      },
+      "products": {
+        "heading": "I prodotti adatti al vostro processo sinistri",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "All’ingresso. Ogni documento del sinistro viene letto e trasformato in dati strutturati, con ogni valore collegato al suo punto nella fonte.",
+            "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Alla valutazione. Ogni voce viene verificata rispetto alle vostre condizioni di polizza e alle vostre regole, con clausola, motivazione e importo.",
+            "link": "Scopri Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Al controllo dei costi. Ogni voce di fattura viene confrontata con prezzi di riferimento per categoria di lavori e regione, e le voci sopra l’intervallo vengono segnalate.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Alla stima del danno. Foto e documenti diventano un preventivo quantificato e un ambito dei lavori che il vostro liquidatore verifica.",
+            "link": "Scopri AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "In ogni fase. Un assistente per ogni liquidatore, che riassume un sinistro, prepara le e-mail e aiuta a pianificare la giornata. Non ha poteri decisionali.",
+            "link": "Scopri Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un danno da acqua, passo dopo passo",
+        "items": [
+          {
+            "title": "Il sinistro arriva",
+            "text": "I documenti del cliente vengono letti all’arrivo. Un documento o un dato mancante viene richiesto subito."
+          },
+          {
+            "title": "Ogni voce viene verificata",
+            "text": "Il preventivo di riparazione viene confrontato con la polizza. Il pavimento è coperto, la lavastoviglie è esclusa in base alla clausola 4.2 e l’albergo è messo da parte per l’esame."
+          },
+          {
+            "title": "L’importo viene calcolato",
+            "text": "Franchigia, limiti e massimali vengono applicati e l’indennizzo è mostrato con il calcolo completo."
+          },
+          {
+            "title": "Il vostro liquidatore decide",
+            "text": "Il liquidatore esamina la raccomandazione, modifica una voce indicando il motivo e approva l’indennizzo. Ogni passaggio resta nell’audit trail."
+          }
+        ]
+      },
+      "trust": {
+        "heading": "Sicurezza e integrazione",
+        "paragraphs": [
+          "True Aim lavora accanto ai sistemi che il vostro team sinistri già utilizza. Ogni azione, di una persona o dell’IA, viene registrata con l’ora e la fonte."
+        ],
+        "items": [
+          {
+            "title": "Sicurezza certificata",
+            "text": "Certificazione ISO/IEC 27001:2022. Il nostro rapporto SOC 2 Type II è disponibile previa NDA."
+          },
+          {
+            "title": "Hosting in Svizzera",
+            "text": "Hosting e inferenza IA restano in Svizzera, nel SEE o nel Regno Unito."
+          },
+          {
+            "title": "I vostri sistemi restano",
+            "text": "I documenti arrivano da qualsiasi canale o direttamente dai vostri sistemi sinistri e documentali."
+          }
+        ],
+        "link": "Vai al Trust Center",
+        "imageAlt": "Uno scudo con il simbolo True Aim"
       },
       "faq": [
         {
@@ -132,12 +231,12 @@
           "answer": "I vostri liquidatori. True Aim prepara una raccomandazione con il ragionamento completo, e una persona la conferma. L’automazione completa opera solo dove voi e la vostra autorità di vigilanza lo permettete."
         },
         {
-          "question": "Dobbiamo sostituire il nostro sistema sinistri?",
-          "answer": "No. True Aim si colloca sopra il sistema sinistri o ERP che già utilizzate, ne legge ogni sinistro e riporta i risultati nel sistema."
+          "question": "I nostri liquidatori possono modificare una raccomandazione?",
+          "answer": "Sì. Un liquidatore può spostare una voce da coperta a non coperta, aggiungere una voce o concedere un gesto di cortesia. Ogni modifica richiede un motivo e i totali si aggiornano subito."
         },
         {
-          "question": "Come viene fatturato True Aim?",
-          "answer": "Per risultato, non per utente. Pagate ogni sinistro liquidato, ogni fattura confrontata con i prezzi di riferimento o ogni rapporto danni completato, così i costi crescono solo con il valore che ricevete."
+          "question": "Possiamo definire regole e soglie nostre?",
+          "answer": "Sì. Le verifiche si basano sulle vostre condizioni di polizza e sulle vostre regole aziendali. Il vostro team fissa le soglie, per esempio di quanto un prezzo deve superare il prezzo di riferimento prima di essere segnalato."
         }
       ]
     },
