@@ -57,7 +57,7 @@ export function SplitText({
       >
         <Reveal className={cn("max-w-[70ch]", imageSide === "left" && art && "lg:order-2", align === "right" && "lg:ml-auto lg:text-right")}>
           {cap && <p className="mb-4 text-caption-sm text-accent">{cap}</p>}
-          <Heading className="font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:text-[40px]">
+          <Heading className="whitespace-pre-line font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:text-[40px]">
             {heading}
           </Heading>
           <div className="mt-6 space-y-6 text-[18px] leading-[30px] text-body">

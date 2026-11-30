@@ -142,13 +142,13 @@ function sections(solution: Solution, t: Translate) {
       <SplitText
         heading={t(`${key}.gains.heading`)}
         paragraphs={t.raw(`${key}.gains.paragraphs`) as string[]}
-        image={{ ...gainsImage[key], alt: t(`${key}.gains.heading`) }}
+        image={{ ...gainsImage[key], alt: t(`${key}.gains.heading`).replace(/\n/g, " ") }}
         tone="white"
       >
         <Points items={t.raw(`${key}.gains.items`) as Point[]} />
       </SplitText>
-      <FeatureCards heading={t(`${key}.solutions.heading`)} columns={cards.length === 4 ? 4 : 3} items={cards} tone="tint" />
-      <FigureSection heading={t(`${key}.example.heading`)} tone="white">
+      <FeatureCards heading={t(`${key}.solutions.heading`)} wide columns={cards.length === 4 ? 4 : 3} items={cards} tone="tint" />
+      <FigureSection heading={t(`${key}.example.heading`)} tone="white" wide>
         {example(solution, t)}
       </FigureSection>
       {key === "warranty" && (

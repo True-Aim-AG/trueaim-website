@@ -40,6 +40,7 @@ export function FeatureCards({
   items,
   tone = "white",
   oneLine,
+  wide,
 }: {
   cap?: string;
   heading: string;
@@ -49,6 +50,7 @@ export function FeatureCards({
   items: FeatureCard[];
   tone?: Tone;
   oneLine?: boolean;
+  wide?: boolean;
 }) {
   const ItemHeading = headingLevel === "h2" ? "h3" : "h4";
   const withIcons = items.some((item) => item.icon);
@@ -58,7 +60,7 @@ export function FeatureCards({
   return (
     <section className={section(tone)}>
       <div className="mx-auto max-w-7xl">
-        <SectionHead cap={cap} heading={heading} headingLevel={headingLevel} lede={intro} oneLine={oneLine} />
+        <SectionHead cap={cap} heading={heading} headingLevel={headingLevel} lede={intro} oneLine={oneLine} wide={wide} />
         <ul className={cn("grid grid-cols-1 gap-[29px]", COLS[columns])}>
           {items.map((item, index) => {
             const linked = Boolean(item.href);

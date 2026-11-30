@@ -10,6 +10,7 @@ export function SectionHead({
   className,
   center,
   oneLine,
+  wide,
 }: {
   cap?: string;
   heading: string;
@@ -19,10 +20,12 @@ export function SectionHead({
   center?: boolean;
   /** Keeps the heading on one line on wide screens. */
   oneLine?: boolean;
+  /** Lets the heading use the full content width on wide screens; it still wraps where it must. */
+  wide?: boolean;
 }) {
   const Heading = headingLevel;
   return (
-    <Reveal className={cn("mb-14 max-w-[70ch]", oneLine && "lg:max-w-none", center && "mx-auto text-center", className)}>
+    <Reveal className={cn("mb-14 max-w-[70ch]", (oneLine || wide) && "lg:max-w-none", center && "mx-auto text-center", className)}>
       {cap && <p className="mb-4 text-caption-sm text-accent">{cap}</p>}
       <Heading
         className={cn(

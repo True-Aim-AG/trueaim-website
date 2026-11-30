@@ -11,6 +11,7 @@ export function FigureSection({
   headingLevel = "h2",
   tone = "white",
   oneLine,
+  wide,
   children,
 }: {
   id?: string;
@@ -19,12 +20,13 @@ export function FigureSection({
   headingLevel?: "h2" | "h3";
   tone?: Tone;
   oneLine?: boolean;
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className={cn(section(tone), id && "scroll-mt-24")}>
       <div className="mx-auto max-w-7xl">
-        <SectionHead cap={cap} heading={heading} headingLevel={headingLevel} oneLine={oneLine} />
+        <SectionHead cap={cap} heading={heading} headingLevel={headingLevel} oneLine={oneLine} wide={wide} />
         <Reveal delay={0.1}>{children}</Reveal>
       </div>
     </section>
