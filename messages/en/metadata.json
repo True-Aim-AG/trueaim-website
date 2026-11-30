@@ -205,12 +205,12 @@
     },
     "/partners": {
       "title": "Our Partners in Research and Insurance | True Aim",
-      "description": "True Aim works with Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub on research, funding and insurance innovation in Switzerland.",
+      "description": "True Aim works with Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub on research, partnership and insurance innovation in Switzerland.",
       "h1": "The innovative ecosystem behind True Aim",
       "breadcrumb": "Partners",
       "ogTitle": "True Aim partners",
-      "ogDescription": "Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub: research, funding and insurance innovation in Switzerland.",
-      "updated": "2026-10-15"
+      "ogDescription": "Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub: research, partnership and insurance innovation in Switzerland.",
+      "updated": "2026-11-30"
     },
     "/partners/fif": {
       "title": "FIF Portugal: Partner and Rising Star 2026 | True Aim",
@@ -222,13 +222,13 @@
       "updated": "2026-11-20"
     },
     "/partners/innosuisse": {
-      "title": "Innosuisse-Funded Innovation Partner | True Aim",
-      "description": "True Aim's core technology is supported by a competitive research grant from Innosuisse, Switzerland's national innovation agency.",
-      "h1": "Innosuisse-Funded Innovation Partner",
+      "title": "Innosuisse Innovation Project with ZHAW | True Aim",
+      "description": "True Aim and ZHAW work together in an innovation project supported by Innosuisse, the Swiss Innovation Agency, on hybrid AI for insurance claims.",
+      "h1": "An Innosuisse innovation project with ZHAW",
       "breadcrumb": "Innosuisse",
-      "ogTitle": "Innosuisse-funded innovation partner",
-      "ogDescription": "True Aim's core technology is supported by a competitive research grant from Innosuisse, Switzerland's national innovation agency.",
-      "updated": "2026-10-15"
+      "ogTitle": "Innosuisse innovation project with ZHAW",
+      "ogDescription": "True Aim and ZHAW work together in an innovation project supported by Innosuisse, the Swiss Innovation Agency, on hybrid AI for insurance claims.",
+      "updated": "2026-11-30"
     },
     "/partners/nortonrosefulbright": {
       "title": "Norton Rose Fulbright Strategic Partner | True Aim",
@@ -259,12 +259,12 @@
     },
     "/partners/zhaw": {
       "title": "ZHAW Research Partnership | True Aim",
-      "description": "Parts of True Aim's technology are developed with ZHAW Zurich University of Applied Sciences, supported by Innosuisse innovation funding.",
+      "description": "Parts of True Aim's technology are developed with ZHAW Zurich University of Applied Sciences, in an innovation project supported by Innosuisse.",
       "h1": "ZHAW Research Partnership",
       "breadcrumb": "ZHAW",
       "ogTitle": "ZHAW research partnership",
       "ogDescription": "Parts of True Aim's technology are developed with ZHAW Zurich University of Applied Sciences.",
-      "updated": "2026-09-16"
+      "updated": "2026-11-30"
     },
     "/blog": {
       "title": "Blog: Auditable AI in Insurance Claims | True Aim",

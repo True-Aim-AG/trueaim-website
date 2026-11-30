@@ -2,7 +2,7 @@
   "company": {
     "hero": {
       "title": "Skalierbares Vertrauen",
-      "p1": "True Aim ist ein Schweizer Unternehmen, hervorgegangen aus Yarowa, dem führenden Insurtech der Schweiz, und gefördert von Innosuisse, der Innovationsagentur des Schweizer Bundes, auf der Grundlage der Technologie, die wir gebaut haben.",
+      "p1": "True Aim ist ein Schweizer Unternehmen, hervorgegangen aus Yarowa, dem führenden Insurtech der Schweiz, und unterstützt von Innosuisse, der Innovationsagentur des Schweizer Bundes, auf der Grundlage der Technologie, die wir gebaut haben.",
       "p2": "Wir arbeiten auf eine Branche hin, in der die Antwort so schnell kommt wie die Nachweise, in der jede Entscheidung die Fakten, die Regeln und die Begründung dahinter protokolliert und in der dieses Protokoll jeder Prüfung, aufsichtsrechtlichen Überprüfung und jedem Streitfall standhält.",
       "p3": "Wir nennen das skalierbares Vertrauen.",
       "p4": "Es verlangt eine Präzision, die über das hinausgeht, was der Markt heute fordert, Ehrlichkeit darüber, welche Entscheidungen eine Maschine berechnen sollte und welche menschliches Urteil brauchen, und die Disziplin, die Probleme zu lösen, vor denen die Branche tatsächlich steht.",
@@ -109,12 +109,12 @@
       "items": {
         "zhaw": {
           "name": "ZHAW",
-          "description": "Zürcher Hochschule für Angewandte Wissenschaften. Forschungspartner in einem von Innosuisse geförderten Deep-Tech-Innovationsprojekt.",
+          "description": "Zürcher Hochschule für Angewandte Wissenschaften. Forschungspartner in einem von Innosuisse unterstützten Deep-Tech-Innovationsprojekt.",
           "more": "Über die Forschung"
         },
         "innosuisse": {
           "name": "Innosuisse",
-          "description": "Die Schweizerische Agentur für Innovationsförderung, die das Innovationsprojekt mit der ZHAW unterstützt.",
+          "description": "Die Schweizerische Innovationsagentur, die das Innovationsprojekt mit der ZHAW unterstützt.",
           "more": "Über das Projekt"
         },
         "yarowa": {

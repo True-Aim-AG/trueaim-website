@@ -97,14 +97,14 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      {/* Grant Details */}
+      {/* The project */}
       <section className={SECTION_LILAC}>
         <div className="max-w-4xl mx-auto">
           <div className="rounded-[12px] bg-card p-8 shadow-[0_0_0_1px_rgba(44,43,42,.06),var(--shadow-card)] md:p-12">
-            <p className="text-caption-sm text-subtle mb-2">{t("grantDetails.label")}</p>
-            <p className="font-display text-3xl font-bold text-accent mb-4">{t("grantDetails.title")}</p>
+            <p className="text-caption-sm text-subtle mb-2">{t("project.label")}</p>
+            <p className="font-display text-3xl font-bold text-accent mb-4">{t("project.title")}</p>
             <p className="mt-6 max-w-[62ch] text-[18px] leading-[30px] text-body">
-              {t("grantDetails.description")}
+              {t("project.description")}
             </p>
             <div className="mt-6">
               <PartnerOutboundLink
@@ -112,7 +112,7 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
                 label="innosuisse"
                 className="inline-flex items-center gap-2 font-medium text-link hover:underline"
               >
-                {t("grantDetails.visitLink")}
+                {t("project.visitLink")}
                 <ExternalLink strokeWidth={1.5} className="w-4 h-4" />
               </PartnerOutboundLink>
             </div>

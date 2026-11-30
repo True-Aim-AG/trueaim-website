@@ -160,12 +160,12 @@
     },
     "/partners": {
       "title": "Nos partenaires en recherche et en assurance | True Aim",
-      "description": "True Aim travaille avec Innosuisse, la ZHAW, Yarowa AG et le Swiss InsurTech Hub sur la recherche, le financement et l’innovation en assurance en Suisse.",
+      "description": "True Aim travaille avec Innosuisse, la ZHAW, Yarowa AG et le Swiss InsurTech Hub sur la recherche, le partenariat et l’innovation en assurance en Suisse.",
       "h1": "L’écosystème d’innovation derrière True Aim",
       "breadcrumb": "Partenaires",
       "ogTitle": "Les partenaires de True Aim",
-      "ogDescription": "Innosuisse, ZHAW, Yarowa AG et Swiss InsurTech Hub : recherche, financement et innovation en assurance en Suisse.",
-      "updated": "2026-11-05"
+      "ogDescription": "Innosuisse, ZHAW, Yarowa AG et Swiss InsurTech Hub : recherche, partenariat et innovation en assurance en Suisse.",
+      "updated": "2026-11-30"
     },
     "/partners/yarowa": {
       "title": "Yarowa AG, partenaire stratégique | True Aim",
@@ -186,13 +186,13 @@
       "updated": "2026-11-20"
     },
     "/partners/innosuisse": {
-      "title": "Partenaire d’innovation financé par Innosuisse | True Aim",
-      "description": "La technologie de base de True Aim est soutenue par une subvention de recherche attribuée sur concours par Innosuisse, l’agence suisse pour l’innovation.",
-      "h1": "Partenaire d’innovation financé par Innosuisse",
+      "title": "Projet d’innovation Innosuisse avec la ZHAW | True Aim",
+      "description": "True Aim et la ZHAW collaborent dans un projet d’innovation soutenu par Innosuisse, l’agence suisse pour l’innovation, sur une IA hybride pour les sinistres d’assurance.",
+      "h1": "Un projet d’innovation Innosuisse avec la ZHAW",
       "breadcrumb": "Innosuisse",
-      "ogTitle": "Partenaire d’innovation financé par Innosuisse",
-      "ogDescription": "La technologie de base de True Aim est soutenue par une subvention de recherche attribuée sur concours par Innosuisse, l’agence suisse pour l’innovation.",
-      "updated": "2026-11-05"
+      "ogTitle": "Projet d’innovation Innosuisse avec la ZHAW",
+      "ogDescription": "True Aim et la ZHAW collaborent dans un projet d’innovation soutenu par Innosuisse, l’agence suisse pour l’innovation, sur une IA hybride pour les sinistres d’assurance.",
+      "updated": "2026-11-30"
     },
     "/partners/zhaw": {
       "title": "Partenariat de recherche avec la ZHAW | True Aim",

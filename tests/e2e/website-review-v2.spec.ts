@@ -639,7 +639,7 @@ test.describe('Partner Page - ZHAW (/partners/zhaw)', () => {
   test('HERO:BODY - Updated intro paragraph', async ({ page }) => {
     await expect(page.getByText('Parts of True Aim', { exact: false })).toBeVisible();
     await expect(page.getByText('ZHAW Zurich University of Applied Sciences', { exact: false })).toBeVisible();
-    await expect(page.getByText('Innosuisse innovation funding', { exact: false })).toBeVisible();
+    await expect(page.getByText('The work is supported by Innosuisse', { exact: false })).toBeVisible();
     // Old text should not exist
     await expect(page.getByText("True Aim's core technology originated at ZHAW")).not.toBeVisible();
   });
@@ -807,8 +807,8 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await page.goto(`${BASE_URL}/partners/innosuisse`);
   });
 
-  test('HERO:KICKER - "Federal Innovation Partner" label', async ({ page }) => {
-    await expect(page.getByText('Federal Innovation Partner')).toBeVisible();
+  test('HERO:KICKER - "Research partnership" label', async ({ page }) => {
+    await expect(page.getByText('Research partnership')).toBeVisible();
   });
 
   test('HERO:IMAGE - Innosuisse logo is visible', async ({ page }) => {
@@ -816,30 +816,30 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await expect(logo).toBeVisible();
   });
 
-  test('HERO:TITLE - "Innosuisse-Funded Innovation Partner" heading', async ({ page }) => {
-    await expect(page.getByText('Innosuisse-Funded', { exact: false })).toBeVisible();
+  test('HERO:TITLE - "An Innosuisse innovation project with ZHAW" heading', async ({ page }) => {
+    await expect(page.getByText('An Innosuisse innovation project', { exact: false })).toBeVisible();
     await expect(page.getByText('Innovation Partner').first()).toBeVisible();
   });
 
   test('HERO:BODY - Updated intro paragraph', async ({ page }) => {
-    await expect(page.getByText('supported through a competitive research grant awarded by Innosuisse', { exact: false })).toBeVisible();
+    await expect(page.getByText('an innovation project supported by Innosuisse', { exact: false })).toBeVisible();
     await expect(page.getByText("Switzerland's national innovation agency", { exact: false })).toBeVisible();
     // Old text should not exist
     await expect(page.getByText('is backed by Innosuisse')).not.toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_1 - Official Government Validation', async ({ page }) => {
-    await expect(page.getByText('Official Government Validation')).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_1 - About Innosuisse', async ({ page }) => {
+    await expect(page.getByText('About Innosuisse')).toBeVisible();
     await expect(page.getByText("Swiss Confederation's official innovation agency", { exact: false })).toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_2 - Competitive Excellence', async ({ page }) => {
-    await expect(page.getByText('Competitive Excellence')).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_2 - The research question', async ({ page }) => {
+    await expect(page.getByText('The research question')).toBeVisible();
     await expect(page.getByText('rigorous selection criteria', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_3 - National Strategic Priority', async ({ page }) => {
-    await expect(page.getByText('National Strategic Priority')).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_3 - From research to practice', async ({ page }) => {
+    await expect(page.getByText('From research to practice')).toBeVisible();
     await expect(page.getByText("Switzerland's national commitment", { exact: false })).toBeVisible();
   });
 
@@ -853,11 +853,11 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
   });
 
   test('SECTION:GRANT:TITLE - Grant box heading', async ({ page }) => {
-    await expect(page.getByText('Innosuisse Innovation Project Funding')).toBeVisible();
+    await expect(page.getByText('Hybrid logic-AI for automated claim determination')).toBeVisible();
   });
 
   test('SECTION:GRANT:BODY - Grant box description', async ({ page }) => {
-    await expect(page.getByText('Non-dilutive funding from the Swiss Confederation', { exact: false })).toBeVisible();
+    await expect(page.getByText('An Innosuisse innovation project, with ZHAW', { exact: false })).toBeVisible();
   });
 
   test('SECTION:GRANT:OUTBOUND_LINK - "Visit Innosuisse" link', async ({ page }) => {

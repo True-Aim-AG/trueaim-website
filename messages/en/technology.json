@@ -106,9 +106,9 @@
       "heading": "Research Partnership",
       "descriptionStart": "Parts of our technology are being developed in collaboration with",
       "zhawName": "ZHAW",
-      "descriptionMiddle": "(Zurich University of Applied Sciences) and advanced through an",
+      "descriptionMiddle": "(Zurich University of Applied Sciences) and advanced in a research programme supported by",
       "innosuisseName": "Innosuisse",
-      "descriptionEnd": "-funded research programme, recognised through Switzerland's national innovation framework."
+      "descriptionEnd": ", recognised through Switzerland's national innovation framework."
     },
     "cta": {
       "heading": "See our Technology in Action",
@@ -140,7 +140,7 @@
         },
         {
           "question": "Who does True Aim develop its technology with?",
-          "answer": "Parts of the technology are developed with ZHAW (Zurich University of Applied Sciences) and advanced through an Innosuisse-funded research programme."
+          "answer": "Parts of the technology are developed with ZHAW (Zurich University of Applied Sciences) and advanced in a research programme supported by Innosuisse."
         }
       ]
     }

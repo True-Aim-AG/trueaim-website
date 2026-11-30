@@ -477,7 +477,7 @@ test.describe('Partner Page - ZHAW (REQ-ZHAW-001 to REQ-ZHAW-003)', () => {
 
     // Verify full updated sentence
     await expect(
-      page.getByText("Leads True Aim's Innosuisse-funded Innovation Project", { exact: false })
+      page.getByText("Leads the Innosuisse innovation project with True Aim", { exact: false })
     ).toBeVisible();
 
     // Verify OLD text is NOT present

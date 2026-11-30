@@ -106,7 +106,7 @@
       "heading": "Partenariat de recherche",
       "descriptionStart": "Une partie de notre technologie est développée en collaboration avec la",
       "zhawName": "ZHAW",
-      "descriptionMiddle": "(Haute école zurichoise des sciences appliquées) et approfondie dans un programme de recherche financé par",
+      "descriptionMiddle": "(Haute école zurichoise des sciences appliquées) et approfondie dans un programme de recherche soutenu par",
       "innosuisseName": "Innosuisse",
       "descriptionEnd": ", reconnu dans le cadre national suisse de l’innovation."
     },
@@ -140,7 +140,7 @@
         },
         {
           "question": "Avec qui True Aim développe-t-il sa technologie ?",
-          "answer": "Une partie de la technologie est développée avec la ZHAW (Haute école zurichoise des sciences appliquées) et approfondie dans un programme de recherche financé par Innosuisse."
+          "answer": "Une partie de la technologie est développée avec la ZHAW (Haute école zurichoise des sciences appliquées) et approfondie dans un programme de recherche soutenu par Innosuisse."
         }
       ]
     }

@@ -37,39 +37,39 @@
     },
     "innosuisse": {
       "hero": {
-        "badge": "Partner federale per l’innovazione",
-        "titleLine1": "Finanziato da Innosuisse:",
-        "titleLine2": "partner per l’innovazione",
-        "description1": "La tecnologia di base di True Aim è sostenuta da una sovvenzione di ricerca assegnata su base competitiva da Innosuisse, l’agenzia nazionale svizzera per l’innovazione. La sovvenzione rappresenta una validazione formale, a livello nazionale, dell’approccio tecnico e del programma di ricerca alla base del lavoro di True Aim sull’IA verificabile.",
-        "description2": "Il finanziamento sostiene la ricerca applicata su sistemi di IA trasparenti, controllabili e pronti per la regolamentazione, destinati ai settori fortemente regolamentati, con un chiaro focus su risultati misurabili e sull’impiego in condizioni reali."
+        "badge": "Partnership di ricerca",
+        "titleLine1": "Un progetto di innovazione Innosuisse",
+        "titleLine2": "con la ZHAW",
+        "description1": "True Aim e la ZHAW, Università di scienze applicate di Zurigo, collaborano in un progetto di innovazione sostenuto da Innosuisse, l’agenzia svizzera per l’innovazione. Il progetto studia un’IA ibrida, che unisce la logica formale all’apprendimento automatico, per la valutazione automatizzata dei sinistri.",
+        "description2": "La ZHAW è il partner di ricerca. True Aim è il partner industriale per l’implementazione e porta la ricerca nella pratica dei sinistri, dove ogni risultato deve essere spiegabile e una persona mantiene la decisione finale."
       },
       "keyPoints": {
         "govValidation": {
-          "title": "Validazione ufficiale della Confederazione",
-          "description": "Innosuisse è l’agenzia ufficiale per l’innovazione della Confederazione svizzera e fornisce il sostegno federale ai progetti di ricerca e sviluppo con potenziale commerciale."
+          "title": "Chi è Innosuisse",
+          "description": "Innosuisse è l’agenzia svizzera per l’innovazione. Sostiene progetti di innovazione basati sulla scienza che le imprese realizzano insieme a istituti di ricerca."
         },
         "excellence": {
-          "title": "Selezione competitiva",
-          "description": "Le sovvenzioni Innosuisse vengono assegnate secondo criteri di selezione rigorosi. Ottenere il finanziamento dimostra il valore tecnico e la sostenibilità commerciale dell’approccio neuro-simbolico di True Aim."
+          "title": "La domanda di ricerca",
+          "description": "Come possono logica e apprendimento automatico lavorare insieme, perché l’esito di un sinistro sia coerente, tracciabile e verificabile? Il progetto affronta questa domanda per i sinistri assicurativi."
         },
         "priority": {
-          "title": "Priorità strategica nazionale",
-          "description": "La sovvenzione riflette l’impegno nazionale della Svizzera per far progredire un’IA affidabile nei settori regolamentati. True Aim è in prima linea in questa iniziativa."
+          "title": "Dalla ricerca alla pratica",
+          "description": "La collaborazione collega la ricerca accademica al lavoro quotidiano sui sinistri. I risultati vengono messi alla prova con le esigenze di un settore regolamentato."
         },
         "zhawCollab": {
           "title": "Collaborazione con la ZHAW",
-          "description": "Il programma di ricerca è condotto in partnership con la ZHAW (School of Engineering, Institute of Applied Information Technology, Centre for AI) ed è guidato dal Dr. Dandolo Flumini."
+          "description": "La ricerca è condotta con la ZHAW (School of Engineering, Institute of Applied Information Technology, Centre for AI) ed è guidata dal Dr. Dandolo Flumini."
         }
       },
-      "grantDetails": {
-        "label": "Finanziamento all’innovazione",
-        "title": "Finanziamento Innosuisse per progetti di innovazione",
-        "description": "Finanziamento non diluitivo della Confederazione svizzera per far progredire l’IA neuro-simbolica applicata alle decisioni di copertura deterministiche nei settori regolamentati.",
+      "project": {
+        "label": "Progetto di innovazione",
+        "title": "IA ibrida, logica e apprendimento, per la valutazione automatizzata dei sinistri",
+        "description": "Un progetto di innovazione Innosuisse, con la ZHAW, Università di scienze applicate di Zurigo, come partner di ricerca.",
         "visitLink": "Visita Innosuisse"
       },
       "cta": {
         "heading": "Scoprite di più sulla nostra tecnologia",
-        "description": "Scoprite come l’innovazione sostenuta da Innosuisse alimenta il motore dietro l’Automated Coverage Check.",
+        "description": "Scoprite come questa ricerca plasma il motore dietro l’Automated Coverage Check.",
         "exploreTech": "Esplora la nostra tecnologia",
         "bookDemo": "Richiedi una demo"
       }
@@ -80,7 +80,7 @@
         "titleLine1": "Partnership di ricerca",
         "titleLine2": "con la ZHAW",
         "description1": "Parte della tecnologia di True Aim viene sviluppata in collaborazione con la ZHAW, Università di scienze applicate di Zurigo, una delle principali università di ricerca applicata della Svizzera, riconosciuta per la ricerca deep tech in IA, data science e ingegneria, con una forte attenzione all’impiego in condizioni reali.",
-        "description2": "Il lavoro è sostenuto dal finanziamento all’innovazione di Innosuisse, con la ZHAW come partner di ricerca formale e True Aim come partner industriale per l’implementazione, per far progredire un’IA neuro-simbolica trasparente e pronta per la regolamentazione nei settori fortemente regolamentati."
+        "description2": "Il lavoro è sostenuto da Innosuisse, con la ZHAW come partner di ricerca formale e True Aim come partner industriale per l’implementazione, per far progredire un’IA neuro-simbolica trasparente e pronta per la regolamentazione nei settori fortemente regolamentati."
       },
       "research": {
         "heading": "Aree di ricerca",
@@ -106,7 +106,7 @@
         "description": "La ricerca è ospitata nella <schoolOfEngineering>School of Engineering</schoolOfEngineering> della ZHAW, in particolare nell’<init>Institute of Applied Information Technology (InIT)</init> e nel <cai>Centre for Artificial Intelligence (CAI)</cai>.",
         "dandolo": {
           "name": "Dr. Dandolo Flumini",
-          "bio": "Primo sviluppatore della tecnologia dietro l’Automated Coverage Check. Dottorato in matematica e informatica. Guida il progetto di innovazione di True Aim finanziato da Innosuisse."
+          "bio": "Primo sviluppatore della tecnologia dietro l’Automated Coverage Check. Dottorato in matematica e informatica. Guida il progetto di innovazione Innosuisse condotto con True Aim."
         },
         "lukas": {
           "name": "Dr. Lukas Lichtensteiger",
@@ -243,7 +243,7 @@
         "tagline": "Partner strategico e casa madre di True Aim"
       },
       "innosuisse": {
-        "tagline": "Finanziamento federale all’innovazione e validazione"
+        "tagline": "L’agenzia svizzera per l’innovazione"
       },
       "zhaw": {
         "tagline": "Collaborazione nella ricerca applicata"
