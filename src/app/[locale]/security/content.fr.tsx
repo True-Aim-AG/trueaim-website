@@ -37,8 +37,8 @@ export default async function SecurityPage({ params }: { params: Promise<{ local
             <section>
               <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">Cadres de conformité</h2>
               <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
-                <li><strong className="text-strong">ISO/IEC 27001:2022</strong> : certifié par A-LIGN, certificat ISMS-TR-090426, délivré le 4 septembre 2026, valable jusqu’au 4 septembre 2029.</li>
-                <li><strong className="text-strong">SOC 2 Type II</strong> : notre rapport (Security, du 1er mai au 31 juillet 2026) est disponible sous NDA.</li>
+                <li><strong className="text-strong">ISO/IEC 27001:2022</strong> : certifié par A-LIGN, certificat ISMS-TR-090426.</li>
+                <li><strong className="text-strong">SOC 2 Type II</strong> : audité.</li>
                 <li><strong className="text-strong">LPD suisse</strong> et <strong className="text-strong">RGPD</strong> : aligné en qualité de sous-traitant pour les données des clients.</li>
                 <li><strong className="text-strong">AI Act</strong> (règlement européen sur l’IA) : dossier technique IA (AI Technical File) tenu à jour pour Automated Coverage Check ; l’état de préparation actuel est documenté et suivi.</li>
               </ul>

@@ -18,7 +18,7 @@
         "soc2": {
           "name": "SOC 2 Type II",
           "status": "nda",
-          "description": "Notre rapport SOC 2 Type II est disponible sous NDA."
+          "description": "Contrôles de sécurité audités par un auditeur indépendant."
         },
         "gdpr": {
           "name": "RGPD",

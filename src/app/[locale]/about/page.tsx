@@ -35,7 +35,7 @@ const adviserMeta: Record<Adviser, { image?: string; linkedin?: string }> = {
   dandolo: { image: "/team/dandolo-flumini.jpg", linkedin: "https://www.linkedin.com/in/dandolo-flumini-a7971157/" },
   ivo: { image: "/team/ivo-furrer.webp", linkedin: "https://www.linkedin.com/in/ivo-furrer-41511242/" },
   christoph: { image: "/team/christoph-nabholz.webp", linkedin: "https://www.linkedin.com/in/christophnabholz/" },
-  maxence: { image: "/team/maxence-bizien.webp" },
+  maxence: { image: "/team/maxence-bizien.webp", linkedin: "https://www.linkedin.com/in/maxence-bizien-a53b177/" },
 };
 
 // Where the team and the advisers have worked and studied. Each logo is one
@@ -107,10 +107,48 @@ const awardMeta: Record<(typeof awards)[number], { image: string; width: number;
   ikn: { image: "/awards/ikn-italy.png", width: 167, height: 151, renderHeight: 72 },
 };
 
+/**
+ * How each photo sits in its round frame, in percent of the frame: the photo's
+ * width and the offset of its top left corner. The values come from the place
+ * and size of the face in each photo, so every face is about the same size
+ * and in the middle of its circle. A photo is never shown smaller than the
+ * frame, so a face that fills its photo stays as large as it is.
+ */
+const FRAMES: Record<string, { width: number; left: number; top: number }> = {
+  "/team/alin-koppandi.webp": { width: 178.7, left: -40.6, top: -18.5 },
+  "/team/arnaud-terville.webp": { width: 108.2, left: -2.7, top: 0.0 },
+  "/team/christoph-nabholz.webp": { width: 100.0, left: 0.0, top: 0.0 },
+  "/team/claudio.png": { width: 140.1, left: -5.8, top: -3.7 },
+  "/team/dandolo-flumini.jpg": { width: 100.0, left: 0.0, top: 0.0 },
+  "/team/dave.png": { width: 100.0, left: 0.0, top: -0.8 },
+  "/team/eric.png": { width: 100.0, left: 0.0, top: -5.3 },
+  "/team/frederic-brunner.webp": { width: 120.4, left: -9.2, top: -29.5 },
+  "/team/henrique-ferreira.webp": { width: 161.5, left: -34.0, top: -26.2 },
+  "/team/ivo-furrer.webp": { width: 100.0, left: 0.0, top: 0.0 },
+  "/team/kai-praschma.webp": { width: 157.7, left: -26.4, top: -13.4 },
+  "/team/kevin-sartori.webp": { width: 140.0, left: -16.0, top: -4.2 },
+  "/team/lukas-lichtensteiger.webp": { width: 150.1, left: -22.9, top: -0.9 },
+  "/team/maxence-bizien.webp": { width: 120.0, left: -11.2, top: -8.8 },
+  "/team/reuben-john.webp": { width: 185.2, left: -42.1, top: -11.4 },
+  "/team/rolf-schafroth.webp": { width: 100.0, left: 0.0, top: 0.0 },
+};
+
 /** A photo, or the initials on a lilac disc where there is no photo yet. */
 function Portrait({ src, name }: { src?: string; name: string }) {
   if (src) {
-    return <Image src={src} alt={name} width={96} height={96} className="h-24 w-24 rounded-full bg-lilac object-cover grayscale" />;
+    const frame = FRAMES[src] ?? { width: 100, left: 0, top: 0 };
+    return (
+      <div className="relative h-24 w-24 overflow-hidden rounded-full bg-lilac">
+        <Image
+          src={src}
+          alt={name}
+          width={192}
+          height={192}
+          className="absolute h-auto max-w-none grayscale"
+          style={{ width: `${frame.width}%`, left: `${frame.left}%`, top: `${frame.top}%` }}
+        />
+      </div>
+    );
   }
   const initials = name
     .split(" ")

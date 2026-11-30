@@ -63,7 +63,7 @@ Otus is an AI-powered expert for every team member, in every True Aim solution. 
 **URL:** https://trueaim.ai/en/trust/
 
 - ISO/IEC 27001:2022: certified.
-- SOC 2 Type II: report (Security, 1 May to 31 July 2026) available under NDA.
+- SOC 2 Type II: audited.
 - GDPR, Swiss FADP and DORA: aligned.
 - Every decision records the facts, the policy wording applied and the reasoning, so it can be reconstructed under audit, regulatory review or dispute.
 
