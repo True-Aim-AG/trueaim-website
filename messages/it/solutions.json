@@ -127,77 +127,136 @@
           "play": "Avvia l’animazione"
         }
       },
-      "problems": {
-        "heading": "Dove i team sinistri perdono tempo",
+      "gains": {
+        "heading": "Ogni sinistro gestito alla velocità delle prove",
+        "paragraphs": [
+          "Siamo convinti che i professionisti dei sinistri debbano dedicare la giornata al giudizio, non alle pratiche. True Aim legge il fascicolo, applica le vostre condizioni di polizza e prepara l’esito, perché ogni assicurato riceva una risposta rapida, equa e pienamente motivata."
+        ],
         "items": [
           {
-            "title": "Documenti in ogni formato",
-            "text": "Denunce, fatture, preventivi e foto arrivano per e-mail, portale e posta. I liquidatori li leggono pagina per pagina e reinseriscono i dati."
+            "title": "Liquidazione in minuti, non in settimane",
+            "text": "Una raccomandazione di copertura, con il calcolo completo, è in genere pronta entro due minuti dall’arrivo dei documenti."
           },
           {
-            "title": "Copertura verificata a mano",
-            "text": "Ogni voce viene confrontata con le condizioni di polizza a memoria o con una ricerca. Così due liquidatori possono arrivare a esiti diversi sugli stessi fatti."
+            "title": "Decisioni che reggono a ogni verifica",
+            "text": "Ogni importo è calcolato dalle vostre condizioni e cita la sua clausola. Gli stessi fatti portano alla stessa risposta, pronta per audit, reclamo o autorità di vigilanza."
           },
           {
-            "title": "Fatture difficili da contestare",
-            "text": "Senza prezzi di riferimento è difficile capire se il prezzo di un riparatore è nella norma, e un prezzo troppo alto sfugge facilmente."
+            "title": "Un costo dei sinistri sotto controllo",
+            "text": "Ogni fattura e ogni preventivo vengono confrontati con prezzi di riferimento. Pagate ciò che la riparazione deve costare."
           },
           {
-            "title": "Decisioni difficili da ricostruire",
-            "text": "Quando un cliente, un revisore o un’autorità chiede il perché, la risposta è dispersa tra e-mail, note e sistemi."
+            "title": "Liquidatori liberi per il lavoro che conta",
+            "text": "Lettura, reinserimento dei dati e solleciti sono già fatti. La competenza va ai sinistri complessi e agli assicurati."
           }
         ]
       },
-      "products": {
-        "heading": "I prodotti adatti al vostro processo sinistri",
+      "solutions": {
+        "heading": "Una soluzione per ogni fase del sinistro",
         "items": [
           {
             "title": "Data Extraction",
-            "text": "All’ingresso. Ogni documento del sinistro viene letto e trasformato in dati strutturati, con ogni valore collegato al suo punto nella fonte.",
+            "text": "Dal primo documento. Ogni file del sinistro diventa un dato strutturato e ricercabile, con ogni valore collegato alla sua fonte.",
             "link": "Scopri Data Extraction"
           },
           {
             "title": "Automated Coverage Check",
-            "text": "Alla valutazione. Ogni voce viene verificata rispetto alle vostre condizioni di polizza e alle vostre regole, con clausola, motivazione e importo.",
+            "text": "Alla decisione di copertura. Ogni voce viene verificata rispetto alle vostre condizioni di polizza. Clausola, motivazione e importo sono pronti per il vostro liquidatore.",
             "link": "Scopri Automated Coverage Check"
           },
           {
             "title": "Invoice Benchmarking",
-            "text": "Al controllo dei costi. Ogni voce di fattura viene confrontata con prezzi di riferimento per categoria di lavori e regione, e le voci sopra l’intervallo vengono segnalate.",
+            "text": "Prima del pagamento. Ogni voce di fattura viene confrontata con prezzi di riferimento per categoria di lavori e regione. I sovrapprezzi emergono subito.",
             "link": "Scopri Invoice Benchmarking"
           },
           {
             "title": "AI Damage Assessment & Reporting",
-            "text": "Alla stima del danno. Foto e documenti diventano un preventivo quantificato e un ambito dei lavori che il vostro liquidatore verifica.",
+            "text": "Alla stima del danno. Foto e documenti diventano un preventivo quantificato e un ambito dei lavori, pronti per la verifica.",
             "link": "Scopri AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",
-            "text": "In ogni fase. Un assistente per ogni liquidatore, che riassume un sinistro, prepara le e-mail e aiuta a pianificare la giornata. Non ha poteri decisionali.",
+            "text": "Accanto a ogni liquidatore. Otus riassume il fascicolo, prepara la corrispondenza e aiuta a pianificare il carico di lavoro. Le decisioni restano al vostro team.",
             "link": "Scopri Otus"
           }
         ]
       },
       "example": {
-        "heading": "Un danno da acqua, passo dopo passo",
-        "items": [
-          {
-            "title": "Il sinistro arriva",
-            "text": "I documenti del cliente vengono letti all’arrivo. Un documento o un dato mancante viene richiesto subito."
+        "heading": "Un sinistro, dalla denuncia alla liquidazione",
+        "scene": {
+          "alt": "Il fascicolo sinistro: ogni azione in ordine con il suo attore e il suo hash, e una vista forense raggruppata per attore",
+          "title": "Fascicolo del sinistro 62850",
+          "subtitle": "Ogni azione, in ordine",
+          "tabs": {
+            "timeline": "Cronologia",
+            "forensic": "Vista forense"
           },
-          {
-            "title": "Ogni voce viene verificata",
-            "text": "Il preventivo di riparazione viene confrontato con la polizza. Il pavimento è coperto, la lavastoviglie è esclusa in base alla clausola 4.2 e l’albergo è messo da parte per l’esame."
+          "phases": [
+            "Ricevuto",
+            "Letto",
+            "Verificato",
+            "Calcolato",
+            "Deciso",
+            "Liquidato"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Quattro documenti letti e classificati",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Controllo di integrità delle prove superato",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Ogni voce verificata rispetto alle condizioni",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Indennizzo calcolato: 3.936,33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Liquidatore",
+              "text": "Raccomandazione esaminata, indennizzo approvato",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Esame registrato",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agenti",
+            "engine": "Motore di regole",
+            "human": "Liquidatore"
           },
-          {
-            "title": "L’importo viene calcolato",
-            "text": "Franchigia, limiti e massimali vengono applicati e l’indennizzo è mostrato con il calcolo completo."
+          "actions": {
+            "one": "azione",
+            "many": "azioni"
           },
-          {
-            "title": "Il vostro liquidatore decide",
-            "text": "Il liquidatore esamina la raccomandazione, modifica una voce indicando il motivo e approva l’indennizzo. Ogni passaggio resta nell’audit trail."
-          }
-        ]
+          "verified": "6 azioni, ciascuna con autore e orario",
+          "exportLabel": "Esporta PDF",
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
       },
       "trust": {
         "heading": "Sicurezza e integrazione",

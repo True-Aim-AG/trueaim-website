@@ -127,77 +127,136 @@
           "play": "Lancer l’animation"
         }
       },
-      "problems": {
-        "heading": "Là où les équipes sinistres perdent du temps",
+      "gains": {
+        "heading": "Chaque sinistre traité à la vitesse des preuves",
+        "paragraphs": [
+          "Nous sommes convaincus que les professionnels du sinistre doivent consacrer leur journée au jugement, pas à la paperasse. True Aim lit le dossier, applique les conditions de votre police et prépare le résultat, pour que chaque assuré reçoive une réponse rapide, équitable et entièrement expliquée."
+        ],
         "items": [
           {
-            "title": "Des documents dans tous les formats",
-            "text": "Déclarations, factures, devis et photos arrivent par e-mail, portail et courrier. Les gestionnaires les lisent page par page et ressaisissent les données."
+            "title": "Un règlement en minutes, pas en semaines",
+            "text": "Une recommandation de couverture, avec son calcul complet, est généralement prête dans les deux minutes qui suivent l’arrivée des documents."
           },
           {
-            "title": "Une couverture vérifiée à la main",
-            "text": "Chaque ligne est comparée aux conditions de la police de mémoire ou par recherche. Deux gestionnaires peuvent donc conclure différemment sur les mêmes faits."
+            "title": "Des décisions qui résistent à l’examen",
+            "text": "Chaque montant est calculé à partir de vos conditions et cite sa clause. Les mêmes faits mènent à la même réponse, prête pour l’audit, la réclamation ou l’autorité de surveillance."
           },
           {
-            "title": "Des factures difficiles à contester",
-            "text": "Sans prix de référence, il est difficile de savoir si le prix d’un réparateur est dans la norme, et un prix trop élevé passe facilement inaperçu."
+            "title": "Une charge sinistres maîtrisée",
+            "text": "Chaque facture et chaque devis sont comparés à des prix de référence. Vous payez ce que la réparation doit coûter."
           },
           {
-            "title": "Des décisions difficiles à reconstituer",
-            "text": "Quand un client, un auditeur ou une autorité demande pourquoi, la réponse est dispersée entre e-mails, notes et systèmes."
+            "title": "Des gestionnaires disponibles pour l’essentiel",
+            "text": "La lecture, la ressaisie et les relances sont prises en charge. L’expertise va aux sinistres complexes et aux assurés."
           }
         ]
       },
-      "products": {
-        "heading": "Les produits adaptés à votre processus sinistres",
+      "solutions": {
+        "heading": "Une solution pour chaque étape du sinistre",
         "items": [
           {
             "title": "Data Extraction",
-            "text": "À la réception. Chaque document du sinistre est lu et transformé en données structurées, chaque valeur étant reliée à son emplacement dans la source.",
+            "text": "Dès le premier document. Chaque pièce du sinistre devient une donnée structurée et consultable, chaque valeur étant reliée à sa source.",
             "link": "Découvrir Data Extraction"
           },
           {
             "title": "Automated Coverage Check",
-            "text": "À l’évaluation. Chaque ligne est vérifiée au regard des conditions de votre police et de vos règles, avec la clause, le motif et le montant.",
+            "text": "À la décision de couverture. Chaque ligne est vérifiée au regard des conditions de votre police. La clause, le motif et le montant sont prêts pour votre gestionnaire.",
             "link": "Découvrir Automated Coverage Check"
           },
           {
             "title": "Invoice Benchmarking",
-            "text": "Au contrôle des coûts. Chaque ligne de facture est comparée à des prix de référence par corps de métier et par région, et les lignes au-dessus de la fourchette sont signalées.",
+            "text": "Avant le paiement. Chaque ligne de facture est comparée à des prix de référence par corps de métier et par région. Les surfacturations sont repérées tôt.",
             "link": "Découvrir Invoice Benchmarking"
           },
           {
             "title": "AI Damage Assessment & Reporting",
-            "text": "À l’évaluation des dommages. Photos et documents deviennent un devis chiffré et une étendue des travaux que votre gestionnaire vérifie.",
+            "text": "À l’évaluation des dommages. Photos et documents deviennent un devis chiffré et une étendue des travaux, prêts à être vérifiés.",
             "link": "Découvrir AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",
-            "text": "À chaque étape. Un assistant pour chaque gestionnaire, qui résume un sinistre, rédige des e-mails et aide à organiser la journée. Il n’a aucun pouvoir de décision.",
+            "text": "Aux côtés de chaque gestionnaire. Otus résume le dossier, rédige la correspondance et aide à organiser le portefeuille. Les décisions restent à votre équipe.",
             "link": "Découvrir Otus"
           }
         ]
       },
       "example": {
-        "heading": "Un dégât d’eau, étape par étape",
-        "items": [
-          {
-            "title": "Le sinistre arrive",
-            "text": "Les documents du client sont lus dès leur arrivée. Un document ou une information manquante est demandé aussitôt."
+        "heading": "Un sinistre, de la déclaration au règlement",
+        "scene": {
+          "alt": "Le dossier sinistre : chaque action dans l’ordre avec son acteur et son hachage, et une vue par acteur",
+          "title": "Dossier du sinistre 62850",
+          "subtitle": "Chaque action, dans l’ordre",
+          "tabs": {
+            "timeline": "Chronologie",
+            "forensic": "Vue par acteur"
           },
-          {
-            "title": "Chaque ligne est vérifiée",
-            "text": "Le devis de réparation est confronté à la police. Le sol est couvert, le lave-vaisselle est exclu selon la clause 4.2 et l’hôtel est mis de côté pour examen."
+          "phases": [
+            "Reçu",
+            "Lu",
+            "Vérifié",
+            "Calculé",
+            "Décidé",
+            "Réglé"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Quatre documents lus et classés",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Contrôle d’intégrité des preuves réussi",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Moteur de règles",
+              "text": "Chaque ligne vérifiée au regard des conditions",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Moteur de règles",
+              "text": "Indemnisation calculée : 3 936,33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Gestionnaire",
+              "text": "Recommandation examinée, indemnisation validée",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Moteur de règles",
+              "text": "Examen consigné",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agents",
+            "engine": "Moteur de règles",
+            "human": "Gestionnaire"
           },
-          {
-            "title": "Le montant est calculé",
-            "text": "La franchise, les limites et les plafonds sont appliqués, et l’indemnisation est présentée avec son calcul complet."
+          "actions": {
+            "one": "action",
+            "many": "actions"
           },
-          {
-            "title": "Votre gestionnaire décide",
-            "text": "Le gestionnaire examine la recommandation, modifie une ligne en indiquant le motif et valide l’indemnisation. Chaque étape reste dans la piste d’audit."
-          }
-        ]
+          "verified": "6 actions, chacune avec son auteur et son heure",
+          "exportLabel": "Exporter en PDF",
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
+        }
       },
       "trust": {
         "heading": "Sécurité et intégration",

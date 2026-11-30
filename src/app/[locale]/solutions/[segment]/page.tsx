@@ -8,6 +8,7 @@ import {
   CtaBand,
   FaqSection,
   FeatureCards,
+  FigureSection,
   Points,
   PageHero,
   Quote,
@@ -23,12 +24,14 @@ import {
   CoverageGlassScene,
   FlowScene,
   QueueScene,
+  RecordGlassScene,
   RecordScene,
   productIcons,
   type ClaimSceneData,
   type CoverageGlassData,
   type FlowSceneData,
   type QueueSceneData,
+  type RecordGlassData,
   type RecordSceneData,
 } from "@/components/products";
 import type { BrandIconName } from "@/components/brand/BrandIcon";
@@ -53,7 +56,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Brand icons for each page's first row of cards, in the order of the copy (V5). */
 const icons: Partial<Record<Solution["key"], BrandIconName[]>> = {
-  insurers: ["ingestion", "rules", "match", "traceability"],
   brokers: ["ingestion", "decision", "structure"],
   tpas: ["learning-loop", "rules", "traceability"],
   warranty: ["decision", "quality", "human-review"],
@@ -124,20 +126,22 @@ function sections(solution: Solution, t: Translate) {
   );
 
   switch (key) {
-    // The pilot of the fuller page: the segment's problems, the products along its workflow in the
-    // order a claim meets them, one claim step by step, then security and integration in short.
+    // The pilot of the fuller page, in the layouts of the product pages: what the insurer gains, the
+    // solutions in the order a claim meets them, one claim as its record, then security and integration.
     case "insurers":
       return (
         <>
-          <FeatureCards
-            heading={t(`${key}.problems.heading`)}
-            columns={4}
-            items={(t.raw(`${key}.problems.items`) as FeatureCard[]).map((item, index) => ({ ...item, icon: icons[key]?.[index] }))}
+          <SplitText
+            heading={t(`${key}.gains.heading`)}
+            paragraphs={t.raw(`${key}.gains.paragraphs`) as string[]}
+            image={{ src: "/brand/3d/target.webp", alt: t(`${key}.gains.heading`), width: 640, height: 640 }}
             tone="white"
-          />
+          >
+            <Points items={t.raw(`${key}.gains.items`) as Point[]} />
+          </SplitText>
           <FeatureCards
-            heading={t(`${key}.products.heading`)}
-            items={(t.raw(`${key}.products.items`) as { title: string; text: string; link: string }[]).map((item, index) => ({
+            heading={t(`${key}.solutions.heading`)}
+            items={(t.raw(`${key}.solutions.items`) as { title: string; text: string; link: string }[]).map((item, index) => ({
               title: item.title,
               text: item.text,
               icon: productIcons[products[index].key],
@@ -146,12 +150,9 @@ function sections(solution: Solution, t: Translate) {
             }))}
             tone="tint"
           />
-          <FeatureCards
-            heading={t(`${key}.example.heading`)}
-            columns={4}
-            items={(t.raw(`${key}.example.items`) as FeatureCard[]).map((item, index) => ({ ...item, number: String(index + 1) }))}
-            tone="white"
-          />
+          <FigureSection heading={t(`${key}.example.heading`)} tone="white">
+            <RecordGlassScene data={t.raw(`${key}.example.scene`) as RecordGlassData} />
+          </FigureSection>
           <SplitText
             heading={t(`${key}.trust.heading`)}
             paragraphs={t.raw(`${key}.trust.paragraphs`) as string[]}

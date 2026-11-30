@@ -127,77 +127,136 @@
           "play": "Animation abspielen"
         }
       },
-      "problems": {
-        "heading": "Wo Schadenteams Zeit verlieren",
+      "gains": {
+        "heading": "Jeder Schaden beantwortet, so schnell wie die Nachweise vorliegen",
+        "paragraphs": [
+          "Wir sind überzeugt: Schadenexperten sollten ihren Tag mit Urteilsvermögen verbringen, nicht mit Papierarbeit. True Aim liest die Akte, wendet Ihre Versicherungsbedingungen an und bereitet das Ergebnis vor. So erhält jeder Versicherungsnehmer eine schnelle, faire und vollständig begründete Antwort."
+        ],
         "items": [
           {
-            "title": "Dokumente in jedem Format",
-            "text": "Schadenmeldungen, Rechnungen, Kostenvoranschläge und Fotos kommen per E-Mail, Portal und Post. Sachbearbeiter lesen sie Seite für Seite und geben die Angaben neu ein."
+            "title": "Regulierung in Minuten statt Wochen",
+            "text": "Eine Deckungsempfehlung mit vollständiger Berechnung liegt in der Regel innerhalb von zwei Minuten nach Eingang der Dokumente vor."
           },
           {
-            "title": "Deckung von Hand geprüft",
-            "text": "Jede Position wird aus dem Gedächtnis oder per Suche mit den Versicherungsbedingungen verglichen. So kommen zwei Sachbearbeiter bei gleichen Fakten zu verschiedenen Ergebnissen."
+            "title": "Entscheidungen, die jeder Prüfung standhalten",
+            "text": "Jeder Betrag wird aus Ihren Bedingungen berechnet und nennt seine Klausel. Gleiche Fakten führen zum gleichen Ergebnis, bereit für Revision, Beschwerde oder Aufsicht."
           },
           {
-            "title": "Rechnungen schwer zu hinterfragen",
-            "text": "Ohne Referenzpreise ist kaum zu erkennen, ob der Preis eines Handwerkers im üblichen Rahmen liegt. Ein zu hoher Preis wird leicht übersehen."
+            "title": "Schadenaufwand, auf den Sie sich verlassen können",
+            "text": "Jede Rechnung und jeder Kostenvoranschlag wird an Referenzpreisen gemessen. Sie zahlen, was die Reparatur kosten sollte."
           },
           {
-            "title": "Entscheidungen schwer nachzuvollziehen",
-            "text": "Fragt ein Kunde, ein Prüfer oder die Aufsicht nach dem Grund, liegt die Antwort verteilt in E-Mails, Notizen und Systemen."
+            "title": "Sachbearbeiter frei für die Arbeit, die sie braucht",
+            "text": "Lesen, Neueingabe und Nachfassen sind erledigt. Die Expertise fließt in komplexe Schäden und in die Kundenbetreuung."
           }
         ]
       },
-      "products": {
-        "heading": "Die Produkte für Ihren Schadenprozess",
+      "solutions": {
+        "heading": "Eine Lösung für jede Phase des Schadens",
         "items": [
           {
             "title": "Data Extraction",
-            "text": "Bei der Erfassung. Jedes Dokument zum Schaden wird gelesen und in strukturierte Daten überführt. Jeder Wert ist mit seiner Stelle in der Quelle verknüpft.",
+            "text": "Ab dem ersten Dokument. Jede Datei zum Schaden wird zu strukturierten, durchsuchbaren Daten. Jeder Wert ist mit seiner Quelle verknüpft.",
             "link": "Data Extraction entdecken"
           },
           {
             "title": "Automated Coverage Check",
-            "text": "Bei der Prüfung. Jede Position wird anhand Ihrer Versicherungsbedingungen und Regeln geprüft, mit Klausel, Begründung und Betrag.",
+            "text": "Bei der Deckungsentscheidung. Jede Position wird anhand Ihrer Versicherungsbedingungen geprüft. Klausel, Begründung und Betrag liegen für Ihren Sachbearbeiter bereit.",
             "link": "Automated Coverage Check entdecken"
           },
           {
             "title": "Invoice Benchmarking",
-            "text": "Bei der Kostenkontrolle. Jede Rechnungsposition wird mit Referenzpreisen nach Gewerk und Region verglichen. Positionen über dem Rahmen werden markiert.",
+            "text": "Vor der Zahlung. Jede Rechnungsposition wird an Referenzpreisen nach Gewerk und Region gemessen. Überhöhte Preise fallen früh auf.",
             "link": "Invoice Benchmarking entdecken"
           },
           {
             "title": "AI Damage Assessment & Reporting",
-            "text": "Bei der Schadenbewertung. Fotos und Dokumente werden zu einem Kostenvoranschlag und einem Reparaturumfang, die Ihr Sachbearbeiter prüft.",
+            "text": "Bei der Schadenbewertung. Fotos und Dokumente werden zu einem Kostenvoranschlag und einem Reparaturumfang, bereit zur Prüfung.",
             "link": "AI Damage Assessment & Reporting entdecken"
           },
           {
             "title": "Otus",
-            "text": "In jedem Schritt. Ein Assistent für jeden Sachbearbeiter, der einen Schaden zusammenfasst, E-Mails entwirft und den Tag planen hilft. Er hat keine Entscheidungsrechte.",
+            "text": "An der Seite jedes Sachbearbeiters. Otus fasst die Akte zusammen, entwirft die Korrespondenz und hilft, den Arbeitsvorrat zu planen. Die Entscheidungen bleiben bei Ihrem Team.",
             "link": "Otus kennenlernen"
           }
         ]
       },
       "example": {
-        "heading": "Ein Wasserschaden, Schritt für Schritt",
-        "items": [
-          {
-            "title": "Der Schaden geht ein",
-            "text": "Die Dokumente des Kunden werden beim Eingang gelesen. Fehlt ein Dokument oder eine Angabe, wird sofort nachgefragt."
+        "heading": "Ein Schaden, von der Meldung bis zur Regulierung",
+        "scene": {
+          "alt": "Die Schadenakte: jede Aktion in ihrer Reihenfolge mit Akteur und Hash, und eine forensische Ansicht nach Akteur gruppiert",
+          "title": "Akte zu Schaden 62850",
+          "subtitle": "Jede Handlung, der Reihe nach",
+          "tabs": {
+            "timeline": "Zeitleiste",
+            "forensic": "Forensische Ansicht"
           },
-          {
-            "title": "Jede Position wird geprüft",
-            "text": "Der Kostenvoranschlag wird anhand der Police geprüft. Der Boden ist gedeckt, der Geschirrspüler nach Klausel 4.2 ausgeschlossen und das Hotel zur Prüfung zurückgestellt."
+          "phases": [
+            "Eingegangen",
+            "Gelesen",
+            "Geprüft",
+            "Berechnet",
+            "Entschieden",
+            "Reguliert"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Vier Dokumente gelesen und klassifiziert",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Integritätsprüfung der Nachweise bestanden",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Jede Position anhand der Bedingungen geprüft",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Auszahlung berechnet: 3.936,33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Sachbearbeiter",
+              "text": "Empfehlung geprüft, Auszahlung freigegeben",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Prüfung protokolliert",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agenten",
+            "engine": "Regel-Engine",
+            "human": "Sachbearbeiter"
           },
-          {
-            "title": "Der Betrag wird berechnet",
-            "text": "Selbstbehalt, Limiten und Obergrenzen werden angewendet. Die Auszahlung wird mit der vollständigen Berechnung gezeigt."
+          "actions": {
+            "one": "Aktion",
+            "many": "Aktionen"
           },
-          {
-            "title": "Ihr Sachbearbeiter entscheidet",
-            "text": "Der Sachbearbeiter prüft die Empfehlung, ändert Positionen mit Begründung und gibt die Auszahlung frei. Jeder Schritt bleibt im Audit-Trail."
-          }
-        ]
+          "verified": "6 Aktionen, jede mit Bearbeiter und Zeitpunkt",
+          "exportLabel": "PDF exportieren",
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
       },
       "trust": {
         "heading": "Sicherheit und Integration",

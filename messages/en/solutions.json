@@ -127,77 +127,136 @@
           "play": "Play animation"
         }
       },
-      "problems": {
-        "heading": "Where claims teams lose time",
+      "gains": {
+        "heading": "Every claim answered at the speed of the evidence",
+        "paragraphs": [
+          "We believe claims professionals should spend their day on judgement, not on paperwork. True Aim reads the file, applies your policy wording and prepares the outcome, so every policyholder receives a fast, fair and fully explained answer."
+        ],
         "items": [
           {
-            "title": "Documents in every format",
-            "text": "Claim forms, invoices, estimates and photographs arrive by email, portal and post. Adjusters read them page by page and re-key the details."
+            "title": "Settlement in minutes, not weeks",
+            "text": "A coverage recommendation with its full calculation is typically ready within two minutes of the documents arriving."
           },
           {
-            "title": "Coverage checked by hand",
-            "text": "Each line is compared with the policy wording from memory or by search, so two adjusters can reach different answers on the same facts."
+            "title": "Decisions that stand up to scrutiny",
+            "text": "Every amount is calculated from your wording and quotes its clause. The same facts lead to the same answer, ready for audit, complaint or regulator."
           },
           {
-            "title": "Invoices hard to challenge",
-            "text": "Without a benchmark it is difficult to tell whether a repairer's price is in range, and a high price is easy to miss."
+            "title": "Indemnity spend you can stand behind",
+            "text": "Every invoice and estimate is measured against benchmark prices, so you pay what the repair should cost."
           },
           {
-            "title": "Decisions hard to reconstruct",
-            "text": "When a customer, an auditor or a regulator asks why, the answer is spread across emails, notes and systems."
+            "title": "Adjusters free for the work that needs them",
+            "text": "Reading, re-keying and chasing are taken care of. Expertise goes to complex losses and to customers."
           }
         ]
       },
-      "products": {
-        "heading": "The products that fit your claims workflow",
+      "solutions": {
+        "heading": "A solution for every stage of the claim",
         "items": [
           {
             "title": "Data Extraction",
-            "text": "At intake. Every document on the claim is read and turned into structured data, with each value linked to its place in the source.",
+            "text": "From the first document. Every file on the claim becomes structured, searchable data, with each value linked to its source.",
             "link": "Explore Data Extraction"
           },
           {
             "title": "Automated Coverage Check",
-            "text": "At assessment. Each line is checked against your policy wording and rules, with the clause, the reason and the amount shown.",
+            "text": "At the coverage decision. Each line is checked against your policy wording, with the clause, the reason and the amount ready for your adjuster.",
             "link": "Explore Automated Coverage Check"
           },
           {
             "title": "Invoice Benchmarking",
-            "text": "At cost control. Each invoice line is compared with a benchmark by trade and region, and lines above the range are marked.",
+            "text": "Before payment. Every invoice line is measured against benchmark prices by trade and region, so overcharges are caught early.",
             "link": "Explore Invoice Benchmarking"
           },
           {
             "title": "AI Damage Assessment & Reporting",
-            "text": "At damage assessment. Photographs and documents become a priced estimate and a scope of work for your adjuster to review.",
+            "text": "At the assessment. Photographs and documents become a priced estimate and a scope of work, ready for review.",
             "link": "Explore AI Damage Assessment & Reporting"
           },
           {
             "title": "Otus",
-            "text": "At every step. An assistant for each adjuster that summarises a claim, drafts emails and helps plan the day. It has no decision rights.",
+            "text": "Alongside every adjuster. Otus summarises the file, drafts the correspondence and helps plan the caseload. The decisions stay with your team.",
             "link": "Meet Otus"
           }
         ]
       },
       "example": {
-        "heading": "One water damage claim, step by step",
-        "items": [
-          {
-            "title": "The claim arrives",
-            "text": "The customer's documents are read as they come in. A missing document or detail is requested at once."
+        "heading": "One claim, from first notice to settlement",
+        "scene": {
+          "alt": "The claim record: every action in order with its actor and its hash, and a forensic view grouped by actor",
+          "title": "Claim 62850 Record",
+          "subtitle": "Every action, in order",
+          "tabs": {
+            "timeline": "Timeline",
+            "forensic": "Forensic view"
           },
-          {
-            "title": "Each line is checked",
-            "text": "The repair estimate is tested against the policy. The floor is covered, the dishwasher is excluded under clause 4.2 and the hotel is set aside for review."
+          "phases": [
+            "Received",
+            "Read",
+            "Checked",
+            "Calculated",
+            "Decided",
+            "Settled"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Four documents read and classified",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Evidence integrity check passed",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Each line checked against the wording",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Payout calculated: 3'936.33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Adjuster",
+              "text": "Recommendation reviewed, payout approved",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Review recorded",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agents",
+            "engine": "Rules engine",
+            "human": "Adjuster"
           },
-          {
-            "title": "The amount is calculated",
-            "text": "The deductible, limits and caps are applied, and the payout is shown with its full calculation."
+          "actions": {
+            "one": "action",
+            "many": "actions"
           },
-          {
-            "title": "Your adjuster decides",
-            "text": "The adjuster reviews the recommendation, changes any line with a reason and approves the payout. Every step is kept in the audit trail."
-          }
-        ]
+          "verified": "6 actions, each with its author and time",
+          "exportLabel": "Export PDF",
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "trust": {
         "heading": "Security and integration",
