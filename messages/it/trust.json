@@ -118,23 +118,6 @@
         }
       }
     },
-    "faq": {
-      "heading": "Domande su sicurezza e conformità",
-      "items": [
-        {
-          "question": "Quali certificazioni possiede True Aim?",
-          "answer": "True Aim è certificato ISO/IEC 27001:2022. Il nostro rapporto SOC 2 Type II (Security, dal 1° maggio al 31 luglio 2026) è disponibile previa NDA. I nostri controlli sono allineati al GDPR, alla LPD svizzera e a DORA."
-        },
-        {
-          "question": "True Aim decide i sinistri senza una persona?",
-          "answer": "Non per impostazione predefinita. True Aim prepara una raccomandazione con i fatti, le regole e il ragionamento, e una persona la conferma. L’automazione completa opera solo per i tipi di sinistro per cui voi e la vostra autorità di vigilanza lo consentite."
-        },
-        {
-          "question": "Una decisione può essere controllata a posteriori?",
-          "answer": "Sì. Ogni decisione viene registrata con i suoi input, le regole applicate e il documento di origine dietro ogni cifra, e qualsiasi decisione può essere rieseguita con lo stesso risultato."
-        }
-      ]
-    },
     "cta": {
       "heading": "Vedete True Aim all’opera sui vostri sinistri",
       "description": "Portate le vostre fatture, i vostri sinistri o i vostri rapporti danni e la demo mostra il risultato finale.",

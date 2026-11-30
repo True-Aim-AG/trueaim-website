@@ -118,23 +118,6 @@
         }
       }
     },
-    "faq": {
-      "heading": "Fragen zu Sicherheit und Compliance",
-      "items": [
-        {
-          "question": "Welche Zertifizierungen hat True Aim?",
-          "answer": "True Aim ist nach ISO/IEC 27001:2022 zertifiziert. Unser Bericht nach SOC 2 Type II (Security, 1. Mai bis 31. Juli 2026) ist unter NDA erhältlich. Unsere Kontrollen sind an der DSGVO, dem Schweizer DSG und DORA ausgerichtet."
-        },
-        {
-          "question": "Entscheidet True Aim Schäden ohne menschliche Beteiligung?",
-          "answer": "Standardmäßig nicht. True Aim bereitet eine Empfehlung mit den Fakten, den Regeln und der Begründung vor, und eine Person bestätigt sie. Vollautomatisierung läuft nur für die Schadenarten, bei denen Sie und Ihre Aufsichtsbehörde es zulassen."
-        },
-        {
-          "question": "Kann eine Entscheidung im Nachhinein geprüft werden?",
-          "answer": "Ja. Jede Entscheidung wird mit ihren Eingaben, den angewandten Regeln und dem Quelldokument hinter jeder Zahl protokolliert, und jede Entscheidung kann mit demselben Ergebnis erneut ausgeführt werden."
-        }
-      ]
-    },
     "cta": {
       "heading": "Erleben Sie True Aim an Ihren eigenen Schadenfällen",
       "description": "Bringen Sie Ihre eigenen Rechnungen, Schäden oder Schadenberichte mit, und die Demo zeigt das fertige Ergebnis.",

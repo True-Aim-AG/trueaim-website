@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Check, MapPin, Shield } from "lucide-react";
+import { ArrowRight, Check, Shield } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import {
@@ -7,18 +7,17 @@ import {
   CARD,
   CARD_HOVER,
   CtaBand,
-  FaqSection,
   PageHero,
   SECTION_LILAC,
   SectionHead,
   SplitText,
   type BadgeItem,
-  type FaqItem,
 } from "@/components/content";
 import { ShieldTick } from "@/components/brand";
 import { HexDot } from "@/components/products/scenes/marks";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { cn } from "@/lib/utils";
+import { SWITZERLAND_OUTLINE, SWITZERLAND_VIEWBOX } from "./switzerland-outline";
 
 const PATH = "/trust";
 
@@ -47,26 +46,45 @@ const documents = [
   { key: "aiTransparency", href: "/ai-transparency" },
 ] as const;
 
-/** The Swiss pin on the brand texture, in the page's card style. */
+/**
+ * Switzerland as one piece of glass: the country's outline cuts the glass material, a soft shade
+ * lies under it and a rim of light runs along the border. No frame, no pin.
+ */
 function ResidencyVisual({ label }: { label: string }) {
+  const { width, height } = SWITZERLAND_VIEWBOX;
   return (
-    <div className={cn(CARD, "relative min-h-[340px] w-full overflow-hidden")}>
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-cover"
-        style={{ backgroundImage: "url(/brand/textures/circular-light.webp)", backgroundPosition: "50% 50%" }}
-      />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(251,252,253,.4)_0%,rgba(251,252,253,.1)_100%)]" />
-      <div className="relative grid min-h-[340px] place-items-center">
-        <div className="text-center">
-          <div className="glass mx-auto grid h-16 w-16 place-items-center rounded-full">
-            <MapPin strokeWidth={1.5} className="relative h-7 w-7 text-accent" />
-          </div>
-          <p className="mt-6 inline-block rounded-pill bg-card px-4 py-1.5 font-display text-[15px] font-semibold text-strong shadow-swatch">
-            {label}
-          </p>
-        </div>
-      </div>
+    <div className="relative w-full max-w-[560px]" style={{ aspectRatio: `${width} / ${height}` }}>
+      <svg aria-hidden viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <path id="switzerland-outline" d={SWITZERLAND_OUTLINE} />
+          <clipPath id="switzerland-clip" clipPathUnits="objectBoundingBox">
+            <use href="#switzerland-outline" transform={`scale(${1 / width} ${1 / height})`} />
+          </clipPath>
+          <filter id="switzerland-shade" x="-20%" y="-20%" width="140%" height="150%">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+        </defs>
+        <use
+          href="#switzerland-outline"
+          transform="translate(0 22)"
+          filter="url(#switzerland-shade)"
+          style={{ fill: "color-mix(in oklab, var(--glass-shade) 20%, transparent)" }}
+        />
+      </svg>
+      <div aria-hidden className="glass absolute inset-0" style={{ clipPath: "url(#switzerland-clip)" }} />
+      <svg aria-hidden viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
+        <defs>
+          <linearGradient id="switzerland-rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style={{ stopColor: "var(--glass-rim-hi)" }} />
+            <stop offset="0.5" style={{ stopColor: "var(--glass-rim-lo)" }} />
+            <stop offset="1" style={{ stopColor: "var(--glass-rim-hi)" }} />
+          </linearGradient>
+        </defs>
+        <use href="#switzerland-outline" fill="none" stroke="url(#switzerland-rim)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+      </svg>
+      <p className="absolute left-[52%] top-[52%] -translate-x-1/2 -translate-y-1/2 font-display text-[17px] font-semibold tracking-[0.01em] text-strong">
+        {label}
+      </p>
     </div>
   );
 }
@@ -75,7 +93,6 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("trust");
-  const faqs = t.raw("faq.items") as FaqItem[];
 
   const badgeItems: BadgeItem[] = badges.map((key) => {
     const status = t(`badges.items.${key}.status`) as "certified" | "nda" | "pending" | "aligned";
@@ -90,7 +107,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <PageSeo locale={locale} path={PATH} template="trust" faqs={faqs} />
+      <PageSeo locale={locale} path={PATH} template="trust" />
 
       <PageHero
         eyebrow={t("hero.eyebrow")}
@@ -157,8 +174,6 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
           ))}
         </ul>
       </SplitText>
-
-      <FaqSection heading={t("faq.heading")} faqs={faqs} />
 
       <section className={SECTION_LILAC}>
         <div className="mx-auto max-w-7xl">
