@@ -30,6 +30,28 @@
         "heading": "Erleben Sie True Aim an Ihren eigenen Schadenfällen",
         "lede": "Bringen Sie aktuelle Schäden, Rechnungen oder Schadenberichte mit, und wir zeigen Ihnen das fertige Ergebnis.",
         "button": "Demo buchen"
+      },
+      "trust": {
+        "heading": "Sicherheit und Integration",
+        "paragraphs": [
+          "True Aim arbeitet neben den Systemen, die Ihr Schadenteam bereits nutzt. Jede Handlung, von einem Menschen oder von der KI, wird mit Zeitpunkt und Quelle festgehalten."
+        ],
+        "items": [
+          {
+            "title": "Zertifizierte Sicherheit",
+            "text": "Zertifiziert nach ISO/IEC 27001:2022. Unser Bericht nach SOC 2 Type II ist unter NDA erhältlich."
+          },
+          {
+            "title": "Hosting in der Schweiz",
+            "text": "Hosting und KI-Inferenz bleiben in der Schweiz, im EWR oder im Vereinigten Königreich."
+          },
+          {
+            "title": "Ihre Systeme bleiben",
+            "text": "Dokumente kommen aus jedem Kanal oder direkt aus Ihren Schaden- und Dokumentensystemen."
+          }
+        ],
+        "link": "Zum Trust Center",
+        "imageAlt": "Ein Schild mit dem True Aim Symbol"
       }
     },
     "insurers": {
@@ -258,28 +280,6 @@
           "play": "Animation abspielen"
         }
       },
-      "trust": {
-        "heading": "Sicherheit und Integration",
-        "paragraphs": [
-          "True Aim arbeitet neben den Systemen, die Ihr Schadenteam bereits nutzt. Jede Handlung, von einem Menschen oder von der KI, wird mit Zeitpunkt und Quelle festgehalten."
-        ],
-        "items": [
-          {
-            "title": "Zertifizierte Sicherheit",
-            "text": "Zertifiziert nach ISO/IEC 27001:2022. Unser Bericht nach SOC 2 Type II ist unter NDA erhältlich."
-          },
-          {
-            "title": "Hosting in der Schweiz",
-            "text": "Hosting und KI-Inferenz bleiben in der Schweiz, im EWR oder im Vereinigten Königreich."
-          },
-          {
-            "title": "Ihre Systeme bleiben",
-            "text": "Dokumente kommen aus jedem Kanal oder direkt aus Ihren Schaden- und Dokumentensystemen."
-          }
-        ],
-        "link": "Zum Trust Center",
-        "imageAlt": "Ein Schild mit dem True Aim Symbol"
-      },
       "faq": [
         {
           "question": "Welche Sparten unterstützt True Aim?",
@@ -304,6 +304,119 @@
         "title": "Schäden vom ersten Anruf an erfasst und bearbeitet",
         "summary": "Makler sind nach einem Schaden oft die erste Anlaufstelle. Mit True Aim werden Sach-, Kfz- und Haftpflichtschäden beim ersten Kontakt erfasst, anhand der Police geprüft und in Bewegung gehalten. Ihr Kunde ist bei jedem Schritt informiert, und die Entscheidung des Versicherers wird vollständig erklärt, Position für Position.",
         "scene": {
+          "alt": "Ein Wasserschaden, Position für Position geprüft: Jede Position ist mit der Klausel der Police verknüpft, auf der sie beruht, die Auszahlung wird berechnet, und der Sachbearbeiter trifft die endgültige Entscheidung",
+          "title": "Wasserschaden",
+          "reference": "Schaden 62850",
+          "columns": {
+            "description": "Beschreibung",
+            "quantity": "Menge",
+            "claimed": "Gefordert",
+            "covered": "Gedeckt"
+          },
+          "groups": [
+            {
+              "kind": "approved",
+              "label": "Gedeckt",
+              "total": "4.086,33",
+              "lines": [
+                {
+                  "description": "Boden ersetzen",
+                  "quantity": "18 × m²",
+                  "claimed": "2.860,00",
+                  "covered": "2.860,00"
+                },
+                {
+                  "description": "Trocknung",
+                  "quantity": "3 × Tag",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Verputzen und Streichen",
+                  "quantity": "2 × Wand",
+                  "claimed": "686,33",
+                  "covered": "686,33"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "label": "Ausgeschlossen",
+              "total": "0,00",
+              "lines": [
+                {
+                  "description": "Geschirrspüler, Ersatz",
+                  "quantity": "1 × Stück",
+                  "claimed": "1.126,30",
+                  "covered": "0,00"
+                }
+              ]
+            },
+            {
+              "kind": "referred",
+              "label": "Zur Prüfung zurückgestellt",
+              "total": "321,10",
+              "lines": [
+                {
+                  "description": "Hotel",
+                  "quantity": "4 × Nacht",
+                  "claimed": "642,18",
+                  "covered": "321,10"
+                }
+              ]
+            }
+          ],
+          "deductibleLabel": "Selbstbeteiligung",
+          "deductible": "150,00",
+          "payoutLabel": "Auszahlung",
+          "payout": "3.936,33",
+          "policyLabel": "Police",
+          "clauseWord": "Klausel",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Plötzlicher Wasserschaden am Gebäude ist gedeckt."
+            },
+            {
+              "ref": "4.2",
+              "text": "Haushaltsgeräte sind ausgeschlossen."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotelkosten sind bis zur Prüfung auf die Hälfte begrenzt."
+            }
+          ],
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Auszahlung freigeben"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
+      },
+      "gains": {
+        "heading": "Vom ersten Anruf bis zur klaren Antwort für Ihren Kunden",
+        "paragraphs": [
+          "Wir sind überzeugt: Der Wert eines Maklers liegt in Beratung und Beziehung, nicht in der Verwaltung rund um einen Schaden. True Aim erfasst den Schaden beim ersten Kontakt, prüft ihn anhand der Police und hält alle Beteiligten informiert. So erklären Sie Ihrem Kunden jedes Ergebnis mit Sicherheit."
+        ],
+        "items": [
+          {
+            "title": "Verwaltungsaufwand entfällt",
+            "text": "Schäden werden erfasst, gelesen und abgelegt, sobald sie eintreffen. Ihr Team gibt keine Angaben mehr neu ein und muss keinen Dokumenten mehr hinterherlaufen."
+          },
+          {
+            "title": "Konsistente Entscheidungen",
+            "text": "Dieselben Fakten führen zur selben Antwort, wer auch immer den Schaden prüft."
+          },
+          {
+            "title": "Eine Akte für alle Beteiligten",
+            "text": "Ihr Kunde, der Versicherer und der Reparaturbetrieb arbeiten alle mit derselben Schadenakte, so dass jeder denselben Status sieht."
+          }
+        ]
+      },
+      "example": {
+        "heading": "Eine Schadenakte für Ihren Kunden, den Versicherer und den Reparaturbetrieb",
+        "scene": {
           "alt": "Schäden kommen über vier Kanäle an, laufen in einer Akte zusammen, und alle Beteiligten werden daraus auf dem Laufenden gehalten",
           "channelsLabel": "Eingang über jeden Kanal",
           "channels": [
@@ -325,7 +438,7 @@
               },
               {
                 "label": "Ereignis",
-                "value": "Wasserschaden, Küche"
+                "value": "Sachschaden"
               },
               {
                 "label": "Dokumente",
@@ -352,25 +465,10 @@
               "name": "Sachbearbeiter",
               "text": "Zugewiesen, Dokumente bereits gelesen"
             }
-          ]
+          ],
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
-      },
-      "benefits": {
-        "heading": "Was das für Ihr Team bedeutet",
-        "items": [
-          {
-            "title": "Verwaltungsaufwand entfällt",
-            "text": "Schäden werden erfasst, gelesen und abgelegt, sobald sie eintreffen. Ihr Team gibt keine Angaben mehr neu ein und muss keinen Dokumenten mehr hinterherlaufen."
-          },
-          {
-            "title": "Konsistente Entscheidungen",
-            "text": "Dieselben Fakten führen zur selben Antwort, wer auch immer den Schaden prüft."
-          },
-          {
-            "title": "Eine Akte für alle Beteiligten",
-            "text": "Ihr Kunde, der Versicherer und der Reparaturbetrieb arbeiten alle mit derselben Schadenakte, so dass jeder denselben Status sieht."
-          }
-        ]
       },
       "faq": [
         {
@@ -396,48 +494,40 @@
         "title": "Mehr Schäden pro Sachbearbeiter, im Rahmen jedes Mandats",
         "summary": "True Aim ist Ihre agentenbasierte Orchestrierungsschicht und berechnet die Deckung Position für Position anhand der Bedingungen jedes einzelnen Versicherers. Wir prüfen jede Rechnung anhand empirischer Marktreferenzen und halten jedes Ergebnis mit Herkunftsnachweis auf Positionsebene fest. Ohne den Aufwand des Hin- und Herwechselns zwischen Systemen bleibt Ihren Sachbearbeitern Zeit für die Beurteilungen, auf die es ankommt, und Ihr Portfolio hat Raum zu wachsen.",
         "scene": {
-          "alt": "Eine Arbeitsliste mit dem Status jedes Schadens und der verbleibenden Zeit bis zu seinem Servicelevel",
-          "title": "Offene Schäden",
-          "subtitle": "34 offen · 5 Sachbearbeiter · nach Servicelevel sortiert",
-          "tabs": [
-            "Alle",
-            "Meine Liste",
-            "Dringend"
-          ],
-          "columns": {
-            "claim": "Schaden",
-            "status": "Status",
-            "sla": "SLA"
-          },
-          "rows": [
+          "alt": "Ein Schadenfall wird nach den eigenen Regeln des Versicherers zugewiesen: an Sachbearbeiter 1, an Sachbearbeiter 2, wenn der erste ausgelastet ist, an einen Senior-Sachbearbeiter, wenn eine Beurteilung nötig ist, oder an einen Gutachter vor Ort, wenn eine Besichtigung erforderlich ist",
+          "claimLabel": "Schadenfall",
+          "rulesLabel": "Ihre Zuweisungsregeln",
+          "items": [
             {
-              "reference": "CLM-02988",
-              "kind": "Glas",
-              "status": "open",
-              "label": "Neu",
-              "sla": "4 h"
+              "id": "desk",
+              "desk": "Sachbearbeiter 1",
+              "when": "Der Bericht ist anhand der Fotos vollständig."
             },
             {
-              "reference": "CLM-02981",
-              "kind": "Sach",
-              "status": "open",
-              "label": "In Bearbeitung",
-              "sla": "2 Tage"
+              "id": "next",
+              "desk": "Sachbearbeiter 2",
+              "when": "Der erste Sachbearbeiter ist ausgelastet."
             },
             {
-              "reference": "CLM-02979",
-              "kind": "Kfz",
-              "status": "referred",
-              "label": "Wartet auf Werkstatt",
-              "sla": "1 Tag"
+              "id": "senior",
+              "desk": "Senior-Sachbearbeiter",
+              "when": "Eine Beurteilung ist nötig oder die Angaben widersprechen sich."
+            },
+            {
+              "id": "site",
+              "desk": "Gutachter vor Ort",
+              "when": "Eine Besichtigung vor Ort ist erforderlich."
             }
           ],
-          "totalLabel": "34 offene Schäden",
-          "showingLabel": "3 angezeigt"
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
-      "benefits": {
-        "heading": "Was das für Ihr Team bedeutet",
+      "gains": {
+        "heading": "Jedes Mandat mit derselben Präzision bearbeitet",
+        "paragraphs": [
+          "Wir sind überzeugt: Ein Schadendienstleister gewinnt Vertrauen durch Präzision im großen Maßstab. True Aim wendet auf jeden Schaden die Bedingungen, Limiten und das Mandat des jeweiligen Versicherers an und bewahrt das vollständige Protokoll. So übernimmt Ihr Team mehr Volumen und beantwortet jede Prüfung eines Auftraggebers mühelos."
+        ],
         "items": [
           {
             "title": "Mehr Schäden pro Sachbearbeiter",
@@ -452,6 +542,83 @@
             "text": "Die Auditfrage eines Kunden braucht Minuten, kein Projekt."
           }
         ]
+      },
+      "example": {
+        "heading": "Jede Prüfung eines Auftraggebers aus dem Protokoll beantwortet",
+        "scene": {
+          "alt": "Die Schadenakte: jede Aktion in ihrer Reihenfolge mit Akteur und Hash, und eine forensische Ansicht nach Akteur gruppiert",
+          "title": "Akte zu Schaden 62850",
+          "subtitle": "Jede Handlung, der Reihe nach",
+          "tabs": {
+            "timeline": "Zeitleiste",
+            "forensic": "Forensische Ansicht"
+          },
+          "phases": [
+            "Eingegangen",
+            "Gelesen",
+            "Geprüft",
+            "Berechnet",
+            "Entschieden",
+            "Reguliert"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Vier Dokumente gelesen und klassifiziert",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Integritätsprüfung der Nachweise bestanden",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Jede Position anhand der Bedingungen geprüft",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Auszahlung berechnet: 3.936,33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Sachbearbeiter",
+              "text": "Empfehlung geprüft, Auszahlung freigegeben",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Prüfung protokolliert",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agenten",
+            "engine": "Regel-Engine",
+            "human": "Sachbearbeiter"
+          },
+          "actions": {
+            "one": "Aktion",
+            "many": "Aktionen"
+          },
+          "verified": "6 Aktionen, jede mit Bearbeiter und Zeitpunkt",
+          "exportLabel": "PDF exportieren",
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
       },
       "faq": [
         {
@@ -477,62 +644,86 @@
         "title": "Jede Garantierechnung anhand der Bedingungen geprüft",
         "summary": "True Aim zerlegt Rechnungen bis auf die Position und prüft Ersatzteile, Arbeitskosten und Gebühren in Echtzeit anhand der Garantiebedingungen und regionaler Referenzpreise. Jede Abweichung löst eine versandfertige Aufforderung zur Neuausstellung aus, in der die betroffenen Positionen genau benannt sind. So werden teure Streitfälle zu schnellen, sachlichen Abstimmungen.",
         "scene": {
-          "alt": "Ein Kfz-Garantieschaden, wie der Sachbearbeiter ihn sieht: Ersatzteile, Arbeitskosten und ein Ersatzfahrzeug, jede Position anhand der Garantiebedingungen geprüft",
-          "title": "Kfz-Garantieschaden",
-          "reference": "Schaden 5964",
+          "alt": "Eine Rechnung, Position für Position mit dem Referenzpreis abgeglichen: Eine Position liegt über der erwarteten Spanne, dafür ist eine Korrekturanfrage entworfen, und der Sachbearbeiter sendet sie",
+          "title": "Rechnung INV-2204",
+          "supplier": "Rénovations du Lac, Lausanne",
           "columns": {
-            "description": "Beschreibung",
-            "quantity": "Menge",
-            "claimed": "Gefordert",
-            "covered": "Gedeckt"
+            "line": "Position",
+            "benchmark": "Referenzpreis",
+            "amount": "Betrag"
           },
-          "groups": [
+          "lines": [
             {
               "kind": "approved",
-              "label": "Gedeckt",
-              "total": "1.980,00",
-              "lines": [
-                {
-                  "description": "Turbolader, Ersatz",
-                  "quantity": "1 × Teil",
-                  "claimed": "1.980,00",
-                  "covered": "1.980,00"
-                }
-              ]
-            },
-            {
-              "kind": "denied",
-              "label": "Ausgeschlossen",
-              "total": "0,00",
-              "lines": [
-                {
-                  "description": "Öl und Filter",
-                  "quantity": "1 × Service",
-                  "claimed": "148,00",
-                  "covered": "0,00"
-                }
-              ]
+              "description": "Laminatboden",
+              "amount": "1.260,00",
+              "position": 52
             },
             {
               "kind": "referred",
-              "label": "Zur Prüfung zurückgestellt",
-              "total": "325,00",
-              "lines": [
-                {
-                  "description": "Ersatzfahrzeug",
-                  "quantity": "9 × Tag",
-                  "claimed": "585,00",
-                  "covered": "325,00"
-                }
-              ]
+              "description": "Putzausbesserung",
+              "amount": "285,00",
+              "position": 66
+            },
+            {
+              "kind": "approved",
+              "description": "Wandanstrich",
+              "amount": "340,00",
+              "position": 46
+            },
+            {
+              "kind": "denied",
+              "description": "Trocknungsgeräte",
+              "amount": "640,00",
+              "position": 88
+            },
+            {
+              "kind": "approved",
+              "description": "Sockelleisten",
+              "amount": "210,00",
+              "position": 50
             }
           ],
-          "payoutLabel": "Auszahlung",
-          "payout": "2.305,00"
+          "totalLabel": "Rechnungsbetrag",
+          "total": "2.735,00",
+          "summaryLabel": "Gegenüber dem Referenzpreis",
+          "tally": [
+            {
+              "kind": "approved",
+              "label": "Im Rahmen"
+            },
+            {
+              "kind": "referred",
+              "label": "Prüfen"
+            },
+            {
+              "kind": "denied",
+              "label": "Über Referenzpreis"
+            }
+          ],
+          "reissue": {
+            "title": "Korrekturanfrage entworfen",
+            "line": "Trocknungsgeräte",
+            "invoicedLabel": "In Rechnung gestellt",
+            "invoiced": "640,00",
+            "expectedLabel": "Erwartet",
+            "expected": "460,00",
+            "saveLabel": "Mögliche Einsparung",
+            "save": "180,00"
+          },
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Anfrage senden"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
-      "benefits": {
-        "heading": "Was das für Ihr Team bedeutet",
+      "gains": {
+        "heading": "Jede Rechnung nach den Bedingungen reguliert, Position für Position",
+        "paragraphs": [
+          "Wir sind überzeugt: Ein Garantiefall sollte nach den Fakten reguliert werden, schnell und fair für Kunde und Werkstatt. True Aim liest jede Rechnung bis zur einzelnen Position, prüft sie anhand Ihrer Bedingungen und der Referenzpreise und bereitet das Ergebnis vor, das Ihr Sachbearbeiter bestätigt."
+        ],
         "items": [
           {
             "title": "Position für Position, in zwei Minuten",
@@ -547,6 +738,100 @@
             "text": "Abgelehnte Positionen werden durchgestrichen, und eine Aufforderung zur Neuausstellung wird vorformuliert."
           }
         ]
+      },
+      "example": {
+        "heading": "Jede Rechnungsposition am Markt gemessen",
+        "scene": {
+          "alt": "Drei Rechnungspositionen, nacheinander mit vergleichbaren Preisen für ihr Gewerk und ihre Region abgeglichen: Zwei liegen in der erwarteten Spanne, eine liegt darüber, und dafür ist eine Korrekturanfrage vorformuliert",
+          "label": "Rechnung INV-2204",
+          "rangeLabel": "Erwartete Spanne",
+          "axis": {
+            "low": "Niedriger",
+            "high": "Höher"
+          },
+          "bars": [
+            10,
+            18,
+            30,
+            48,
+            68,
+            86,
+            96,
+            86,
+            68,
+            48,
+            30,
+            18,
+            10
+          ],
+          "lines": [
+            {
+              "kind": "approved",
+              "description": "Laminatboden",
+              "status": "Im Rahmen",
+              "amount": "1.260,00",
+              "range": "Erwartet für dieses Gewerk in dieser Region: 1.150,00 bis 1.340,00",
+              "position": 52,
+              "marker": "+1 %",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "1.245,00"
+                },
+                {
+                  "label": "Abweichung",
+                  "value": "Innerhalb der erwarteten Spanne"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "description": "Trocknungsgeräte",
+              "status": "39 % über dem Erwartungswert",
+              "amount": "640,00",
+              "range": "Erwartet für dieses Gewerk in dieser Region: 420,00 bis 500,00",
+              "position": 80,
+              "marker": "+39 %",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "460,00"
+                },
+                {
+                  "label": "Korrekturanfrage",
+                  "value": "Vorformuliert",
+                  "ok": true
+                },
+                {
+                  "label": "Mögliche Einsparung",
+                  "value": "180,00",
+                  "ok": true
+                }
+              ]
+            },
+            {
+              "kind": "approved",
+              "description": "Wandanstrich",
+              "status": "Im Rahmen",
+              "amount": "340,00",
+              "range": "Erwartet für dieses Gewerk in dieser Region: 310,00 bis 390,00",
+              "position": 46,
+              "marker": "-3 %",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "350,00"
+                },
+                {
+                  "label": "Abweichung",
+                  "value": "Innerhalb der erwarteten Spanne"
+                }
+              ]
+            }
+          ],
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
       },
       "story": {
         "heading": "So funktioniert das in der Praxis",
@@ -587,9 +872,122 @@
         "title": "Die Deckungsprüfung im Workflow, den Ihre Kunden schon nutzen",
         "summary": "Der Workflow gehört Ihnen, und True Aim bereitet jede Entscheidung vor. Wir arbeiten mit Ihrem Team zusammen, um die Schadenbearbeitung in Ihrer Plattform einfacher zu machen, mit einem Protokoll, wie jede Entscheidung zustande kam, das Sie an Ihre Kunden weitergeben können.",
         "scene": {
+          "alt": "Ein Wasserschaden, Position für Position geprüft: Jede Position ist mit der Klausel der Police verknüpft, auf der sie beruht, die Auszahlung wird berechnet, und der Sachbearbeiter trifft die endgültige Entscheidung",
+          "title": "Wasserschaden",
+          "reference": "Schaden 62850",
+          "columns": {
+            "description": "Beschreibung",
+            "quantity": "Menge",
+            "claimed": "Gefordert",
+            "covered": "Gedeckt"
+          },
+          "groups": [
+            {
+              "kind": "approved",
+              "label": "Gedeckt",
+              "total": "4.086,33",
+              "lines": [
+                {
+                  "description": "Boden ersetzen",
+                  "quantity": "18 × m²",
+                  "claimed": "2.860,00",
+                  "covered": "2.860,00"
+                },
+                {
+                  "description": "Trocknung",
+                  "quantity": "3 × Tag",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Verputzen und Streichen",
+                  "quantity": "2 × Wand",
+                  "claimed": "686,33",
+                  "covered": "686,33"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "label": "Ausgeschlossen",
+              "total": "0,00",
+              "lines": [
+                {
+                  "description": "Geschirrspüler, Ersatz",
+                  "quantity": "1 × Stück",
+                  "claimed": "1.126,30",
+                  "covered": "0,00"
+                }
+              ]
+            },
+            {
+              "kind": "referred",
+              "label": "Zur Prüfung zurückgestellt",
+              "total": "321,10",
+              "lines": [
+                {
+                  "description": "Hotel",
+                  "quantity": "4 × Nacht",
+                  "claimed": "642,18",
+                  "covered": "321,10"
+                }
+              ]
+            }
+          ],
+          "deductibleLabel": "Selbstbeteiligung",
+          "deductible": "150,00",
+          "payoutLabel": "Auszahlung",
+          "payout": "3.936,33",
+          "policyLabel": "Police",
+          "clauseWord": "Klausel",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Plötzlicher Wasserschaden am Gebäude ist gedeckt."
+            },
+            {
+              "ref": "4.2",
+              "text": "Haushaltsgeräte sind ausgeschlossen."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotelkosten sind bis zur Prüfung auf die Hälfte begrenzt."
+            }
+          ],
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Auszahlung freigeben"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
+      },
+      "gains": {
+        "heading": "Erklärbare Schadenentscheidungen, direkt in Ihrer Plattform",
+        "paragraphs": [
+          "Wir sind überzeugt: Die beste Schadentechnologie macht jede Entscheidung erklärbar. True Aim ergänzt den Workflow, der Ihnen gehört, um die Deckungsprüfung und liefert jede Empfehlung mit Begründung und Protokoll, bereit zur Weitergabe an Ihre Kunden."
+        ],
+        "items": [
+          {
+            "title": "Arbeitet mit Ihrem Produkt zusammen",
+            "text": "Angebunden über eine API, so dass Ihre Kunden das System behalten, das sie kennen."
+          },
+          {
+            "title": "Jedes Regelwerk",
+            "text": "Versicherungsbedingungen, ein Branchenkatalog oder die eigenen Regeln eines Kunden."
+          },
+          {
+            "title": "Ein vollständiges Protokoll jeder Entscheidung",
+            "text": "Jede Entscheidung trägt ihre Regelversion, ihre Begründung und ihren Bearbeiter."
+          }
+        ]
+      },
+      "example": {
+        "heading": "Ein vollständiges Protokoll zur Weitergabe an Ihre Kunden",
+        "scene": {
           "alt": "Die Schadenakte: jede Aktion in ihrer Reihenfolge mit Akteur und Hash, und eine forensische Ansicht nach Akteur gruppiert",
           "title": "Akte zu Schaden 62850",
-          "subtitle": "Wasserschaden",
+          "subtitle": "Jede Handlung, der Reihe nach",
           "tabs": {
             "timeline": "Zeitleiste",
             "forensic": "Forensische Ansicht"
@@ -611,17 +1009,31 @@
               "hash": "a7f3"
             },
             {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Integritätsprüfung der Nachweise bestanden",
+              "hash": "4c19"
+            },
+            {
               "time": "09:14:31",
               "actor": "engine",
               "who": "Regel-Engine",
-              "text": "Jede Position anhand der Bedingungen geprüft, Klausel 4.2 angewandt",
+              "text": "Jede Position anhand der Bedingungen geprüft",
               "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Regel-Engine",
+              "text": "Auszahlung berechnet: 3.936,33",
+              "hash": "3f6a"
             },
             {
               "time": "09:21:40",
               "actor": "human",
               "who": "Sachbearbeiter",
-              "text": "Position 5 bestätigt, zwei Nächte über der Höchstgrenze zurückgestellt",
+              "text": "Empfehlung geprüft, Auszahlung freigegeben",
               "hash": "e5d1"
             },
             {
@@ -641,27 +1053,11 @@
             "one": "Aktion",
             "many": "Aktionen"
           },
-          "exportLabel": "PDF exportieren"
+          "verified": "6 Aktionen, jede mit Bearbeiter und Zeitpunkt",
+          "exportLabel": "PDF exportieren",
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
-      },
-      "team": {
-        "heading": "Was das für Ihr Team bedeutet",
-        "paragraphs": [],
-        "items": [
-          {
-            "title": "Arbeitet mit Ihrem Produkt zusammen",
-            "text": "Angebunden über eine API, so dass Ihre Kunden das System behalten, das sie kennen."
-          },
-          {
-            "title": "Jedes Regelwerk",
-            "text": "Versicherungsbedingungen, ein Branchenkatalog oder die eigenen Regeln eines Kunden."
-          },
-          {
-            "title": "Ein vollständiges Protokoll jeder Entscheidung",
-            "text": "Jede Entscheidung trägt ihre Regelversion, ihre Begründung und ihren Bearbeiter."
-          }
-        ],
-        "imageAlt": "Ineinandergreifende Metallringe"
       },
       "faq": [
         {

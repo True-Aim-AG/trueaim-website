@@ -14,27 +14,25 @@ import {
   Quote,
   SplitText,
   type FaqItem,
-  type FeatureCard,
-  type Point,
   type HeroTexture,
-  type Tone,
+  type Point,
+  type SplitImage,
 } from "@/components/content";
 import {
-  ClaimScene,
   CoverageGlassScene,
-  FlowScene,
-  QueueScene,
+  FlowGlassScene,
+  InvoiceGlassScene,
+  LineBenchGlassScene,
   RecordGlassScene,
-  RecordScene,
+  RoutingGlassScene,
   productIcons,
-  type ClaimSceneData,
   type CoverageGlassData,
-  type FlowSceneData,
-  type QueueSceneData,
+  type FlowGlassData,
+  type InvoiceGlassData,
+  type LineBenchGlassData,
   type RecordGlassData,
-  type RecordSceneData,
+  type RoutingGlassData,
 } from "@/components/products";
-import type { BrandIconName } from "@/components/brand/BrandIcon";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -54,17 +52,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(locale, `/solutions/${solution.segment}`);
 }
 
-/** Brand icons for each page's first row of cards, in the order of the copy (V5). */
-const icons: Partial<Record<Solution["key"], BrandIconName[]>> = {
-  brokers: ["ingestion", "decision", "structure"],
-  tpas: ["learning-loop", "rules", "traceability"],
-  warranty: ["decision", "quality", "human-review"],
-};
-
-/** The products each page links to under "Where True Aim can help", in the prototype's order. */
+/** The solutions each page links to, in the order a claim meets them. Insurers has its own card copy for all five. */
 const help: Partial<Record<Solution["key"], Product["key"][]>> = {
   brokers: ["claimsDecisioning", "damageReporting", "invoiceBenchmarking"],
   tpas: ["claimsDecisioning", "invoiceBenchmarking", "damageReporting"],
+  warranty: ["invoiceBenchmarking", "claimsDecisioning", "damageReporting"],
   claimsTech: ["claimsDecisioning", "invoiceBenchmarking", "otus"],
 };
 
@@ -77,144 +69,111 @@ const textures: Record<Solution["key"], HeroTexture> = {
   claimsTech: { name: "circ", position: "30% 10%" },
 };
 
-/** Backgrounds alternate down each page; the FAQ takes the tone after the page's last section. */
-const faqTone: Record<Solution["key"], Tone> = {
-  insurers: "white",
-  brokers: "white",
-  tpas: "white",
-  warranty: "white",
-  claimsTech: "white",
+/** The render beside each page's gains. Its alt text is the section's heading. */
+const gainsImage: Record<Solution["key"], Omit<SplitImage, "alt">> = {
+  insurers: { src: "/brand/3d/target.webp", width: 640, height: 640 },
+  brokers: { src: "/brand/3d/render-04.webp", width: 560, height: 560 },
+  tpas: { src: "/brand/3d/target.webp", width: 640, height: 640 },
+  warranty: { src: "/brand/3d/render-05.webp", width: 560, height: 560 },
+  claimsTech: { src: "/brand/3d/render-04.webp", width: 560, height: 560 },
 };
 
+/** The glass scene in each hero: the one piece of the platform that segment meets first. */
 function visual(solution: Solution, t: Translate) {
   const scene = `${solution.key}.hero.scene`;
   switch (solution.key) {
     case "insurers":
-      return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} />;
-    case "warranty":
-      return <ClaimScene data={t.raw(scene) as ClaimSceneData} hero />;
     case "brokers":
-      return <FlowScene data={t.raw(scene) as FlowSceneData} hero />;
-    case "tpas":
-      return <QueueScene data={t.raw(scene) as QueueSceneData} hero />;
     case "claimsTech":
-      return <RecordScene data={t.raw(scene) as RecordSceneData} hero />;
+      return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} />;
+    case "tpas":
+      return <RoutingGlassScene data={t.raw(scene) as RoutingGlassData} />;
+    case "warranty":
+      return <InvoiceGlassScene data={t.raw(scene) as InvoiceGlassData} />;
   }
 }
 
+/** The glass scene under "one claim": the record, the flow between the parties, or one line on the benchmark. */
+function example(solution: Solution, t: Translate) {
+  const scene = `${solution.key}.example.scene`;
+  switch (solution.key) {
+    case "insurers":
+    case "tpas":
+    case "claimsTech":
+      return <RecordGlassScene data={t.raw(scene) as RecordGlassData} />;
+    case "brokers":
+      return <FlowGlassScene data={t.raw(scene) as FlowGlassData} />;
+    case "warranty":
+      return <LineBenchGlassScene data={t.raw(scene) as LineBenchGlassData} />;
+  }
+}
+
+/**
+ * Every page in the layouts of the product pages: what the segment gains, the solutions in the order a
+ * claim meets them, one claim as a glass scene, proof where there is a case study, then security and
+ * integration in short.
+ */
 function sections(solution: Solution, t: Translate) {
   const key = solution.key;
-  const benefits = (tone: Tone) => (
-    <FeatureCards
-      heading={t(`${key}.benefits.heading`)}
-      items={(t.raw(`${key}.benefits.items`) as FeatureCard[]).map((item, index) => ({ ...item, icon: icons[key]?.[index] }))}
-      tone={tone}
-    />
+  const cards =
+    key === "insurers"
+      ? (t.raw(`${key}.solutions.items`) as { title: string; text: string; link: string }[]).map((item, index) => ({
+          title: item.title,
+          text: item.text,
+          icon: productIcons[products[index].key],
+          href: `/platform/${products[index].slug}`,
+          linkLabel: item.link,
+        }))
+      : (help[key] ?? []).map((product) => ({
+          title: t(`common.help.${product}.title`),
+          text: t(`common.help.${product}.text`),
+          icon: productIcons[product],
+          href: `/platform/${products.find((p) => p.key === product)!.slug}`,
+          linkLabel: t(`common.help.${product}.link`),
+        }));
+  return (
+    <>
+      <SplitText
+        heading={t(`${key}.gains.heading`)}
+        paragraphs={t.raw(`${key}.gains.paragraphs`) as string[]}
+        image={{ ...gainsImage[key], alt: t(`${key}.gains.heading`) }}
+        tone="white"
+      >
+        <Points items={t.raw(`${key}.gains.items`) as Point[]} />
+      </SplitText>
+      <FeatureCards heading={key === "insurers" ? t(`${key}.solutions.heading`) : t("common.helpHeading")} items={cards} tone="tint" />
+      <FigureSection heading={t(`${key}.example.heading`)} tone="white">
+        {example(solution, t)}
+      </FigureSection>
+      {key === "warranty" && (
+        <CoverCards
+          heading={t(`${key}.story.heading`)}
+          tone="tint"
+          aside={<Quote text={t(`${key}.quote.text`)} name={t(`${key}.quote.name`)} role={t(`${key}.quote.role`)} inline />}
+          items={[
+            {
+              cap: t(`${key}.story.caseStudy.cap`),
+              title: t(`${key}.story.caseStudy.title`),
+              text: t(`${key}.story.caseStudy.text`),
+              href: "/case-studies/vehicle-warranty-claims",
+              linkLabel: t(`${key}.story.caseStudy.link`),
+              cover: { name: "glass", position: "12% 88%", size: "190%" },
+              logo: { src: "/partners/nsa-garantie.webp", alt: t(`${key}.story.caseStudy.logoAlt`), width: 600, height: 191 },
+            },
+          ]}
+        />
+      )}
+      <SplitText
+        heading={t("common.trust.heading")}
+        paragraphs={t.raw("common.trust.paragraphs") as string[]}
+        image={{ src: "/brand/3d/shield.webp", alt: t("common.trust.imageAlt"), width: 600, height: 600 }}
+        link={{ href: "/trust", label: t("common.trust.link") }}
+        tone="tint"
+      >
+        <Points items={t.raw("common.trust.items") as Point[]} />
+      </SplitText>
+    </>
   );
-  const helpCards = (tone: Tone) => (
-    <FeatureCards
-      heading={t("common.helpHeading")}
-      items={(help[key] ?? []).map((product) => ({
-        title: t(`common.help.${product}.title`),
-        text: t(`common.help.${product}.text`),
-        icon: productIcons[product],
-        href: `/platform/${products.find((p) => p.key === product)!.slug}`,
-        linkLabel: t(`common.help.${product}.link`),
-      }))}
-      tone={tone}
-    />
-  );
-
-  switch (key) {
-    // The pilot of the fuller page, in the layouts of the product pages: what the insurer gains, the
-    // solutions in the order a claim meets them, one claim as its record, then security and integration.
-    case "insurers":
-      return (
-        <>
-          <SplitText
-            heading={t(`${key}.gains.heading`)}
-            paragraphs={t.raw(`${key}.gains.paragraphs`) as string[]}
-            image={{ src: "/brand/3d/target.webp", alt: t(`${key}.gains.heading`), width: 640, height: 640 }}
-            tone="white"
-          >
-            <Points items={t.raw(`${key}.gains.items`) as Point[]} />
-          </SplitText>
-          <FeatureCards
-            heading={t(`${key}.solutions.heading`)}
-            items={(t.raw(`${key}.solutions.items`) as { title: string; text: string; link: string }[]).map((item, index) => ({
-              title: item.title,
-              text: item.text,
-              icon: productIcons[products[index].key],
-              href: `/platform/${products[index].slug}`,
-              linkLabel: item.link,
-            }))}
-            tone="tint"
-          />
-          <FigureSection heading={t(`${key}.example.heading`)} tone="white">
-            <RecordGlassScene data={t.raw(`${key}.example.scene`) as RecordGlassData} />
-          </FigureSection>
-          <SplitText
-            heading={t(`${key}.trust.heading`)}
-            paragraphs={t.raw(`${key}.trust.paragraphs`) as string[]}
-            image={{ src: "/brand/3d/shield.webp", alt: t(`${key}.trust.imageAlt`), width: 600, height: 600 }}
-            link={{ href: "/trust", label: t(`${key}.trust.link`) }}
-            tone="tint"
-          >
-            <Points items={t.raw(`${key}.trust.items`) as Point[]} />
-          </SplitText>
-        </>
-      );
-    case "brokers":
-      return (
-        <>
-          {benefits("white")}
-          {helpCards("tint")}
-        </>
-      );
-    case "tpas":
-      return (
-        <>
-          {benefits("white")}
-          {helpCards("tint")}
-        </>
-      );
-    case "warranty":
-      return (
-        <>
-          {benefits("white")}
-          <CoverCards
-            heading={t(`${key}.story.heading`)}
-            tone="tint"
-            aside={<Quote text={t(`${key}.quote.text`)} name={t(`${key}.quote.name`)} role={t(`${key}.quote.role`)} inline />}
-            items={[
-              {
-                cap: t(`${key}.story.caseStudy.cap`),
-                title: t(`${key}.story.caseStudy.title`),
-                text: t(`${key}.story.caseStudy.text`),
-                href: "/case-studies/vehicle-warranty-claims",
-                linkLabel: t(`${key}.story.caseStudy.link`),
-                cover: { name: "glass", position: "12% 88%", size: "190%" },
-                logo: { src: "/partners/nsa-garantie.webp", alt: t(`${key}.story.caseStudy.logoAlt`), width: 600, height: 191 },
-              },
-            ]}
-          />
-        </>
-      );
-    case "claimsTech":
-      return (
-        <>
-          <SplitText
-            heading={t(`${key}.team.heading`)}
-            paragraphs={t.raw(`${key}.team.paragraphs`) as string[]}
-            image={{ src: "/brand/3d/render-04.webp", alt: t(`${key}.team.imageAlt`), width: 560, height: 560 }}
-            tone="white"
-          >
-            <Points items={t.raw(`${key}.team.items`) as Point[]} />
-          </SplitText>
-          {helpCards("tint")}
-        </>
-      );
-  }
 }
 
 export default async function SolutionPage({ params }: Props) {
@@ -235,11 +194,11 @@ export default async function SolutionPage({ params }: Props) {
         summary={t(`${key}.hero.summary`)}
         buttons={[{ label: t("common.ctaDemo"), href: "/contact" }]}
         visual={visual(solution, t)}
-        visualWidth={key === "insurers" ? 620 : undefined}
+        visualWidth={620}
         texture={textures[key]}
       />
       {sections(solution, t)}
-      <FaqSection heading={t("common.faqHeading")} faqs={faqs} tone={faqTone[key]} />
+      <FaqSection heading={t("common.faqHeading")} faqs={faqs} tone="white" />
       <CtaBand
         heading={t("common.cta.heading")}
         lede={t("common.cta.lede")}

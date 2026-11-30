@@ -30,6 +30,28 @@
         "heading": "See True Aim on your own claims",
         "lede": "Bring a recent set of claims, invoices or damage reports, and we will show you the finished outcome.",
         "button": "Book a demo"
+      },
+      "trust": {
+        "heading": "Security and integration",
+        "paragraphs": [
+          "True Aim works alongside the systems your claims team already uses. Every action, by a person or by the AI, is recorded with its time and its source."
+        ],
+        "items": [
+          {
+            "title": "Certified security",
+            "text": "ISO/IEC 27001:2022 certified. Our SOC 2 Type II report is available under NDA."
+          },
+          {
+            "title": "Swiss hosting",
+            "text": "Hosting and AI inference stay in Switzerland, the EEA or the UK."
+          },
+          {
+            "title": "Your systems stay",
+            "text": "Documents arrive from any channel or straight from your claims and document systems."
+          }
+        ],
+        "link": "Visit the Trust Centre",
+        "imageAlt": "A shield with the True Aim symbol"
       }
     },
     "insurers": {
@@ -258,28 +280,6 @@
           "play": "Play animation"
         }
       },
-      "trust": {
-        "heading": "Security and integration",
-        "paragraphs": [
-          "True Aim works alongside the systems your claims team already uses. Every action, by a person or by the AI, is recorded with its time and its source."
-        ],
-        "items": [
-          {
-            "title": "Certified security",
-            "text": "ISO/IEC 27001:2022 certified. Our SOC 2 Type II report is available under NDA."
-          },
-          {
-            "title": "Swiss hosting",
-            "text": "Hosting and AI inference stay in Switzerland, the EEA or the UK."
-          },
-          {
-            "title": "Your systems stay",
-            "text": "Documents arrive from any channel or straight from your claims and document systems."
-          }
-        ],
-        "link": "Visit the Trust Centre",
-        "imageAlt": "A shield with the True Aim symbol"
-      },
       "faq": [
         {
           "question": "Which lines of business does True Aim support?",
@@ -304,6 +304,119 @@
         "title": "Claims captured and handled from the first call",
         "summary": "Brokers are often the first call after a loss. With True Aim, P&C claims are captured on first contact, checked against the policy and kept moving, with your client informed at every step and the insurer's decision explained in full, line by line.",
         "scene": {
+          "alt": "A water damage claim checked line by line: each line is linked to the policy clause it rests on, the payout is calculated, and the adjuster makes the final decision",
+          "title": "Water damage claim",
+          "reference": "Claim 62850",
+          "columns": {
+            "description": "Description",
+            "quantity": "Qty",
+            "claimed": "Claimed",
+            "covered": "Covered"
+          },
+          "groups": [
+            {
+              "kind": "approved",
+              "label": "Covered",
+              "total": "4'086.33",
+              "lines": [
+                {
+                  "description": "Replace floor",
+                  "quantity": "18 × m²",
+                  "claimed": "2'860.00",
+                  "covered": "2'860.00"
+                },
+                {
+                  "description": "Drying",
+                  "quantity": "3 × day",
+                  "claimed": "540.00",
+                  "covered": "540.00"
+                },
+                {
+                  "description": "Plaster and paint",
+                  "quantity": "2 × wall",
+                  "claimed": "686.33",
+                  "covered": "686.33"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "label": "Excluded",
+              "total": "0.00",
+              "lines": [
+                {
+                  "description": "Dishwasher, replacement",
+                  "quantity": "1 × unit",
+                  "claimed": "1'126.30",
+                  "covered": "0.00"
+                }
+              ]
+            },
+            {
+              "kind": "referred",
+              "label": "Set aside for review",
+              "total": "321.10",
+              "lines": [
+                {
+                  "description": "Hotel",
+                  "quantity": "4 × night",
+                  "claimed": "642.18",
+                  "covered": "321.10"
+                }
+              ]
+            }
+          ],
+          "deductibleLabel": "Deductible",
+          "deductible": "150.00",
+          "payoutLabel": "Payout",
+          "payout": "3'936.33",
+          "policyLabel": "Policy",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Sudden water damage to the building is covered."
+            },
+            {
+              "ref": "4.2",
+              "text": "Household appliances are excluded."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotel costs are capped at half, pending review."
+            }
+          ],
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Approve payout"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
+      },
+      "gains": {
+        "heading": "From the first call to a clear answer for your client",
+        "paragraphs": [
+          "We believe a broker's value is the advice and the relationship, not the administration around a claim. True Aim captures the loss at first contact, checks it against the policy and keeps every party informed, so you can explain each outcome to your client with confidence."
+        ],
+        "items": [
+          {
+            "title": "Administration time removed",
+            "text": "Claims are captured, read and filed as they arrive, so your team no longer re-keys details or chases documents."
+          },
+          {
+            "title": "Consistent decisions",
+            "text": "The same facts lead to the same answer, whoever reviews the claim."
+          },
+          {
+            "title": "One record for every party",
+            "text": "Your client, the insurer and the repairer all work from the same claim record, so everyone sees the same status."
+          }
+        ]
+      },
+      "example": {
+        "heading": "One claim record for your client, the insurer and the repairer",
+        "scene": {
           "alt": "Claims arrive on four channels, merge into one record, and every party is updated from it",
           "channelsLabel": "Arrives on any channel",
           "channels": [
@@ -325,7 +438,7 @@
               },
               {
                 "label": "Incident",
-                "value": "Water damage, kitchen"
+                "value": "Property damage"
               },
               {
                 "label": "Documents",
@@ -352,25 +465,10 @@
               "name": "Adjuster",
               "text": "Assigned, documents already read"
             }
-          ]
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
-      },
-      "benefits": {
-        "heading": "What this means for your team",
-        "items": [
-          {
-            "title": "Administration time removed",
-            "text": "Claims are captured, read and filed as they arrive, so your team no longer re-keys details or chases documents."
-          },
-          {
-            "title": "Consistent decisions",
-            "text": "The same facts lead to the same answer, whoever reviews the claim."
-          },
-          {
-            "title": "One record for every party",
-            "text": "Your client, the insurer and the repairer all work from the same claim record, so everyone sees the same status."
-          }
-        ]
       },
       "faq": [
         {
@@ -396,48 +494,40 @@
         "title": "More claims per adjuster, within every mandate",
         "summary": "True Aim acts as your agentic orchestration layer, computing coverage line-by-line against each insurer's specific wording. We test every invoice against empirical market benchmarks and preserve every outcome with line-level provenance. Eliminating the navigation tax frees your adjusters for critical judgement, giving your portfolio the room to scale.",
         "scene": {
-          "alt": "A claims work queue with each claim's status and the time left to its service level",
-          "title": "Open claims",
-          "subtitle": "34 open · 5 adjusters · sorted by service level",
-          "tabs": [
-            "All",
-            "My queue",
-            "Urgent"
-          ],
-          "columns": {
-            "claim": "Claim",
-            "status": "Status",
-            "sla": "SLA"
-          },
-          "rows": [
+          "alt": "A claim is routed by the insurer's own rules: to adjuster 1, to adjuster 2 when the first desk is at capacity, to a senior adjuster when judgement is needed, or to an assessor on site when an inspection is required",
+          "claimLabel": "Claim",
+          "rulesLabel": "Your routing rules",
+          "items": [
             {
-              "reference": "CLM-02988",
-              "kind": "Glass",
-              "status": "open",
-              "label": "New",
-              "sla": "4 h"
+              "id": "desk",
+              "desk": "Adjuster 1",
+              "when": "The report is complete from the photographs."
             },
             {
-              "reference": "CLM-02981",
-              "kind": "Property",
-              "status": "open",
-              "label": "In progress",
-              "sla": "2 d"
+              "id": "next",
+              "desk": "Adjuster 2",
+              "when": "The first desk is at capacity."
             },
             {
-              "reference": "CLM-02979",
-              "kind": "Motor",
-              "status": "referred",
-              "label": "Awaiting repairer",
-              "sla": "1 d"
+              "id": "senior",
+              "desk": "Senior adjuster",
+              "when": "Judgement is needed or the information conflicts."
+            },
+            {
+              "id": "site",
+              "desk": "Assessor on site",
+              "when": "A site inspection is required."
             }
           ],
-          "totalLabel": "34 open claims",
-          "showingLabel": "Showing 3"
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
-      "benefits": {
-        "heading": "What this means for your team",
+      "gains": {
+        "heading": "Every mandate handled with the same precision",
+        "paragraphs": [
+          "We believe a claims administrator earns trust through precision at scale. True Aim applies each insurer's wording, limits and mandate to every claim and keeps the full record, so your team can take on more volume and answer any client audit with ease."
+        ],
         "items": [
           {
             "title": "More claims per adjuster",
@@ -452,6 +542,83 @@
             "text": "A client's audit question takes minutes, not a project."
           }
         ]
+      },
+      "example": {
+        "heading": "Every client audit answered from the record",
+        "scene": {
+          "alt": "The claim record: every action in order with its actor and its hash, and a forensic view grouped by actor",
+          "title": "Claim 62850 Record",
+          "subtitle": "Every action, in order",
+          "tabs": {
+            "timeline": "Timeline",
+            "forensic": "Forensic view"
+          },
+          "phases": [
+            "Received",
+            "Read",
+            "Checked",
+            "Calculated",
+            "Decided",
+            "Settled"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Four documents read and classified",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Evidence integrity check passed",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Each line checked against the wording",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Payout calculated: 3'936.33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Adjuster",
+              "text": "Recommendation reviewed, payout approved",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Review recorded",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agents",
+            "engine": "Rules engine",
+            "human": "Adjuster"
+          },
+          "actions": {
+            "one": "action",
+            "many": "actions"
+          },
+          "verified": "6 actions, each with its author and time",
+          "exportLabel": "Export PDF",
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "faq": [
         {
@@ -477,62 +644,86 @@
         "title": "Every warranty invoice checked against the terms",
         "summary": "True Aim breaks invoices down to the line item, validating parts, labour and fees against warranty terms and regional benchmarks in real time. Any discrepancy triggers a ready-to-send reissue request with the exact lines identified, turning costly disputes into fast, objective reconciliations.",
         "scene": {
-          "alt": "A motor warranty claim as the adjuster sees it: parts, labour and a courtesy vehicle, each line checked against the warranty terms",
-          "title": "Motor warranty claim",
-          "reference": "Claim 5964",
+          "alt": "An invoice checked line by line against the benchmark: one line is above the expected range, a reissue request is drafted for it, and the adjuster sends it",
+          "title": "Invoice INV-2204",
+          "supplier": "Rénovations du Lac, Lausanne",
           "columns": {
-            "description": "Description",
-            "quantity": "Qty",
-            "claimed": "Claimed",
-            "covered": "Covered"
+            "line": "Line",
+            "benchmark": "Benchmark",
+            "amount": "Amount"
           },
-          "groups": [
+          "lines": [
             {
               "kind": "approved",
-              "label": "Covered",
-              "total": "1'980.00",
-              "lines": [
-                {
-                  "description": "Turbocharger, replacement",
-                  "quantity": "1 × part",
-                  "claimed": "1'980.00",
-                  "covered": "1'980.00"
-                }
-              ]
-            },
-            {
-              "kind": "denied",
-              "label": "Excluded",
-              "total": "0.00",
-              "lines": [
-                {
-                  "description": "Oil and filter",
-                  "quantity": "1 × service",
-                  "claimed": "148.00",
-                  "covered": "0.00"
-                }
-              ]
+              "description": "Flooring, laminate",
+              "amount": "1'260.00",
+              "position": 52
             },
             {
               "kind": "referred",
-              "label": "Set aside for review",
-              "total": "325.00",
-              "lines": [
-                {
-                  "description": "Courtesy vehicle",
-                  "quantity": "9 × day",
-                  "claimed": "585.00",
-                  "covered": "325.00"
-                }
-              ]
+              "description": "Plaster repair",
+              "amount": "285.00",
+              "position": 66
+            },
+            {
+              "kind": "approved",
+              "description": "Wall, repaint",
+              "amount": "340.00",
+              "position": 46
+            },
+            {
+              "kind": "denied",
+              "description": "Drying equipment",
+              "amount": "640.00",
+              "position": 88
+            },
+            {
+              "kind": "approved",
+              "description": "Skirting boards",
+              "amount": "210.00",
+              "position": 50
             }
           ],
-          "payoutLabel": "Payout",
-          "payout": "2'305.00"
+          "totalLabel": "Invoice total",
+          "total": "2'735.00",
+          "summaryLabel": "Against the benchmark",
+          "tally": [
+            {
+              "kind": "approved",
+              "label": "In range"
+            },
+            {
+              "kind": "referred",
+              "label": "Check"
+            },
+            {
+              "kind": "denied",
+              "label": "Over benchmark"
+            }
+          ],
+          "reissue": {
+            "title": "Reissue request drafted",
+            "line": "Drying equipment",
+            "invoicedLabel": "Invoiced",
+            "invoiced": "640.00",
+            "expectedLabel": "Expected",
+            "expected": "460.00",
+            "saveLabel": "Potential saving",
+            "save": "180.00"
+          },
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Send request"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
-      "benefits": {
-        "heading": "What this means for your team",
+      "gains": {
+        "heading": "Every invoice settled on the terms, line by line",
+        "paragraphs": [
+          "We believe a warranty claim should be settled on its facts, quickly and fairly for customer and garage alike. True Aim reads each invoice to the line, tests it against your terms and benchmark prices, and prepares the outcome for your adjuster to confirm."
+        ],
         "items": [
           {
             "title": "Line by line, in two minutes",
@@ -547,6 +738,100 @@
             "text": "Refused lines are struck through and a reissue request is drafted."
           }
         ]
+      },
+      "example": {
+        "heading": "Each invoice line measured against the market",
+        "scene": {
+          "alt": "Three invoice lines shown in turn against comparable prices for their trade and region: two sit inside the expected range, one sits above it and has a reissue request drafted",
+          "label": "Invoice INV-2204",
+          "rangeLabel": "Expected range",
+          "axis": {
+            "low": "Lower",
+            "high": "Higher"
+          },
+          "bars": [
+            10,
+            18,
+            30,
+            48,
+            68,
+            86,
+            96,
+            86,
+            68,
+            48,
+            30,
+            18,
+            10
+          ],
+          "lines": [
+            {
+              "kind": "approved",
+              "description": "Flooring, laminate",
+              "status": "In range",
+              "amount": "1'260.00",
+              "range": "Expected for this trade in this region: 1'150.00 to 1'340.00",
+              "position": 52,
+              "marker": "+1%",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "1'245.00"
+                },
+                {
+                  "label": "Deviation",
+                  "value": "Within the expected range"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "description": "Drying equipment",
+              "status": "39% above expected",
+              "amount": "640.00",
+              "range": "Expected for this trade in this region: 420.00 to 500.00",
+              "position": 80,
+              "marker": "+39%",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "460.00"
+                },
+                {
+                  "label": "Reissue request",
+                  "value": "Drafted",
+                  "ok": true
+                },
+                {
+                  "label": "Potential saving",
+                  "value": "180.00",
+                  "ok": true
+                }
+              ]
+            },
+            {
+              "kind": "approved",
+              "description": "Wall, repaint",
+              "status": "In range",
+              "amount": "340.00",
+              "range": "Expected for this trade in this region: 310.00 to 390.00",
+              "position": 46,
+              "marker": "-3%",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "350.00"
+                },
+                {
+                  "label": "Deviation",
+                  "value": "Within the expected range"
+                }
+              ]
+            }
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "story": {
         "heading": "How this works in practice",
@@ -587,9 +872,122 @@
         "title": "Add the coverage check to the workflow your clients already use",
         "summary": "You own the workflow, and True Aim takes care of each decision. We work alongside your team to make claims handling simpler inside your platform, with a record of how every decision was reached that you can pass on to your clients.",
         "scene": {
+          "alt": "A water damage claim checked line by line: each line is linked to the policy clause it rests on, the payout is calculated, and the adjuster makes the final decision",
+          "title": "Water damage claim",
+          "reference": "Claim 62850",
+          "columns": {
+            "description": "Description",
+            "quantity": "Qty",
+            "claimed": "Claimed",
+            "covered": "Covered"
+          },
+          "groups": [
+            {
+              "kind": "approved",
+              "label": "Covered",
+              "total": "4'086.33",
+              "lines": [
+                {
+                  "description": "Replace floor",
+                  "quantity": "18 × m²",
+                  "claimed": "2'860.00",
+                  "covered": "2'860.00"
+                },
+                {
+                  "description": "Drying",
+                  "quantity": "3 × day",
+                  "claimed": "540.00",
+                  "covered": "540.00"
+                },
+                {
+                  "description": "Plaster and paint",
+                  "quantity": "2 × wall",
+                  "claimed": "686.33",
+                  "covered": "686.33"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "label": "Excluded",
+              "total": "0.00",
+              "lines": [
+                {
+                  "description": "Dishwasher, replacement",
+                  "quantity": "1 × unit",
+                  "claimed": "1'126.30",
+                  "covered": "0.00"
+                }
+              ]
+            },
+            {
+              "kind": "referred",
+              "label": "Set aside for review",
+              "total": "321.10",
+              "lines": [
+                {
+                  "description": "Hotel",
+                  "quantity": "4 × night",
+                  "claimed": "642.18",
+                  "covered": "321.10"
+                }
+              ]
+            }
+          ],
+          "deductibleLabel": "Deductible",
+          "deductible": "150.00",
+          "payoutLabel": "Payout",
+          "payout": "3'936.33",
+          "policyLabel": "Policy",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Sudden water damage to the building is covered."
+            },
+            {
+              "ref": "4.2",
+              "text": "Household appliances are excluded."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotel costs are capped at half, pending review."
+            }
+          ],
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Approve payout"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
+      },
+      "gains": {
+        "heading": "Explainable claim decisions, inside your platform",
+        "paragraphs": [
+          "We believe the best claims technology makes every decision explainable. True Aim adds the coverage check to the workflow you already own, and returns each recommendation with its reasoning and its record, ready to pass on to your clients."
+        ],
+        "items": [
+          {
+            "title": "Works alongside your product",
+            "text": "Connects over an API, so your clients keep the system they know."
+          },
+          {
+            "title": "Any rulebook",
+            "text": "Policy wording, an industry catalogue or a client's own rules."
+          },
+          {
+            "title": "A full record of every decision",
+            "text": "Every decision carries its rule version, its reasoning and its author."
+          }
+        ]
+      },
+      "example": {
+        "heading": "A full record you can pass on to your clients",
+        "scene": {
           "alt": "The claim record: every action in order with its actor and its hash, and a forensic view grouped by actor",
           "title": "Claim 62850 Record",
-          "subtitle": "Water damage",
+          "subtitle": "Every action, in order",
           "tabs": {
             "timeline": "Timeline",
             "forensic": "Forensic view"
@@ -611,17 +1009,31 @@
               "hash": "a7f3"
             },
             {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Evidence integrity check passed",
+              "hash": "4c19"
+            },
+            {
               "time": "09:14:31",
               "actor": "engine",
               "who": "Rules engine",
-              "text": "Each line checked against the wording, clause 4.2 applied",
+              "text": "Each line checked against the wording",
               "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Payout calculated: 3'936.33",
+              "hash": "3f6a"
             },
             {
               "time": "09:21:40",
               "actor": "human",
               "who": "Adjuster",
-              "text": "Line 5 confirmed, two nights above the cap set aside",
+              "text": "Recommendation reviewed, payout approved",
               "hash": "e5d1"
             },
             {
@@ -641,27 +1053,11 @@
             "one": "action",
             "many": "actions"
           },
-          "exportLabel": "Export PDF"
+          "verified": "6 actions, each with its author and time",
+          "exportLabel": "Export PDF",
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
-      },
-      "team": {
-        "heading": "What this means for your team",
-        "paragraphs": [],
-        "items": [
-          {
-            "title": "Works alongside your product",
-            "text": "Connects over an API, so your clients keep the system they know."
-          },
-          {
-            "title": "Any rulebook",
-            "text": "Policy wording, an industry catalogue or a client's own rules."
-          },
-          {
-            "title": "A full record of every decision",
-            "text": "Every decision carries its rule version, its reasoning and its author."
-          }
-        ],
-        "imageAlt": "Interlocking metal rings"
       },
       "faq": [
         {

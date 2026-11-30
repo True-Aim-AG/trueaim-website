@@ -30,6 +30,28 @@
         "heading": "Vedete True Aim all’opera sui vostri sinistri",
         "lede": "Portate una serie recente di sinistri, fatture o rapporti danni, e vi mostreremo il risultato finale.",
         "button": "Prenota una demo"
+      },
+      "trust": {
+        "heading": "Sicurezza e integrazione",
+        "paragraphs": [
+          "True Aim lavora accanto ai sistemi che il vostro team sinistri già utilizza. Ogni azione, di una persona o dell’IA, viene registrata con l’ora e la fonte."
+        ],
+        "items": [
+          {
+            "title": "Sicurezza certificata",
+            "text": "Certificazione ISO/IEC 27001:2022. Il nostro rapporto SOC 2 Type II è disponibile previa NDA."
+          },
+          {
+            "title": "Hosting in Svizzera",
+            "text": "Hosting e inferenza IA restano in Svizzera, nel SEE o nel Regno Unito."
+          },
+          {
+            "title": "I vostri sistemi restano",
+            "text": "I documenti arrivano da qualsiasi canale o direttamente dai vostri sistemi sinistri e documentali."
+          }
+        ],
+        "link": "Vai al Trust Center",
+        "imageAlt": "Uno scudo con il simbolo True Aim"
       }
     },
     "insurers": {
@@ -258,28 +280,6 @@
           "play": "Avvia l’animazione"
         }
       },
-      "trust": {
-        "heading": "Sicurezza e integrazione",
-        "paragraphs": [
-          "True Aim lavora accanto ai sistemi che il vostro team sinistri già utilizza. Ogni azione, di una persona o dell’IA, viene registrata con l’ora e la fonte."
-        ],
-        "items": [
-          {
-            "title": "Sicurezza certificata",
-            "text": "Certificazione ISO/IEC 27001:2022. Il nostro rapporto SOC 2 Type II è disponibile previa NDA."
-          },
-          {
-            "title": "Hosting in Svizzera",
-            "text": "Hosting e inferenza IA restano in Svizzera, nel SEE o nel Regno Unito."
-          },
-          {
-            "title": "I vostri sistemi restano",
-            "text": "I documenti arrivano da qualsiasi canale o direttamente dai vostri sistemi sinistri e documentali."
-          }
-        ],
-        "link": "Vai al Trust Center",
-        "imageAlt": "Uno scudo con il simbolo True Aim"
-      },
       "faq": [
         {
           "question": "Quali rami supporta True Aim?",
@@ -304,6 +304,119 @@
         "title": "Sinistri acquisiti e gestiti fin dalla prima chiamata",
         "summary": "Il broker è spesso la prima chiamata dopo un danno. Con True Aim, i sinistri rami danni vengono acquisiti al primo contatto, verificati rispetto alla polizza e portati avanti senza interruzioni, con il vostro cliente informato a ogni passaggio e la decisione dell’assicuratore spiegata per intero, voce per voce.",
         "scene": {
+          "alt": "Un sinistro danno da acqua verificato voce per voce: ogni voce è collegata alla clausola di polizza su cui si basa, l’indennizzo viene calcolato e il liquidatore prende la decisione finale",
+          "title": "Sinistro danno da acqua",
+          "reference": "Sinistro 62850",
+          "columns": {
+            "description": "Descrizione",
+            "quantity": "Q.tà",
+            "claimed": "Richiesto",
+            "covered": "Coperto"
+          },
+          "groups": [
+            {
+              "kind": "approved",
+              "label": "Coperto",
+              "total": "4.086,33",
+              "lines": [
+                {
+                  "description": "Sostituzione pavimento",
+                  "quantity": "18 × m²",
+                  "claimed": "2.860,00",
+                  "covered": "2.860,00"
+                },
+                {
+                  "description": "Asciugatura",
+                  "quantity": "3 × giorno",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Intonaco e pittura",
+                  "quantity": "2 × parete",
+                  "claimed": "686,33",
+                  "covered": "686,33"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "label": "Escluso",
+              "total": "0,00",
+              "lines": [
+                {
+                  "description": "Lavastoviglie, sostituzione",
+                  "quantity": "1 × pezzo",
+                  "claimed": "1.126,30",
+                  "covered": "0,00"
+                }
+              ]
+            },
+            {
+              "kind": "referred",
+              "label": "In attesa di esame",
+              "total": "321,10",
+              "lines": [
+                {
+                  "description": "Hotel",
+                  "quantity": "4 × notte",
+                  "claimed": "642,18",
+                  "covered": "321,10"
+                }
+              ]
+            }
+          ],
+          "deductibleLabel": "Franchigia",
+          "deductible": "150,00",
+          "payoutLabel": "Indennizzo",
+          "payout": "3.936,33",
+          "policyLabel": "Polizza",
+          "clauseWord": "Clausola",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "I danni improvvisi da acqua all’edificio sono coperti."
+            },
+            {
+              "ref": "4.2",
+              "text": "Gli elettrodomestici sono esclusi."
+            },
+            {
+              "ref": "5.4",
+              "text": "Le spese d’albergo sono limitate alla metà, in attesa di esame."
+            }
+          ],
+          "adjuster": {
+            "label": "Il vostro liquidatore",
+            "action": "Approva l’indennizzo"
+          },
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
+      },
+      "gains": {
+        "heading": "Dalla prima chiamata a una risposta chiara per il vostro cliente",
+        "paragraphs": [
+          "Siamo convinti che il valore di un broker stia nella consulenza e nella relazione, non nell’amministrazione di un sinistro. True Aim registra il sinistro al primo contatto, lo verifica rispetto alla polizza e tiene informate tutte le parti, così potete spiegare ogni esito al vostro cliente con sicurezza."
+        ],
+        "items": [
+          {
+            "title": "Tempo amministrativo eliminato",
+            "text": "I sinistri vengono acquisiti, letti e registrati appena arrivano, così il vostro team non reinserisce più i dati né sollecita i documenti."
+          },
+          {
+            "title": "Decisioni coerenti",
+            "text": "Gli stessi fatti portano alla stessa risposta, chiunque esamini il sinistro."
+          },
+          {
+            "title": "Un unico fascicolo per tutte le parti",
+            "text": "Il vostro cliente, l’assicuratore e il riparatore lavorano tutti sullo stesso fascicolo sinistro, così tutti vedono lo stesso stato."
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un unico fascicolo per il vostro cliente, l’assicuratore e il riparatore",
+        "scene": {
           "alt": "I sinistri arrivano da quattro canali, confluiscono in un unico fascicolo, e ogni parte viene aggiornata da lì",
           "channelsLabel": "Arriva da qualsiasi canale",
           "channels": [
@@ -325,7 +438,7 @@
               },
               {
                 "label": "Evento",
-                "value": "Danno da acqua, cucina"
+                "value": "Danno materiale"
               },
               {
                 "label": "Documenti",
@@ -352,25 +465,10 @@
               "name": "Liquidatore",
               "text": "Assegnato, documenti già letti"
             }
-          ]
+          ],
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
-      },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
-        "items": [
-          {
-            "title": "Tempo amministrativo eliminato",
-            "text": "I sinistri vengono acquisiti, letti e registrati appena arrivano, così il vostro team non reinserisce più i dati né sollecita i documenti."
-          },
-          {
-            "title": "Decisioni coerenti",
-            "text": "Gli stessi fatti portano alla stessa risposta, chiunque esamini il sinistro."
-          },
-          {
-            "title": "Un unico fascicolo per tutte le parti",
-            "text": "Il vostro cliente, l’assicuratore e il riparatore lavorano tutti sullo stesso fascicolo sinistro, così tutti vedono lo stesso stato."
-          }
-        ]
       },
       "faq": [
         {
@@ -396,48 +494,40 @@
         "title": "Più sinistri per liquidatore, nei limiti di ogni mandato",
         "summary": "True Aim agisce come il vostro livello di orchestrazione agentica e calcola la copertura voce per voce rispetto alle condizioni specifiche di ogni assicuratore. Verifichiamo ogni fattura rispetto a riferimenti di mercato empirici e conserviamo ogni esito con la tracciabilità a livello di singola voce. Senza il tempo perso a navigare tra i sistemi, i vostri liquidatori si dedicano ai giudizi che contano, e il vostro portafoglio ha spazio per crescere.",
         "scene": {
-          "alt": "Una coda di lavoro con lo stato di ogni sinistro e il tempo rimanente prima del suo livello di servizio",
-          "title": "Sinistri aperti",
-          "subtitle": "34 aperti · 5 liquidatori · ordinati per livello di servizio",
-          "tabs": [
-            "Tutti",
-            "La mia coda",
-            "Urgenti"
-          ],
-          "columns": {
-            "claim": "Sinistro",
-            "status": "Stato",
-            "sla": "SLA"
-          },
-          "rows": [
+          "alt": "Un sinistro viene assegnato secondo le regole dell’assicuratore: al liquidatore 1, al liquidatore 2 se il primo è a pieno carico, a un liquidatore senior se serve una valutazione, oppure a un perito sul posto se è necessario un sopralluogo",
+          "claimLabel": "Sinistro",
+          "rulesLabel": "Le vostre regole di assegnazione",
+          "items": [
             {
-              "reference": "CLM-02988",
-              "kind": "Cristalli",
-              "status": "open",
-              "label": "Nuovo",
-              "sla": "4 h"
+              "id": "desk",
+              "desk": "Liquidatore 1",
+              "when": "Il rapporto è completo sulla base delle fotografie."
             },
             {
-              "reference": "CLM-02981",
-              "kind": "Property",
-              "status": "open",
-              "label": "In corso",
-              "sla": "2 g"
+              "id": "next",
+              "desk": "Liquidatore 2",
+              "when": "Il primo liquidatore è a pieno carico."
             },
             {
-              "reference": "CLM-02979",
-              "kind": "Auto",
-              "status": "referred",
-              "label": "In attesa del riparatore",
-              "sla": "1 g"
+              "id": "senior",
+              "desk": "Liquidatore senior",
+              "when": "Serve una valutazione o le informazioni sono in conflitto."
+            },
+            {
+              "id": "site",
+              "desk": "Perito sul posto",
+              "when": "È necessario un sopralluogo."
             }
           ],
-          "totalLabel": "34 sinistri aperti",
-          "showingLabel": "3 visualizzati"
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
       },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
+      "gains": {
+        "heading": "Ogni mandato gestito con la stessa precisione",
+        "paragraphs": [
+          "Siamo convinti che un gestore di sinistri per conto terzi conquisti la fiducia con la precisione su larga scala. True Aim applica a ogni sinistro le condizioni, i limiti e il mandato del relativo assicuratore e conserva il registro completo. Il vostro team gestisce più volume e risponde con facilità a ogni audit di un cliente."
+        ],
         "items": [
           {
             "title": "Più sinistri per liquidatore",
@@ -452,6 +542,83 @@
             "text": "La domanda di audit di un cliente richiede minuti, non un progetto."
           }
         ]
+      },
+      "example": {
+        "heading": "Ogni audit di un cliente risolto a partire dal registro",
+        "scene": {
+          "alt": "Il fascicolo sinistro: ogni azione in ordine con il suo attore e il suo hash, e una vista forense raggruppata per attore",
+          "title": "Fascicolo del sinistro 62850",
+          "subtitle": "Ogni azione, in ordine",
+          "tabs": {
+            "timeline": "Cronologia",
+            "forensic": "Vista forense"
+          },
+          "phases": [
+            "Ricevuto",
+            "Letto",
+            "Verificato",
+            "Calcolato",
+            "Deciso",
+            "Liquidato"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Quattro documenti letti e classificati",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Controllo di integrità delle prove superato",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Ogni voce verificata rispetto alle condizioni",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Indennizzo calcolato: 3.936,33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Liquidatore",
+              "text": "Raccomandazione esaminata, indennizzo approvato",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Esame registrato",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agenti",
+            "engine": "Motore di regole",
+            "human": "Liquidatore"
+          },
+          "actions": {
+            "one": "azione",
+            "many": "azioni"
+          },
+          "verified": "6 azioni, ciascuna con autore e orario",
+          "exportLabel": "Esporta PDF",
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
       },
       "faq": [
         {
@@ -477,62 +644,86 @@
         "title": "Ogni fattura di garanzia verificata rispetto alle condizioni",
         "summary": "True Aim scompone le fatture fino alla singola voce e valida in tempo reale ricambi, manodopera e spese rispetto alle condizioni di garanzia e ai prezzi di riferimento regionali. Ogni discrepanza genera una richiesta di riemissione pronta da inviare, con le voci interessate identificate con precisione, trasformando dispute costose in riconciliazioni rapide e oggettive.",
         "scene": {
-          "alt": "Un sinistro di garanzia auto come lo vede il liquidatore: ricambi, manodopera e un’auto di cortesia, ogni voce verificata rispetto alle condizioni di garanzia",
-          "title": "Sinistro garanzia auto",
-          "reference": "Sinistro 5964",
+          "alt": "Una fattura confrontata voce per voce con il prezzo di riferimento: una voce supera l’intervallo atteso, la richiesta di riemissione è redatta e il liquidatore la invia",
+          "title": "Fattura INV-2204",
+          "supplier": "Rénovations du Lac, Lausanne",
           "columns": {
-            "description": "Descrizione",
-            "quantity": "Q.tà",
-            "claimed": "Richiesto",
-            "covered": "Coperto"
+            "line": "Voce",
+            "benchmark": "Riferimento",
+            "amount": "Importo"
           },
-          "groups": [
+          "lines": [
             {
               "kind": "approved",
-              "label": "Coperto",
-              "total": "1.980,00",
-              "lines": [
-                {
-                  "description": "Turbocompressore, sostituzione",
-                  "quantity": "1 × pezzo",
-                  "claimed": "1.980,00",
-                  "covered": "1.980,00"
-                }
-              ]
-            },
-            {
-              "kind": "denied",
-              "label": "Escluso",
-              "total": "0,00",
-              "lines": [
-                {
-                  "description": "Olio e filtro",
-                  "quantity": "1 × tagliando",
-                  "claimed": "148,00",
-                  "covered": "0,00"
-                }
-              ]
+              "description": "Pavimento in laminato",
+              "amount": "1.260,00",
+              "position": 52
             },
             {
               "kind": "referred",
-              "label": "In attesa di esame",
-              "total": "325,00",
-              "lines": [
-                {
-                  "description": "Auto di cortesia",
-                  "quantity": "9 × giorno",
-                  "claimed": "585,00",
-                  "covered": "325,00"
-                }
-              ]
+              "description": "Ripristino intonaco",
+              "amount": "285,00",
+              "position": 66
+            },
+            {
+              "kind": "approved",
+              "description": "Tinteggiatura parete",
+              "amount": "340,00",
+              "position": 46
+            },
+            {
+              "kind": "denied",
+              "description": "Apparecchi di asciugatura",
+              "amount": "640,00",
+              "position": 88
+            },
+            {
+              "kind": "approved",
+              "description": "Battiscopa",
+              "amount": "210,00",
+              "position": 50
             }
           ],
-          "payoutLabel": "Indennizzo",
-          "payout": "2.305,00"
+          "totalLabel": "Totale fattura",
+          "total": "2.735,00",
+          "summaryLabel": "Rispetto al riferimento",
+          "tally": [
+            {
+              "kind": "approved",
+              "label": "Nella norma"
+            },
+            {
+              "kind": "referred",
+              "label": "Da verificare"
+            },
+            {
+              "kind": "denied",
+              "label": "Sopra il riferimento"
+            }
+          ],
+          "reissue": {
+            "title": "Richiesta di riemissione redatta",
+            "line": "Apparecchi di asciugatura",
+            "invoicedLabel": "Fatturato",
+            "invoiced": "640,00",
+            "expectedLabel": "Atteso",
+            "expected": "460,00",
+            "saveLabel": "Risparmio possibile",
+            "save": "180,00"
+          },
+          "adjuster": {
+            "label": "Il vostro liquidatore",
+            "action": "Invia la richiesta"
+          },
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
       },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
+      "gains": {
+        "heading": "Ogni fattura liquidata secondo le condizioni, voce per voce",
+        "paragraphs": [
+          "Siamo convinti che un sinistro in garanzia vada liquidato sui fatti, in modo rapido ed equo per il cliente e per l’officina. True Aim legge ogni fattura fino alla singola voce, la verifica rispetto alle vostre condizioni e ai prezzi di riferimento e prepara l’esito che il vostro liquidatore conferma."
+        ],
         "items": [
           {
             "title": "Voce per voce, in due minuti",
@@ -547,6 +738,100 @@
             "text": "Le voci rifiutate vengono barrate e una richiesta di riemissione viene redatta."
           }
         ]
+      },
+      "example": {
+        "heading": "Ogni voce di fattura confrontata con il mercato",
+        "scene": {
+          "alt": "Tre voci di fattura confrontate una dopo l’altra con i prezzi comparabili per la loro categoria e la loro regione: due rientrano nell’intervallo atteso, una lo supera e la richiesta di riemissione è redatta",
+          "label": "Fattura INV-2204",
+          "rangeLabel": "Intervallo atteso",
+          "axis": {
+            "low": "Più basso",
+            "high": "Più alto"
+          },
+          "bars": [
+            10,
+            18,
+            30,
+            48,
+            68,
+            86,
+            96,
+            86,
+            68,
+            48,
+            30,
+            18,
+            10
+          ],
+          "lines": [
+            {
+              "kind": "approved",
+              "description": "Pavimento in laminato",
+              "status": "Nella norma",
+              "amount": "1.260,00",
+              "range": "Atteso per questa categoria in questa regione: da 1.150,00 a 1.340,00",
+              "position": 52,
+              "marker": "+1%",
+              "foot": [
+                {
+                  "label": "Mediana",
+                  "value": "1.245,00"
+                },
+                {
+                  "label": "Scostamento",
+                  "value": "Entro l’intervallo atteso"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "description": "Apparecchi di asciugatura",
+              "status": "39% sopra il valore atteso",
+              "amount": "640,00",
+              "range": "Atteso per questa categoria in questa regione: da 420,00 a 500,00",
+              "position": 80,
+              "marker": "+39%",
+              "foot": [
+                {
+                  "label": "Mediana",
+                  "value": "460,00"
+                },
+                {
+                  "label": "Richiesta di riemissione",
+                  "value": "Redatta",
+                  "ok": true
+                },
+                {
+                  "label": "Risparmio possibile",
+                  "value": "180,00",
+                  "ok": true
+                }
+              ]
+            },
+            {
+              "kind": "approved",
+              "description": "Tinteggiatura parete",
+              "status": "Nella norma",
+              "amount": "340,00",
+              "range": "Atteso per questa categoria in questa regione: da 310,00 a 390,00",
+              "position": 46,
+              "marker": "-3%",
+              "foot": [
+                {
+                  "label": "Mediana",
+                  "value": "350,00"
+                },
+                {
+                  "label": "Scostamento",
+                  "value": "Entro l’intervallo atteso"
+                }
+              ]
+            }
+          ],
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
       },
       "story": {
         "heading": "Come funziona nella pratica",
@@ -587,9 +872,122 @@
         "title": "Aggiungete la verifica della copertura al workflow che i vostri clienti già usano",
         "summary": "Il workflow è vostro, e True Aim si occupa di ogni decisione. Lavoriamo insieme al vostro team per rendere più semplice la gestione dei sinistri all’interno della vostra piattaforma, con un registro di come è stata presa ogni decisione che potete trasmettere ai vostri clienti.",
         "scene": {
+          "alt": "Un sinistro danno da acqua verificato voce per voce: ogni voce è collegata alla clausola di polizza su cui si basa, l’indennizzo viene calcolato e il liquidatore prende la decisione finale",
+          "title": "Sinistro danno da acqua",
+          "reference": "Sinistro 62850",
+          "columns": {
+            "description": "Descrizione",
+            "quantity": "Q.tà",
+            "claimed": "Richiesto",
+            "covered": "Coperto"
+          },
+          "groups": [
+            {
+              "kind": "approved",
+              "label": "Coperto",
+              "total": "4.086,33",
+              "lines": [
+                {
+                  "description": "Sostituzione pavimento",
+                  "quantity": "18 × m²",
+                  "claimed": "2.860,00",
+                  "covered": "2.860,00"
+                },
+                {
+                  "description": "Asciugatura",
+                  "quantity": "3 × giorno",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Intonaco e pittura",
+                  "quantity": "2 × parete",
+                  "claimed": "686,33",
+                  "covered": "686,33"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "label": "Escluso",
+              "total": "0,00",
+              "lines": [
+                {
+                  "description": "Lavastoviglie, sostituzione",
+                  "quantity": "1 × pezzo",
+                  "claimed": "1.126,30",
+                  "covered": "0,00"
+                }
+              ]
+            },
+            {
+              "kind": "referred",
+              "label": "In attesa di esame",
+              "total": "321,10",
+              "lines": [
+                {
+                  "description": "Hotel",
+                  "quantity": "4 × notte",
+                  "claimed": "642,18",
+                  "covered": "321,10"
+                }
+              ]
+            }
+          ],
+          "deductibleLabel": "Franchigia",
+          "deductible": "150,00",
+          "payoutLabel": "Indennizzo",
+          "payout": "3.936,33",
+          "policyLabel": "Polizza",
+          "clauseWord": "Clausola",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "I danni improvvisi da acqua all’edificio sono coperti."
+            },
+            {
+              "ref": "4.2",
+              "text": "Gli elettrodomestici sono esclusi."
+            },
+            {
+              "ref": "5.4",
+              "text": "Le spese d’albergo sono limitate alla metà, in attesa di esame."
+            }
+          ],
+          "adjuster": {
+            "label": "Il vostro liquidatore",
+            "action": "Approva l’indennizzo"
+          },
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
+      },
+      "gains": {
+        "heading": "Decisioni sui sinistri spiegabili, nella vostra piattaforma",
+        "paragraphs": [
+          "Siamo convinti che la migliore tecnologia per i sinistri renda spiegabile ogni decisione. True Aim aggiunge la verifica della copertura al flusso di lavoro che vi appartiene e restituisce ogni raccomandazione con il suo ragionamento e il suo registro, pronti da trasmettere ai vostri clienti."
+        ],
+        "items": [
+          {
+            "title": "Si affianca al vostro prodotto",
+            "text": "Si collega tramite API, così i vostri clienti mantengono il sistema che conoscono."
+          },
+          {
+            "title": "Qualsiasi insieme di regole",
+            "text": "Condizioni di polizza, un catalogo di settore o le regole proprie di un cliente."
+          },
+          {
+            "title": "Un registro completo di ogni decisione",
+            "text": "Ogni decisione porta la versione della regola, il suo ragionamento e il suo autore."
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un registro completo da trasmettere ai vostri clienti",
+        "scene": {
           "alt": "Il fascicolo sinistro: ogni azione in ordine con il suo attore e il suo hash, e una vista forense raggruppata per attore",
           "title": "Fascicolo del sinistro 62850",
-          "subtitle": "Danno da acqua",
+          "subtitle": "Ogni azione, in ordine",
           "tabs": {
             "timeline": "Cronologia",
             "forensic": "Vista forense"
@@ -611,17 +1009,31 @@
               "hash": "a7f3"
             },
             {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Controllo di integrità delle prove superato",
+              "hash": "4c19"
+            },
+            {
               "time": "09:14:31",
               "actor": "engine",
               "who": "Motore di regole",
-              "text": "Ogni voce verificata rispetto alle condizioni, clausola 4.2 applicata",
+              "text": "Ogni voce verificata rispetto alle condizioni",
               "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Indennizzo calcolato: 3.936,33",
+              "hash": "3f6a"
             },
             {
               "time": "09:21:40",
               "actor": "human",
               "who": "Liquidatore",
-              "text": "Voce 5 confermata, due notti oltre il massimale messe in attesa",
+              "text": "Raccomandazione esaminata, indennizzo approvato",
               "hash": "e5d1"
             },
             {
@@ -641,27 +1053,11 @@
             "one": "azione",
             "many": "azioni"
           },
-          "exportLabel": "Esporta PDF"
+          "verified": "6 azioni, ciascuna con autore e orario",
+          "exportLabel": "Esporta PDF",
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
-      },
-      "team": {
-        "heading": "Cosa significa per il vostro team",
-        "paragraphs": [],
-        "items": [
-          {
-            "title": "Si affianca al vostro prodotto",
-            "text": "Si collega tramite API, così i vostri clienti mantengono il sistema che conoscono."
-          },
-          {
-            "title": "Qualsiasi insieme di regole",
-            "text": "Condizioni di polizza, un catalogo di settore o le regole proprie di un cliente."
-          },
-          {
-            "title": "Un registro completo di ogni decisione",
-            "text": "Ogni decisione porta la versione della regola, il suo ragionamento e il suo autore."
-          }
-        ],
-        "imageAlt": "Anelli di metallo intrecciati"
       },
       "faq": [
         {
