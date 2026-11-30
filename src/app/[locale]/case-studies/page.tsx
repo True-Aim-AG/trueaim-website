@@ -67,7 +67,8 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
         visual={featured ? <ResultsCard study={featured} readLabel={t("featured.readFullStudy")} /> : undefined}
       />
 
-      <section className={SECTION}>
+      {/* The hero already ends in open space, so the study follows it closely, as the cards do on Partners. */}
+      <section className={cn(SECTION, "pt-0")}>
         <div className="mx-auto max-w-7xl">
           {/* A single study fills the row as one wide card, texture on the left and text on the right; more than one stand in a grid. */}
           <ul className={cn("grid grid-cols-1 gap-[29px]", !single && "md:grid-cols-2 lg:grid-cols-3")}>
@@ -75,7 +76,7 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
               <li key={study.slug}>
                 <Link href={`/case-studies/${study.slug}`} className={cn(CARD, CARD_HOVER, "flex h-full flex-col overflow-hidden", single && "lg:flex-row")}>
                   <div
-                    className={cn("relative h-32 bg-cover", single && "lg:h-auto lg:min-h-[300px] lg:w-[42%] lg:shrink-0")}
+                    className={cn("relative h-32 bg-cover", single && "h-40 lg:h-auto lg:min-h-[300px] lg:w-[42%] lg:shrink-0")}
                     style={{ backgroundImage: "url(/brand/textures/circular-light-section.webp)", backgroundPosition: "12% 88%" }}
                   >
                     {study.customer.logo && (
@@ -84,7 +85,13 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
                         alt={study.customer.name}
                         width={600}
                         height={191}
-                        className="absolute bottom-6 left-7 h-11 w-auto rounded-[8px] bg-white px-4 py-2 shadow-swatch"
+                        className={cn(
+                          "absolute bottom-6 left-7 w-auto rounded-[8px] bg-white shadow-swatch",
+                          // On the wide card the logo stands large in the middle of the texture.
+                          single
+                            ? "h-16 px-5 py-3 lg:bottom-auto lg:left-1/2 lg:top-1/2 lg:h-[120px] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-[14px] lg:px-8 lg:py-5"
+                            : "h-11 px-4 py-2",
+                        )}
                       />
                     )}
                   </div>
