@@ -7,7 +7,10 @@
   /* a picture drawn wider than its frame must not make the page scroll sideways */
   overflow-x: clip;
   /* a tile's height, the picture, and the space between tiles */
-  --ch: 64px;
+  --ch: 60px;
+  /* how much taller and how many times wider the chosen tile is */
+  --grow: 10px;
+  --g: 1.5;
   --ow: min(520px, 100vw - 48px);
   /* lower than the scenes are drawn, so little empty stage sits above and below each picture */
   --oh: calc(var(--ow) / 1.45);
@@ -18,7 +21,9 @@
 }
 @media (min-width: 1024px) {
   .section {
-    --ch: 132px;
+    --ch: 112px;
+    --grow: 30px;
+    --g: 1.55;
     --gap: 24px;
     --copy: 200px;
   }
@@ -107,15 +112,24 @@
 .viewport {
   touch-action: pan-y;
 }
-/* the tiles: one fixed row, every tile the same size, none of them ever moves */
+/* the tiles: one row in a fixed order. The chosen tile is larger; the others are just large enough for icon and name */
 .tabs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  display: flex;
+  align-items: center;
   gap: var(--gap);
+  /* the row keeps the height of its largest tile, so the picture under it never jumps */
+  height: calc(var(--ch) + var(--grow));
   margin: 0 0 32px;
   padding: 0;
   list-style: none;
+}
+.tabs li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow var(--move);
+}
+.tabs li:has(.on) {
+  flex-grow: var(--g);
 }
 /* a tile: the product's icon and name on glass */
 .face {
@@ -142,13 +156,19 @@
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   box-shadow: var(--glass-bevel), var(--glass-shadow);
-  transition: box-shadow 0.2s;
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s,
+    height var(--move);
 }
+/* a tile rises a little under the pointer, as the cards on the other pages do */
 .face:hover {
-  box-shadow: var(--glass-bevel), 0 0 0 1px rgba(81, 81, 219, 0.3), var(--glass-shadow);
+  transform: translateY(-3px);
+  box-shadow: var(--glass-bevel), 0 0 0 1px rgba(81, 81, 219, 0.32), 0 18px 36px -14px rgba(44, 43, 42, 0.22);
 }
-/* the chosen tile: a thin blue line round it */
+/* the chosen tile: larger, with a thin blue line round it */
 .face.on {
+  height: calc(var(--ch) + var(--grow));
   box-shadow: var(--glass-bevel), 0 0 0 1.5px rgba(81, 81, 219, 0.7), var(--glass-shadow);
 }
 .face:focus-visible {
@@ -178,7 +198,8 @@
 .slot {
   position: absolute;
   top: 0;
-  left: clamp(0px, calc(var(--at) * (100% / var(--n)) + 50% / var(--n) - var(--ow) / 2), calc(100% - var(--ow)));
+  /* the middle of the chosen tile: the tiles before it are one share wide each, the chosen one --g shares */
+  left: clamp(0px, calc((var(--at) + var(--g) / 2) / (var(--n) - 1 + var(--g)) * 100% - var(--ow) / 2), calc(100% - var(--ow)));
   width: var(--ow);
   height: 100%;
   transition: left var(--move);
@@ -299,6 +320,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tabs li,
   .slot,
   .face,
   .still,
