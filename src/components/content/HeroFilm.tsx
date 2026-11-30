@@ -103,8 +103,8 @@ export function HeroFilm({
         <img src={desktop.poster} alt="" width={desktop.width} height={desktop.height} className="block aspect-video h-auto w-full" />
       )}
       {cue && (
-        // Above the player's own bar. A strip of the page's glass, a little darker, so the line reads on any scene.
-        <p className="pointer-events-none absolute bottom-[18%] left-1/2 w-max max-w-[86%] -translate-x-1/2 rounded-[12px] bg-[color-mix(in_oklab,var(--ta-primary-dark)_16%,color-mix(in_oklab,var(--ta-primary-light)_72%,transparent))] px-3.5 py-1.5 text-center text-[12px] leading-[1.4] text-strong shadow-[var(--glass-bevel),var(--glass-shadow)] backdrop-blur-[14px] backdrop-saturate-150 md:text-[14px]">
+        // Above the player's own bar: a quiet, lightly frosted strip, so the line reads without drawing the eye from the film.
+        <p className="pointer-events-none absolute bottom-[17%] left-1/2 w-max max-w-[84%] -translate-x-1/2 rounded-[8px] bg-[color-mix(in_oklab,var(--ta-primary-light)_58%,transparent)] px-2.5 py-1 text-center text-[11px] leading-[1.4] text-body backdrop-blur-[6px] md:text-[13px]">
           {cue}
         </p>
       )}

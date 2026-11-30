@@ -175,6 +175,12 @@
   outline: 3px solid var(--focus, #5151db);
   outline-offset: 2px;
 }
+/* a name breaks the same way in a small tile and in the chosen one: its width is set here, not by the tile */
+.face span {
+  width: 100%;
+  max-width: 172px;
+  text-wrap: balance;
+}
 /* on a phone five tiles fit only as icons; the name stays for screen readers and stands in the link under the picture */
 @media (max-width: 767px) {
   .face {

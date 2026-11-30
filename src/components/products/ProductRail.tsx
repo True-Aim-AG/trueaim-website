@@ -30,22 +30,20 @@ export type ProductRailItem = {
 export type ProductRailLabels = { previous: string; next: string };
 
 /** How long a tile stays open before the row moves on by itself. */
-const TURN_MS = 5500;
-/** The turn waits only once the pointer has rested on the row this long; a pointer passing over does not stop it. */
-const REST_MS = 1500;
+const TURN_MS = 4000;
+/** The turn waits as soon as the pointer is on the row. */
+const REST_MS = 0;
 /** A drag this far along the row, in pixels, moves it one tile. */
 const SWIPE = 40;
 
 /**
- * The products as one fixed row of tiles, each with the product's icon and
- * name, and under the row the picture of the chosen product with its benefit
- * and link. The tiles never move: choosing one marks it and brings its picture
- * in under it. The row opens on the middle product. Until the visitor chooses
- * a tile, the choice moves on by itself, one tile at a time; it waits while
- * the pointer rests on the row (a pointer only passing over does not stop it)
- * and while the keyboard focus is on it, a tap on the picture stops and
- * restarts it on a touch screen, and it does not start under reduced motion
- * (WCAG 2.2.2). Once the visitor has chosen a tile it stays.
+ * The products as one row of tiles in a fixed order, each with the product's
+ * icon and name, and under the row the picture of the chosen product with its
+ * benefit and link. The chosen tile is larger. The choice moves on by itself,
+ * tile by tile from left to right, and starts again at the first; it opens on
+ * the middle product. It waits while the pointer is on the row and while the
+ * keyboard focus is on it, a tap on the picture stops and restarts it on a
+ * touch screen, and it does not start under reduced motion (WCAG 2.2.2).
  */
 export function ProductRail({
   heading,
@@ -60,8 +58,6 @@ export function ProductRail({
 }) {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(Math.floor(items.length / 2));
-  /** The visitor chose a tile, so the choice no longer moves on by itself. */
-  const [chosen, setChosen] = useState(false);
   /** The pointer rests on the row. */
   const [resting, setResting] = useState(false);
   /** The keyboard focus is in the row. */
@@ -79,7 +75,7 @@ export function ProductRail({
   /** The last pointer on the row was a mouse, and when it last moved (ms). Touch screens keep :hover after a tap. */
   const mouse = useRef({ on: false, moved: 0 });
   const count = items.length;
-  const turning = !chosen && !held && !reduced && count > 1;
+  const turning = !held && !reduced && count > 1;
 
   // A new tile gets a full turn. Declared before the clock below, so it runs first when the tile changes.
   useEffect(() => {
@@ -109,10 +105,7 @@ export function ProductRail({
 
   useEffect(() => () => window.clearTimeout(rest.current), []);
 
-  const go = (to: number) => {
-    setChosen(true);
-    setIndex((to + count) % count);
-  };
+  const go = (to: number) => setIndex((to + count) % count);
 
   return (
     <section className={cn(section(tone), styles.section)}>
