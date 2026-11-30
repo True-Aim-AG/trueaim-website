@@ -163,8 +163,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* Sections alternate: white, lilac, white, lilac. */}
 
-      {/* Mission */}
-      <section className={SECTION}>
+      {/* Mission. Every heading on this page has the same space above it: about 99 px on desktop and 76 px on a phone,
+          measured from the visible content above to the heading's text. */}
+      <section className={cn(SECTION, "pb-0 md:pb-0")}>
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-[70ch] text-center">
             <h2 className="font-display text-[30px] font-bold leading-[1.15] text-accent md:text-[40px]">{t("mission.label")}</h2>
@@ -181,7 +182,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Team and advisers */}
-      <section id="team" className={cn(SECTION_LILAC, "pb-0 md:pb-0")}>
+      <section id="team" className={cn(SECTION_LILAC, "pt-[76px] pb-0 md:pt-[100px] md:pb-0")}>
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("team.heading")} className="mb-10" />
           <ul className={GRID}>
@@ -210,7 +211,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             })}
           </ul>
 
-          <SectionHead heading={t("advisers.heading")} className="mb-10 mt-20" />
+          <SectionHead heading={t("advisers.heading")} className="mb-10 mt-20 md:mt-[103px]" />
           {adviserGroups.map((group, index) => (
             <div key={group.key} className={cn(index > 0 && "mt-14")}>
               <h3 className={GROUP_HEADING}>{t(`advisers.groups.${group.key}`)}</h3>
@@ -241,13 +242,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           ))}
 
           {/* The logo rows sit midway between their heading and the Partners heading (measured on the visible text and logos, not the boxes). */}
-          <SectionHead heading={t("experience.heading")} className="mt-20 mb-[77px] md:mb-[102px]" />
+          <SectionHead heading={t("experience.heading")} className="mt-20 mb-[77px] md:mt-[103px] md:mb-[102px]" />
           <ExperienceMarquee rows={experienceRows} labels={{ pause: t("experience.pause"), play: t("experience.play") }} />
         </div>
       </section>
 
       {/* Partners */}
-      <section className={cn(SECTION, "pt-[23px] md:pt-[46px]")}>
+      <section className={cn(SECTION, "pt-[23px] pb-0 md:pt-[46px] md:pb-0")}>
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("partners.heading")} className="mb-10" />
           <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4">
@@ -281,6 +282,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         heading={t("awards.heading")}
         lilac
         threeTwo
+        className="md:pt-[103px]"
         items={awards.map((key) => {
           const meta = awardMeta[key];
           return {

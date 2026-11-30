@@ -33,7 +33,19 @@ const LG_COLS: Record<number, string> = {
  * one caption or title wraps. `threeTwo` sets five items as three over two
  * on desktop: two panels, the bottom pair centred at the same cell width.
  */
-export function BadgeRow({ heading, items, lilac, threeTwo }: { heading: string; items: BadgeItem[]; lilac?: boolean; threeTwo?: boolean }) {
+export function BadgeRow({
+  heading,
+  items,
+  lilac,
+  threeTwo,
+  className,
+}: {
+  heading: string;
+  items: BadgeItem[];
+  lilac?: boolean;
+  threeTwo?: boolean;
+  className?: string;
+}) {
   const split = threeTwo && items.length === 5;
   const lg = LG_COLS[Math.min(Math.max(items.length, 1), 5)];
   const renderList = (list: BadgeItem[], cols: string) => (
@@ -67,7 +79,7 @@ export function BadgeRow({ heading, items, lilac, threeTwo }: { heading: string;
     </ul>
   );
   return (
-    <section className={lilac ? SECTION_LILAC : SECTION_TIGHT}>
+    <section className={cn(lilac ? SECTION_LILAC : SECTION_TIGHT, className)}>
       <div className="mx-auto max-w-7xl">
         <SectionHead heading={heading} className="mb-10" />
         {split ? (
