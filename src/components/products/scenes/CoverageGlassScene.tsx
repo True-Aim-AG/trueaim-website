@@ -250,8 +250,10 @@ const subscribeReduced = (onChange: () => void) => {
  * margin. Under reduced motion it shows the finished frame until the visitor
  * presses play, and the toggle pauses it at any time (WCAG 2.2.2).
  */
-export function CoverageGlassScene({ data, still }: {
+export function CoverageGlassScene({ data, still, levelPanels }: {
   data: CoverageGlassData;
+  /** The policy panel ends level with the claim panel, and the adjuster's bar sits under it. For a policy panel taller than the claim. */
+  levelPanels?: boolean;
   /** A picture, not a film: the finished frame of the desktop layout at any width, with no pause control. */
   still?: boolean;
 }) {
@@ -330,6 +332,7 @@ export function CoverageGlassScene({ data, still }: {
             className={cn(
               styles.stage,
               styles[layout.name],
+              levelPanels && styles.level,
               still ? layout.name !== "desktop" && "hidden" : layout.name === "desktop" ? "@max-[480px]:hidden" : "hidden @max-[480px]:block",
             )}
             style={cssVars(layout.vars)}

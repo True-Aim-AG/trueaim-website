@@ -93,7 +93,6 @@ export default async function PartnersHubPage({
       {/* A centred header across the page, with the partners' logos as one quiet grey row. The cards below name each partner. */}
       <section className="px-6 pt-14 md:pt-24">
         <div className="mx-auto max-w-7xl text-center">
-          <p className="mb-5 font-body text-[14px] font-medium uppercase tracking-[0.16em] text-accent">{t("title")}</p>
           <h1 className="mx-auto max-w-[22ch] font-display text-[34px] font-bold leading-[1.15] text-strong text-balance md:text-[46px]">{t("subtitle")}</h1>
           <p className="mx-auto mt-6 max-w-[68ch] text-[18px] leading-[1.6] text-body md:text-[20px] md:leading-[1.5]">{t("intro")}</p>
           <ul aria-hidden className="mt-12 flex flex-wrap items-center justify-center gap-x-14 gap-y-8 md:mt-16">

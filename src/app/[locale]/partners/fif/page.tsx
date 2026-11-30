@@ -32,7 +32,6 @@ export default async function FifPage({ params }: { params: Promise<{ locale: st
     <>
       <PageSeo locale={locale} path="/partners/fif" template="partner" partner={{ name: "FIF Portugal", url: FIF_URL }} />
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}

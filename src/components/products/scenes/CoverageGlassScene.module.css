@@ -134,6 +134,20 @@
   gap: calc(26 * var(--u));
   align-self: stretch;
 }
+/* the policy panel ends level with the claim panel; the adjuster's bar hangs under it */
+.desktop.level .world {
+  align-items: end;
+}
+.desktop.level .side {
+  position: relative;
+  align-self: end;
+}
+.desktop.level .adjuster {
+  position: absolute;
+  top: calc(100% + 26 * var(--u));
+  left: 0;
+  right: 0;
+}
 .phone .side {
   gap: calc(22 * var(--u));
 }

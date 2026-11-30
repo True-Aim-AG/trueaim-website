@@ -23,7 +23,6 @@ export default async function SwissInsurtechHubPage({ params }: { params: Promis
       <PageSeo locale={locale} path="/partners/swissinsurtechhub" template="partner" partner={{ name: "Swiss InsurTech Hub", url: "https://swissinsurtech.com/" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}

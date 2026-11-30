@@ -63,7 +63,6 @@ export default function VehicleWarrantyCaseStudy() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <PageHero
-        eyebrow={t("vehicleWarranty.eyebrow")}
         title={t("vehicleWarranty.title")}
         summary={t("vehicleWarranty.summary")}
         texture={{ name: "glass", position: "100% 100%" }}

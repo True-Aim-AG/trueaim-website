@@ -50,7 +50,7 @@ const documents = [
  * Switzerland as one piece of glass: the country's outline cuts the glass material, a soft shade
  * lies under it and a rim of light runs along the border. No frame, no pin.
  */
-function ResidencyVisual({ label }: { label: string }) {
+function ResidencyVisual() {
   const { width, height } = SWITZERLAND_VIEWBOX;
   return (
     <div className="relative w-full max-w-[560px]" style={{ aspectRatio: `${width} / ${height}` }}>
@@ -82,9 +82,6 @@ function ResidencyVisual({ label }: { label: string }) {
         </defs>
         <use href="#switzerland-outline" fill="none" stroke="url(#switzerland-rim)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
       </svg>
-      <p className="absolute left-[52%] top-[52%] -translate-x-1/2 -translate-y-1/2 font-display text-[17px] font-semibold tracking-[0.01em] text-strong">
-        {label}
-      </p>
     </div>
   );
 }
@@ -110,7 +107,6 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       <PageSeo locale={locale} path={PATH} template="trust" />
 
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         summary={t("hero.summary")}
         buttons={[{ label: t("hero.button"), href: "/contact" }]}
@@ -159,7 +155,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       <SplitText
         heading={t("dataResidency.heading")}
         paragraphs={[t("dataResidency.description")]}
-        visual={<ResidencyVisual label={t("dataResidency.mapLabel")} />}
+        visual={<ResidencyVisual />}
         tone="tint"
       >
         <ul className={cn(CARD, "mt-8 divide-y divide-hairline")}>

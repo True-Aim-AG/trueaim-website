@@ -93,8 +93,9 @@ function visual(solution: Solution, t: Translate) {
   const scene = `${solution.key}.hero.scene`;
   switch (solution.key) {
     case "insurers":
-    case "warranty":
       return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} />;
+    case "warranty":
+      return <CoverageGlassScene data={t.raw(scene) as CoverageGlassData} levelPanels />;
     case "brokers":
       return <OtusGlassScene data={t.raw(scene) as OtusGlassData} />;
     case "tpas":

@@ -23,7 +23,6 @@ export default async function YarowaPage({ params }: { params: Promise<{ locale:
       <PageSeo locale={locale} path="/partners/yarowa" template="partner" partner={{ name: "Yarowa AG", url: "https://www.yarowa.com" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}

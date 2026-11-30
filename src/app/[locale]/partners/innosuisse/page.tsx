@@ -23,7 +23,6 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
       <PageSeo locale={locale} path="/partners/innosuisse" template="partner" partner={{ name: "Innosuisse", url: "https://www.innosuisse.ch" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}

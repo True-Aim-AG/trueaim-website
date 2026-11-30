@@ -550,17 +550,17 @@
         "heading": "Jeder Schaden innerhalb seines Mandats zugewiesen",
         "scene": {
           "alt": "Ein Schaden wird nach dem Mandat des jeweiligen Versicherers zugewiesen: an den Sachbearbeiter für Versicherer A, an den Sachbearbeiter für Versicherer B, an einen Senior-Sachbearbeiter oberhalb der Regulierungsvollmacht oder zurück an den Versicherer, wenn das Mandat die Entscheidung vorbehält",
-          "claimLabel": "Schadenfall",
-          "rulesLabel": "Das Mandat jedes Versicherers",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Routing-Regeln",
           "items": [
             {
               "id": "desk",
-              "desk": "Sachbearbeiter, Versicherer A",
+              "desk": "Sachbearbeiter A",
               "when": "Der Schaden fällt unter das Mandat von Versicherer A."
             },
             {
               "id": "next",
-              "desk": "Sachbearbeiter, Versicherer B",
+              "desk": "Sachbearbeiter B",
               "when": "Der Schaden fällt unter das Mandat von Versicherer B."
             },
             {

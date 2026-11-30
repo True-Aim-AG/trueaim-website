@@ -550,17 +550,17 @@
         "heading": "Ogni sinistro assegnato entro il suo mandato",
         "scene": {
           "alt": "Un sinistro viene assegnato secondo il mandato di ciascun assicuratore: al liquidatore dell’assicuratore A, al liquidatore dell’assicuratore B, a un liquidatore senior oltre l’autonomia liquidativa, oppure di ritorno all’assicuratore quando il mandato gli riserva la decisione",
-          "claimLabel": "Sinistro",
-          "rulesLabel": "Il mandato di ogni assicuratore",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Regole di instradamento",
           "items": [
             {
               "id": "desk",
-              "desk": "Liquidatore, assicuratore A",
+              "desk": "Liquidatore A",
               "when": "Il sinistro rientra nel mandato dell’assicuratore A."
             },
             {
               "id": "next",
-              "desk": "Liquidatore, assicuratore B",
+              "desk": "Liquidatore B",
               "when": "Il sinistro rientra nel mandato dell’assicuratore B."
             },
             {

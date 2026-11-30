@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { ButtonLink } from "@/components/brand/Button";
-import { CARD, CARD_HOVER, section } from "@/components/content";
+import { CARD, CARD_HOVER, TextureBackdrop, section } from "@/components/content";
 import { localizedBlogPosts } from "@/lib/blog-posts";
 import type { Metadata } from "next";
 import { PageSeo } from "@/components/seo/PageSeo";
@@ -30,8 +30,12 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       <PageSeo locale={locale} path="/blog" template="collection" />
 
       {/* A thin header: the title alone, then the articles three to a row. */}
-      <section className={cn(section(), "pt-14 md:pt-24")}>
-        <div className="mx-auto max-w-7xl">
+      <section className={cn(section(), "relative pt-14 md:pt-24")}>
+        {/* The texture of the Insurers hero, at half strength, behind the title and the first row. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-50">
+          <TextureBackdrop texture={{ name: "circ", position: "50% 50%" }} />
+        </div>
+        <div className="relative mx-auto max-w-7xl">
           <h1 className="font-display text-[34px] font-bold leading-[1.15] text-strong md:text-[46px]">Les dernières actualités de True Aim</h1>
 
           <div className="mt-10 grid grid-cols-1 gap-[29px] md:mt-14 md:grid-cols-2 lg:grid-cols-3">

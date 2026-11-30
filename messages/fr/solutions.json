@@ -550,17 +550,17 @@
         "heading": "Chaque sinistre orienté dans le cadre de son mandat",
         "scene": {
           "alt": "Un sinistre est orienté selon le mandat de chaque assureur : vers le gestionnaire de l’assureur A, vers le gestionnaire de l’assureur B, vers un gestionnaire senior au-dessus de la délégation, ou de retour à l’assureur lorsque le mandat lui réserve la décision",
-          "claimLabel": "Sinistre",
-          "rulesLabel": "Le mandat de chaque assureur",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Règles de routage",
           "items": [
             {
               "id": "desk",
-              "desk": "Gestionnaire, assureur A",
+              "desk": "Gestionnaire A",
               "when": "Le sinistre relève du mandat de l’assureur A."
             },
             {
               "id": "next",
-              "desk": "Gestionnaire, assureur B",
+              "desk": "Gestionnaire B",
               "when": "Le sinistre relève du mandat de l’assureur B."
             },
             {

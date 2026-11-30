@@ -62,7 +62,6 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
       <PageSeo locale={locale} path="/case-studies" template="collection" />
 
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         summary={t("hero.summary")}
         buttons={[{ label: t("hero.button"), href: "/contact" }]}

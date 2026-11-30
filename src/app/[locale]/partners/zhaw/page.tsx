@@ -23,7 +23,6 @@ export default async function ZHAWPage({ params }: { params: Promise<{ locale: s
       <PageSeo locale={locale} path="/partners/zhaw" template="partner" partner={{ name: "ZHAW Zurich University of Applied Sciences" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}

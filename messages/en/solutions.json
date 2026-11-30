@@ -549,18 +549,18 @@
       "example": {
         "heading": "Every claim routed within its mandate",
         "scene": {
-          "alt": "A claim is routed by each insurer's mandate: to the adjuster for insurer A, to the adjuster for insurer B, to a senior adjuster above the handling authority, or back to the insurer where the mandate reserves the decision",
-          "claimLabel": "Claim",
-          "rulesLabel": "Each insurer's mandate",
+          "alt": "A claim is routed by the routing rules: to adjuster A, to adjuster B, to a senior adjuster above the handling authority, or back to the insurer where the mandate reserves the decision",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Routing rules",
           "items": [
             {
               "id": "desk",
-              "desk": "Adjuster, insurer A",
+              "desk": "Adjuster A",
               "when": "The claim falls under insurer A's mandate."
             },
             {
               "id": "next",
-              "desk": "Adjuster, insurer B",
+              "desk": "Adjuster B",
               "when": "The claim falls under insurer B's mandate."
             },
             {

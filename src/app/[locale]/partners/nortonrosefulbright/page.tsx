@@ -23,7 +23,6 @@ export default async function NortonRoseFulbrightPage({ params }: { params: Prom
       <PageSeo locale={locale} path="/partners/nortonrosefulbright" template="partner" partner={{ name: "Norton Rose Fulbright", url: "https://www.nortonrosefulbright.com/" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}

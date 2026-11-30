@@ -16,7 +16,6 @@ export default async function ImpactEstimatorPage({ params }: { params: Promise<
   return (
     <>
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         summary={t("hero.summary")}
         texture={{ name: "glass", position: "72% 18%" }}

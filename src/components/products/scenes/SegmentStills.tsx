@@ -6,13 +6,12 @@ import { cn } from "@/lib/utils";
 import type { FlowGlassData } from "./FlowGlassScene";
 import g from "./glass.module.css";
 import type { QueueSceneData } from "./QueueScene";
-import type { RoutingGlassData } from "./RoutingGlassScene";
 import styles from "./SegmentStills.module.css";
 
 /** The blue of the links, as the coverage scene draws its own: thin, round-ended, half transparent. */
-const LINK = { fill: "none", stroke: "#5151DB", strokeWidth: 2, strokeLinecap: "round" } as const;
+export const LINK = { fill: "none", stroke: "#5151DB", strokeWidth: 2, strokeLinecap: "round" } as const;
 
-const at = (x: number, y: number, w: number, h?: number) => ({ "--x": x, "--y": y, "--w": w, "--h": h }) as CSSProperties;
+export const at = (x: number, y: number, w: number, h?: number) => ({ "--x": x, "--y": y, "--w": w, "--h": h }) as CSSProperties;
 
 /** A link from one point to another: level out of the first card, level into the next, a point at its end. */
 function Link({ from, to, strong }: { from: [number, number]; to: [number, number]; strong?: boolean }) {
@@ -29,7 +28,7 @@ function Link({ from, to, strong }: { from: [number, number]; to: [number, numbe
  * The frame every glass picture shares with the coverage hero: the scene card, the film's ground,
  * and a world of `ww` by `wh` units that scales as one picture.
  */
-function Stage({
+export function Stage({
   alt,
   ww,
   wh,
@@ -157,44 +156,6 @@ export function ExchangeGlassScene({ data }: { data: ExchangeGlassData }) {
         {data.back}
       </p>
       {side(data.engine, data.returned, data.rows, at(636, 410, 524))}
-    </Stage>
-  );
-}
-
-/**
- * Routing by mandate: the claim meets the mandate's rules and takes one of four routes, each to the
- * desk the rule names. The first route is the one in force.
- */
-export function MandateGlassScene({ data }: { data: RoutingGlassData }) {
-  const desks = data.items.slice(0, 4);
-  const top = (i: number) => 30 + i * 150;
-  return (
-    <Stage
-      alt={data.alt}
-      bare
-      ww={1740}
-      wh={640}
-      links={
-        <>
-          <Link from={[290, 330]} to={[470, 330]} strong />
-          {desks.map((desk, i) => (
-            <Link key={desk.id} from={[950, 330]} to={[1160, top(i) + 60]} strong={i === 0} />
-          ))}
-        </>
-      }
-    >
-      <div className={cn(g.gloss, styles.card, styles.fixed)} style={at(0, 270, 290, 120)}>
-        <p className={styles.title}>{data.claimLabel}</p>
-      </div>
-      <div className={cn(g.gloss, styles.card, styles.large, styles.mid)} style={at(478, 330, 472)}>
-        <p className={styles.title}>{data.rulesLabel}</p>
-      </div>
-      {desks.map((desk, i) => (
-        <div key={desk.id} className={cn(g.gloss, styles.card, styles.fixed)} style={at(1168, top(i), 572, 120)}>
-          <p className={styles.name}>{desk.desk}</p>
-          <p className={styles.note}>{desk.when}</p>
-        </div>
-      ))}
     </Stage>
   );
 }

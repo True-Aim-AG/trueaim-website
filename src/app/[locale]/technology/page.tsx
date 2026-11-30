@@ -33,7 +33,6 @@ export default async function TechnologyPage({ params }: { params: Promise<{ loc
   return (
     <div className="min-h-screen">
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}
