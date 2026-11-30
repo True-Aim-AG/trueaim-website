@@ -3,20 +3,30 @@ import { cn } from "@/lib/utils";
 
 import g from "./glass.module.css";
 import { HexDot } from "./marks";
+import type { FlowGlassData } from "./FlowGlassScene";
 import type { QueueSceneData } from "./QueueScene";
+import type { RoutingGlassData } from "./RoutingGlassScene";
 import styles from "./SegmentStills.module.css";
 
-/** The frame of every glass hero: the scene card with the film's ground inside it. */
-function Frame({ alt, className, children }: { alt: string; className?: string; children: React.ReactNode }) {
+/**
+ * The frame of a still. In a hero it is the scene card with the film's ground inside it. `bare` is
+ * for a figure at the full content width: the glass sits straight on the page ground, with no box.
+ */
+function Frame({ alt, bare, children }: { alt: string; bare?: boolean; children: React.ReactNode }) {
   return (
-    <div className={cn(SCENE_CARD, SCENE_CARD_HERO, "@container rounded-[10px]")}>
-      <div role="img" aria-label={alt} className={cn(g.stage, styles.stage, className)}>
-        <div className={g.ground} />
+    <div className={cn("@container", !bare && cn(SCENE_CARD, SCENE_CARD_HERO, "rounded-[10px]"))}>
+      <div role="img" aria-label={alt} className={cn(g.stage, styles.stage, bare && styles.bare)}>
+        {!bare && <div className={g.ground} />}
         <div className={styles.world}>{children}</div>
-        <div className={g.vignette} />
+        {!bare && <div className={g.vignette} />}
       </div>
     </div>
   );
+}
+
+/** A thin line with a point at each end: one piece of glass passing to the next. */
+function Pass() {
+  return <span aria-hidden className={styles.link} />;
 }
 
 /**
@@ -102,6 +112,90 @@ export function ExchangeGlassScene({ data }: { data: ExchangeGlassData }) {
           <p className={cn(g.lab, styles.pass, styles.back)}>{data.back}</p>
         </div>
         {side(data.engine, data.returned, data.rows, true)}
+      </div>
+    </Frame>
+  );
+}
+
+/**
+ * Routing by mandate, as a still in fine glass: the claim on the left, and the rule table of the
+ * mandates on the right, each desk with the condition that sends a claim to it. No icons, no pills;
+ * the first rule is marked as the one in force.
+ */
+export function MandateGlassScene({ data }: { data: RoutingGlassData }) {
+  return (
+    <Frame alt={data.alt} bare>
+      <div className={styles.mandate}>
+        <div className={cn(g.gloss, styles.panel, styles.tile)}>
+          <p className={cn(g.lab, styles.mark)}>
+            <HexDot />
+            True Aim
+          </p>
+          <p className={styles.title}>{data.claimLabel}</p>
+        </div>
+        <Pass />
+        <div className={cn(g.gloss, styles.panel)}>
+          <p className={g.lab}>{data.rulesLabel}</p>
+          <div className={styles.entries}>
+            {data.items.map((item, index) => (
+              <p key={item.id} className={cn(styles.entry, index === 0 && styles.on)}>
+                <span>{item.desk}</span>
+                <span>{item.when}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+/**
+ * One claim record between its channels and its parties, as a still in fine glass: where the claim
+ * arrives, the record it becomes, and what each party sees from it. Words and hairlines only.
+ */
+export function PartiesGlassScene({ data }: { data: FlowGlassData }) {
+  return (
+    <Frame alt={data.alt} bare>
+      <div className={styles.parties}>
+        <div className={cn(g.gloss, styles.panel)}>
+          <p className={g.lab}>{data.channelsLabel}</p>
+          <div className={styles.entries}>
+            {data.channels.map((channel) => (
+              <p key={channel} className={styles.entry}>
+                <span>{channel}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+        <Pass />
+        <div className={cn(g.gloss, styles.panel, styles.record)}>
+          <p className={cn(g.lab, styles.mark)}>
+            <HexDot />
+            {data.record.status}
+          </p>
+          <p className={styles.title}>{data.record.title}</p>
+          <div className={styles.pairs}>
+            {data.record.fields.map((field) => (
+              <p key={field.label} className={styles.pair}>
+                <span>{field.label}</span>
+                <span>{field.value}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+        <Pass />
+        <div className={cn(g.gloss, styles.panel)}>
+          <p className={g.lab}>{data.partiesLabel}</p>
+          <div className={styles.entries}>
+            {data.parties.map((party) => (
+              <p key={party.name} className={styles.entry}>
+                <span>{party.name}</span>
+                <span>{party.text}</span>
+              </p>
+            ))}
+          </div>
+        </div>
       </div>
     </Frame>
   );

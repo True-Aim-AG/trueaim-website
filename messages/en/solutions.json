@@ -868,9 +868,9 @@
             }
           ],
           "out": "Claim",
-          "back": "Result",
+          "back": "Outcome",
           "engine": "True Aim",
-          "returned": "Result returned",
+          "returned": "Outcome provided",
           "rows": [
             {
               "label": "Recommendation",

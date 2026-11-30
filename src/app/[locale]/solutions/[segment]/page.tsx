@@ -21,12 +21,12 @@ import {
 import {
   CoverageGlassScene,
   ExchangeGlassScene,
-  FlowGlassScene,
   LineBenchGlassScene,
+  MandateGlassScene,
   OtusGlassScene,
+  PartiesGlassScene,
   QueueGlassScene,
   RecordGlassScene,
-  RoutingGlassScene,
   productIcons,
   type CoverageGlassData,
   type ExchangeGlassData,
@@ -112,9 +112,9 @@ function example(solution: Solution, t: Translate) {
     case "claimsTech":
       return <RecordGlassScene data={t.raw(scene) as RecordGlassData} />;
     case "brokers":
-      return <FlowGlassScene data={t.raw(scene) as FlowGlassData} />;
+      return <PartiesGlassScene data={t.raw(scene) as FlowGlassData} />;
     case "tpas":
-      return <RoutingGlassScene data={t.raw(scene) as RoutingGlassData} />;
+      return <MandateGlassScene data={t.raw(scene) as RoutingGlassData} />;
     case "warranty":
       return <LineBenchGlassScene data={t.raw(scene) as LineBenchGlassData} />;
   }

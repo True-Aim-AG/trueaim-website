@@ -868,9 +868,9 @@
             }
           ],
           "out": "Sinistro",
-          "back": "Risultato",
+          "back": "Esito",
           "engine": "True Aim",
-          "returned": "Risultato restituito",
+          "returned": "Esito fornito",
           "rows": [
             {
               "label": "Raccomandazione",

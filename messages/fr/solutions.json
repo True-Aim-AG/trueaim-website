@@ -870,7 +870,7 @@
           "out": "Sinistre",
           "back": "Résultat",
           "engine": "True Aim",
-          "returned": "Résultat renvoyé",
+          "returned": "Résultat fourni",
           "rows": [
             {
               "label": "Recommandation",

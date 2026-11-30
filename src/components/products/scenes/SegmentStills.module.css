@@ -165,8 +165,101 @@
   border-right: calc(6 * var(--u)) solid rgba(81, 81, 219, 0.75);
 }
 
+/* a figure at the full content width: finer units, no ground and no padding of its own */
+.bare {
+  --u: calc(100cqw / 1500);
+  overflow: visible;
+}
+.bare .world {
+  padding: calc(10 * var(--u)) 0 calc(60 * var(--u));
+}
+.mandate {
+  display: grid;
+  grid-template-columns: calc(330 * var(--u)) calc(190 * var(--u)) minmax(0, 1fr);
+  align-items: center;
+  max-width: calc(1240 * var(--u));
+  margin: 0 auto;
+}
+.parties {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) calc(110 * var(--u)) minmax(0, 1.05fr) calc(110 * var(--u)) minmax(0, 1.15fr);
+  align-items: center;
+}
+.record {
+  padding-top: calc(44 * var(--u));
+  padding-bottom: calc(44 * var(--u));
+}
+.tile .title {
+  margin-top: calc(10 * var(--u));
+}
+/* one thin pass between two pieces of glass, a point at each end */
+.link {
+  position: relative;
+  display: block;
+  height: calc(1.5 * var(--u));
+  margin: 0 calc(18 * var(--u));
+  background: linear-gradient(90deg, rgba(81, 81, 219, 0.15), rgba(81, 81, 219, 0.6));
+}
+.link::before,
+.link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  border-radius: 50%;
+  background: #5151db;
+  transform: translate(-50%, -50%);
+}
+.link::before {
+  left: 0;
+  opacity: 0.35;
+}
+.link::after {
+  left: 100%;
+}
+/* a list in words: a name, and under it one quiet line */
+.entries {
+  margin-top: calc(18 * var(--u));
+}
+.entry {
+  position: relative;
+  margin: 0;
+  padding: calc(17 * var(--u)) 0 calc(17 * var(--u)) calc(22 * var(--u));
+  border-top: 1px solid var(--hair);
+}
+.entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(19 * var(--u));
+  bottom: calc(19 * var(--u));
+  width: calc(2.5 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: rgba(81, 81, 219, 0.16);
+}
+.entry.on::before {
+  background: #5151db;
+}
+.entry > span {
+  display: block;
+}
+.entry > span:first-child {
+  font-family: var(--font-display);
+  font-size: calc(25 * var(--u));
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--main);
+}
+.entry > span + span {
+  margin-top: calc(4 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: 1.35;
+  color: var(--muted);
+}
+
 /* on a phone the stage is narrow: larger units, and the exchange stacks with its passes side by side */
-@container (max-width: 480px) {
+@container (max-width: 640px) {
   .stage {
     --u: calc(100cqw / 640);
   }
@@ -180,5 +273,27 @@
   .passes {
     grid-template-columns: 1fr 1fr;
     padding: 0 calc(40 * var(--u));
+  }
+  .bare {
+    --u: calc(100cqw / 640);
+  }
+  .mandate,
+  .parties {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+  .link {
+    width: calc(1.5 * var(--u));
+    height: calc(44 * var(--u));
+    margin: calc(10 * var(--u)) auto;
+    background: linear-gradient(180deg, rgba(81, 81, 219, 0.15), rgba(81, 81, 219, 0.6));
+  }
+  .link::before {
+    left: 50%;
+    top: 0;
+  }
+  .link::after {
+    left: 50%;
+    top: 100%;
   }
 }
