@@ -85,9 +85,9 @@
 .answer {
   position: relative;
   z-index: 1;
-  max-width: 72ch;
-  margin: 0;
-  padding: 0 78px 24px 28px;
+  /* the summary leaves 24px under the question, and the line's own leading adds 5px above and below the words */
+  margin: -5px 0 0;
+  padding: 0 78px 19px 28px;
   color: var(--text-body);
   line-height: 1.6;
 }
@@ -125,7 +125,7 @@
     height: 40px;
   }
   .answer {
-    padding: 0 20px 20px;
+    padding: 0 20px 15px;
   }
 }
 

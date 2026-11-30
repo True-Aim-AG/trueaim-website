@@ -45,7 +45,7 @@
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: calc(6 * var(--u)) minmax(0, 1fr) auto;
+  grid-template-columns: calc(9 * var(--u)) minmax(0, 1fr) auto;
   column-gap: calc(18 * var(--u));
   align-items: center;
   margin-top: calc(14 * var(--u));
@@ -66,15 +66,17 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
   box-shadow:
     0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(44, 46, 110, 0.14),
-    0 0 0 calc(2 * var(--u)) var(--c);
+    0 0 0 calc(1.5 * var(--u)) var(--cb);
   opacity: var(--on, 0);
 }
 .row > * {
   position: relative;
 }
+/* the small point of the coverage scene, in the outcome's colour */
 .row > i {
-  align-self: stretch;
-  border-radius: calc(3 * var(--u));
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  border-radius: 50%;
   background: var(--c);
 }
 .what {
@@ -84,11 +86,35 @@
 .desc {
   line-height: 1.2;
 }
+/* the small tag of the coverage scene */
 .status {
-  margin-top: calc(4 * var(--u));
-  font-size: calc(var(--fs) - 6 * var(--u));
-  line-height: 1.25;
-  color: var(--muted);
+  justify-self: start;
+  margin-top: calc(8 * var(--u));
+  padding: calc(4 * var(--u)) calc(13 * var(--u));
+  border-radius: 999px;
+  font-size: calc(var(--fs) - 7 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ci);
+  background: var(--cs);
+  box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--cb);
+}
+
+/* the thin link from the line to its card */
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.links path {
+  stroke: var(--c);
+}
+.links circle {
+  fill: var(--c);
 }
 
 /* the line against comparable prices */

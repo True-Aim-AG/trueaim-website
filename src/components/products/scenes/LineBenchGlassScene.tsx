@@ -16,9 +16,9 @@ export type LineBenchGlassData = LineBenchSceneData & { pause: string; play: str
 const STEP = 5;
 const IN = 0.35;
 const PIN_T = 0.5;
-const MARKER_T = 1.2;
-const FOOT_T = 1.6;
-const FOOT_STEP = 0.4;
+const MARKER_T = 0.9;
+const FOOT_T = 1.0;
+const FOOT_STEP = 0.3;
 const OUT = 0.35;
 
 /** The expected range covers the three middle bars of the distribution. */
@@ -35,6 +35,25 @@ function prepareStage(root: HTMLElement, count: number) {
   const feet = all("[data-foot]").map((el) => Array.from(el.querySelectorAll<HTMLElement>("[data-foot-row]")));
   const dur = STEP * count;
 
+  // A thin link from each line to the card that explains it, drawn from where the two actually sit.
+  const links = Array.from(root.querySelectorAll<SVGGElement>("[data-link]"));
+  const box = root.getBoundingClientRect();
+  const from = root.querySelector<HTMLElement>("[data-lines]")?.getBoundingClientRect();
+  const to = root.querySelector<HTMLElement>("[data-detail]")?.getBoundingClientRect();
+  if (box.width && from && to && to.left > from.right) {
+    links.forEach((link, i) => {
+      const row = rows[i].getBoundingClientRect();
+      const head = heads[i].getBoundingClientRect();
+      const [x1, y1] = [from.right - box.left, row.top + row.height / 2 - box.top];
+      const [x2, y2] = [to.left - box.left, head.top + head.height / 2 - box.top];
+      const mid = (x1 + x2) / 2;
+      link.querySelector("path")?.setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)} C${mid.toFixed(1)} ${y1.toFixed(1)} ${mid.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+      const end = link.querySelector("circle");
+      end?.setAttribute("cx", x2.toFixed(1));
+      end?.setAttribute("cy", y2.toFixed(1));
+    });
+  }
+
   /** One frame of the loop: every style is a function of t alone, so any t can be shown. */
   return (t: number) => {
     root.style.setProperty("--sh", `${(34 + 3.2 * Math.sin((2 * Math.PI * t) / dur)).toFixed(2)}%`);
@@ -46,6 +65,7 @@ function prepareStage(root: HTMLElement, count: number) {
       const on = live ? easeOut(seg(local, 0, IN)) * out : 0;
       rows[i].style.setProperty("--on", on.toFixed(3));
       heads[i].style.opacity = String(on);
+      links[i]?.setAttribute("opacity", (on * 0.6).toFixed(3));
       const drop = spring(seg(local, PIN_T, PIN_T + 0.8), 0.08);
       pins[i].el.style.opacity = String(clamp01(drop * 1.5) * out);
       pins[i].el.style.transform = `translateY(${u(+lerp(-34, 0, drop).toFixed(1))})`;
@@ -110,7 +130,7 @@ export function LineBenchGlassScene({
             )}
           >
             <div className={styles.world}>
-              <div className={cn(g.gloss, styles.lines)}>
+              <div data-lines className={cn(g.gloss, styles.lines)}>
                 <p className={g.lab}>{data.label}</p>
                 {data.lines.map((line) => (
                   <div key={line.description} data-row className={cn(styles.row, g[line.kind])}>
@@ -124,7 +144,7 @@ export function LineBenchGlassScene({
                 ))}
               </div>
 
-              <div className={cn(g.gloss, styles.detail)}>
+              <div data-detail className={cn(g.gloss, styles.detail)}>
                 <div className={styles.stack}>
                   {data.lines.map((line) => (
                     <div key={line.description} data-head className={styles.headline}>
@@ -182,6 +202,16 @@ export function LineBenchGlassScene({
                 </div>
               </div>
             </div>
+            {name === "desktop" && (
+              <svg className={styles.links} aria-hidden>
+                {data.lines.map((line) => (
+                  <g key={line.description} data-link className={g[line.kind]} opacity={0}>
+                    <path fill="none" strokeWidth={2} strokeLinecap="round" />
+                    <circle r={4.5} />
+                  </g>
+                ))}
+              </svg>
+            )}
           </div>
         ))}
       </div>
