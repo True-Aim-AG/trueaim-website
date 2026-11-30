@@ -18,7 +18,8 @@ import {
   type HeroButton,
 } from "@/components/content";
 import { ButtonLink } from "@/components/brand/Button";
-import { section } from "@/components/content/surface";
+import { CARD, section } from "@/components/content/surface";
+import { cn } from "@/lib/utils";
 import {
   CoverageGlassScene,
   DamageGlassScene,
@@ -268,9 +269,9 @@ function sections(product: Product, t: Translate, buttons: HeroButton[]) {
                 <h1 className="font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:whitespace-nowrap md:text-[40px]">{t(`${key}.hero.title`)}</h1>
                 <p className="mx-auto mt-6 max-w-[70ch] text-[18px] leading-[30px] text-body">{t(`${key}.hero.summary`)}</p>
               </div>
-              <ul className="mx-auto mt-14 grid max-w-5xl gap-10 md:grid-cols-3">
+              <ul className="mx-auto mt-14 grid max-w-5xl gap-[29px] md:grid-cols-3">
                 {(t.raw(`${key}.keys.items`) as KeyFact[]).map((item) => (
-                  <li key={item.label} className="border-l-2 border-ta-blue-200 pl-6">
+                  <li key={item.label} className={cn(CARD, "p-7")}>
                     <p className="font-display text-[19px] font-semibold leading-[1.3] text-strong">{item.label}</p>
                     <p className="mt-1 text-[16px] leading-[1.55] text-muted">{item.text}</p>
                   </li>

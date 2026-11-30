@@ -284,6 +284,8 @@
   aspect-ratio: auto;
   height: 100%;
 }
+/* the invoice card is not in the tile, so the link that starts on it is not drawn either */
+.still .links,
 .still .lines {
   display: none;
 }

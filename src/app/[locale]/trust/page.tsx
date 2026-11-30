@@ -124,7 +124,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       />
 
       {/* Sections alternate: white, lilac, white, lilac. */}
-      <BadgeRow heading={t("badges.heading")} items={badgeItems} />
+      <BadgeRow heading={t("badges.heading")} items={badgeItems} threeTwo />
 
       {/* EU AI Act: the live page's panels, each with a blue tick. */}
       <section className={SECTION_LILAC}>
@@ -158,9 +158,9 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
         visual={<ResidencyVisual />}
         tone="tint"
       >
-        <ul className={cn(CARD, "mt-8 divide-y divide-hairline")}>
+        <ul className="mt-8 space-y-[29px]">
           {residencyKeys.map((key) => (
-            <li key={key} className="flex items-start gap-4 px-6 py-5">
+            <li key={key} className={cn(CARD, "flex items-start gap-4 px-6 py-5")}>
               <HexDot className="mt-1.5 h-3.5 w-3.5" />
               <div>
                 <p className="font-display text-[17px] font-semibold leading-[1.35] text-strong">{t(`dataResidency.items.${key}.title`)}</p>
@@ -174,9 +174,9 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       <section className={SECTION_LILAC}>
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("documents.heading")} className="mb-10" />
-          <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-3">
-            {documents.map((doc) => (
-              <li key={doc.key}>
+          <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-6">
+            {documents.map((doc, index) => (
+              <li key={doc.key} className={cn("lg:col-span-2", index === 3 && "lg:col-start-2")}>
                 <Link href={doc.href} className={cn(CARD, CARD_HOVER, "flex items-center justify-between gap-4 px-8 py-6")}>
                   <span className="font-display text-[20px] font-semibold leading-[1.3] tracking-[0.01em] text-strong">
                     {t(`documents.items.${doc.key}.title`)}

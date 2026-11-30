@@ -128,7 +128,8 @@ const PERSON = cn(CARD, "flex h-full flex-col gap-2.5 p-7");
 // A line break in the copy is kept, so a row of titles can break the same way.
 const ROLE = "whitespace-pre-line text-[12px] font-medium uppercase tracking-[0.1em] text-accent";
 const NAME = "font-display text-[20px] font-semibold leading-[1.3] text-strong";
-const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
+// Seven people: four over three, the lower three centred under the four.
+const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-8";
 const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2";
 // A row of advisers by its length; a row of two stands centred under a row of three.
 const ADVISER_ROW: Record<number, string> = { 4: "lg:grid-cols-4", 3: "lg:grid-cols-3", 2: "lg:mx-auto lg:w-[calc((200%-29px)/3)]" };
@@ -189,11 +190,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("team.heading")} className="mb-10" />
           <ul className={GRID}>
-            {team.map((key) => {
+            {team.map((key, index) => {
               const name = t(`team.members.${key}.name`);
               const meta = teamMeta[key];
               return (
-                <li key={key} className={PERSON}>
+                <li key={key} className={cn(PERSON, "lg:col-span-2", index === 4 && "lg:col-start-2")}>
                   <Portrait src={meta.image} name={name} />
                   <h3 className={cn(NAME, "mt-2")}>{name}</h3>
                   <p className={ROLE}>{t(`team.members.${key}.title`)}</p>
