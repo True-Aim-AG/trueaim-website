@@ -4,14 +4,29 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   Awards,
   CtaBand,
-  FeatureCards,
   LogoMarquee,
-  PageHero,
   RelatedLinks,
   SplitText,
+  HeroFilm,
+  PageHero,
+  VisionSection,
   type Award,
 } from "@/components/content";
-import { ClaimScene, productIcons, type ClaimSceneData } from "@/components/products";
+import {
+  CoverageGlassScene,
+  DamageGlassScene,
+  DataRecordStill,
+  LineBenchGlassScene,
+  OtusGlassScene,
+  ProductRail,
+  productIcons,
+  type CoverageGlassData,
+  type DamageGlassData,
+  type DataRecordStillData,
+  type LineBenchGlassData,
+  type OtusGlassData,
+} from "@/components/products";
+import { products } from "@/data/products";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageLocales } from "@/i18n/page-locales";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -21,12 +36,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return pageMetadata(locale, "/");
 }
-
-const outcomes = [
-  { key: "claimsDecisioning", href: "/platform/automated-coverage-check" },
-  { key: "invoiceBenchmarking", href: "/platform/invoice-benchmarking" },
-  { key: "damageReporting", href: "/platform/ai-damage-assessment-and-reporting" },
-] as const;
 
 /** The organisers' marks for the awards, in the order of the copy. */
 const awardMarks = [
@@ -44,10 +53,26 @@ const relatedPages = [
   { key: "otus", href: "/platform/otus", icon: productIcons.otus },
 ] as const;
 
+/** The order of the home row: damage reporting second, after the data it builds on. The product list elsewhere keeps its own order. */
+const HOME_ORDER = ["dataExtraction", "damageReporting", "claimsDecisioning", "invoiceBenchmarking", "otus"] as const;
+const homeProducts = HOME_ORDER.map((key) => products.find((product) => product.key === key)!);
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "home" });
+  const p = await getTranslations({ locale, namespace: "productPages" });
+  const scene = (key: string) => p.raw(`${key}.hero.scene`);
+  /** The picture each product's tile opens to: a still of its own scene. */
+  const stills: Record<(typeof products)[number]["key"], React.ReactNode> = {
+    // The claim record and the parts read into it; the film itself plays on the product page.
+    dataExtraction: <DataRecordStill data={p.raw("dataExtraction.hero.record") as DataRecordStillData} />,
+    claimsDecisioning: <CoverageGlassScene data={scene("claimsDecisioning") as CoverageGlassData} still />,
+    // The benchmark itself: the line above the expected range, on the distribution of comparable prices.
+    invoiceBenchmarking: <LineBenchGlassScene data={p.raw("invoiceBenchmarking.lineBench.scene") as LineBenchGlassData} still />,
+    damageReporting: <DamageGlassScene data={scene("damageReporting") as DamageGlassData} still />,
+    otus: <OtusGlassScene data={scene("otus") as OtusGlassData} still />,
+  };
   // Final URLs for the related links: an English-only page is linked under /en/ from every locale.
   const href = (path: string) => `/${pageLocales(path).includes(locale) ? locale : "en"}${path}/`;
   const awards: Award[] = awardMarks.map((mark) => ({
@@ -64,22 +89,36 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <PageHero
         title={t("hero.title")}
         summary={t("hero.summary")}
-        buttons={[
-          { label: t("hero.ctaDemo"), href: "/contact" },
-          { label: t("hero.ctaHow"), href: "/platform" },
-        ]}
+        buttons={[{ label: t("hero.ctaDemo"), href: "/contact" }]}
         texture={{ name: "glass" }}
-        visual={<ClaimScene data={t.raw("hero.scene") as ClaimSceneData} hero />}
+        visualWidth={760}
+        visual={
+          <HeroFilm
+            alt={t("hero.video.alt")}
+            desktop={{ film: "/media/home/demo-film.mp4", poster: "/media/home/demo-poster.webp", width: 1920, height: 1080 }}
+            phone={{ film: "/media/home/demo-film-phone.mp4", poster: "/media/home/demo-poster-phone.webp", width: 1280, height: 720 }}
+            captions="/media/home/demo-captions.en.vtt"
+          />
+        }
       />
-      <FeatureCards
+      <ProductRail
         heading={t("benefits.heading")}
-        items={outcomes.map((outcome) => ({
-          title: t(`benefits.items.${outcome.key}.title`),
-          text: t(`benefits.items.${outcome.key}.text`),
-          icon: productIcons[outcome.key],
-          href: outcome.href,
-          linkLabel: t(`benefits.items.${outcome.key}.link`),
+        items={homeProducts.map((product) => ({
+          key: product.key,
+          name: t(`benefits.items.${product.key}.link`),
+          icon: productIcons[product.key],
+          still: stills[product.key],
+          // Otus's picture is a conversation on the ground, with no cards to float.
+          flat: product.key === "otus",
+          title: t(`benefits.items.${product.key}.title`),
+          text: t(`benefits.items.${product.key}.text`),
+          href: `/platform/${product.slug}`,
+          linkLabel: t(`benefits.items.${product.key}.link`),
         }))}
+        labels={{
+          previous: t("benefits.controls.previous"),
+          next: t("benefits.controls.next"),
+        }}
         tone="white"
       />
       <Awards heading={t("awards.heading")} items={awards} tone="tint" />
@@ -92,7 +131,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           { src: "/partners/core-group.webp", alt: t("logos.coreGroup"), width: 395, height: 225, renderHeight: 92 },
           { src: "/partners/zhaw-logo.png", alt: t("logos.zhaw"), width: 288, height: 302, renderHeight: 100, href: "/partners/zhaw" },
           { src: "/partners/swiss-insurtech-hub.png", alt: t("logos.swissInsurtechHub"), width: 376, height: 193, renderHeight: 104, href: "/partners/swissinsurtechhub" },
+          { src: "/awards/fif-portugal.png", alt: t("logos.fif"), width: 518, height: 231, renderHeight: 64, href: "/partners/fif" },
         ]}
+      />
+      <VisionSection
+        heading={t("vision.heading")}
+        paragraphs={(t.raw("vision.paragraphs") as string[]).map((_, index) =>
+          t.rich(`vision.paragraphs.${index}`, { b: (chunks) => <strong>{chunks}</strong> }),
+        )}
+        people={[
+          { name: "Reuben John", role: t("vision.reuben.role"), alt: t("vision.reuben.alt"), photo: "/team/vision/reuben-john.webp" },
+          { name: "Frédéric Brunner", role: t("vision.frederic.role"), alt: t("vision.frederic.alt"), photo: "/team/vision/frederic-brunner.webp" },
+        ]}
+        link={{ href: "/about#team", label: t("vision.link") }}
+        tone="white"
       />
       <SplitText
         heading={t("compliance.heading")}

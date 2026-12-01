@@ -25,14 +25,14 @@ function references(value: unknown, found: string[] = []): string[] {
 
 describe("pageMetadata", () => {
   it("uses the entry's title as is, so the suffix appears once", () => {
-    const metadata = pageMetadata("en", "/platform");
-    expect(metadata.title).toEqual({ absolute: en.pages["/platform"].title });
+    const metadata = pageMetadata("en", "/platform/otus");
+    expect(metadata.title).toEqual({ absolute: en.pages["/platform/otus"].title });
     expect(String((metadata.title as { absolute: string }).absolute).match(/\| True Aim/g)).toHaveLength(1);
   });
 
   it("builds a self-referencing canonical with a trailing slash", () => {
     expect(pageMetadata("en", "/platform/otus").alternates?.canonical).toBe("https://trueaim.ai/en/platform/otus/");
-    expect(pageMetadata("en", "/technology").alternates?.canonical).toBe("https://trueaim.ai/en/technology/");
+    expect(pageMetadata("en", "/trust").alternates?.canonical).toBe("https://trueaim.ai/en/trust/");
     expect(pageMetadata("en", "/").alternates?.canonical).toBe("https://trueaim.ai/en/");
   });
 
@@ -43,7 +43,7 @@ describe("pageMetadata", () => {
   });
 
   it("indexes by default and honours noindex", () => {
-    expect(pageMetadata("en", "/technology").robots).toEqual({ index: true, follow: true });
+    expect(pageMetadata("en", "/trust").robots).toEqual({ index: true, follow: true });
     expect(pageMetadata("en", "/privacy-legacy").robots).toEqual({ index: false, follow: true });
     expect(pageMetadata("en", "/blog/integration-playbook").robots).toEqual({ index: false, follow: false });
   });
@@ -67,9 +67,7 @@ describe("buildPageGraph", () => {
   const cases: [PageTemplate, string, string[]][] = [
     ["home", "/", ["WebPage", "WebSite", "Organization"]],
     ["about", "/about", ["AboutPage", "Organization", "BreadcrumbList"]],
-    ["platform", "/platform", ["WebPage", "ItemList", "BreadcrumbList"]],
     ["product", "/platform/otus", ["WebPage", "SoftwareApplication", "BreadcrumbList"]],
-    ["technology", "/technology", ["WebPage", "BreadcrumbList"]],
     ["trust", "/trust", ["WebPage", "BreadcrumbList"]],
     ["contact", "/contact", ["ContactPage", "BreadcrumbList"]],
     ["news", "/blog/why-claims-ai-pilots-stall", ["WebPage", "NewsArticle", "BreadcrumbList"]],
@@ -161,19 +159,6 @@ describe("buildPageGraph", () => {
     expect(faq?.mainEntity).toEqual([{ "@type": "Question", name: "Q?", acceptedAnswer: { "@type": "Answer", text: "A." } }]);
   });
 
-  it("lists the five products on the platform page by their @ids", () => {
-    const list = nodes(buildPageGraph({ locale: "en", path: "/platform", template: "platform" })).find(
-      (node) => node["@type"] === "ItemList",
-    ) as { itemListElement: { item: { "@id": string } }[] };
-    expect(list.itemListElement.map((element) => element.item["@id"])).toEqual([
-      "https://trueaim.ai/en/platform/data-extraction/#software",
-      "https://trueaim.ai/en/platform/automated-coverage-check/#software",
-      "https://trueaim.ai/en/platform/invoice-benchmarking/#software",
-      "https://trueaim.ai/en/platform/ai-damage-assessment-and-reporting/#software",
-      "https://trueaim.ai/en/platform/otus/#software",
-    ]);
-  });
-
   it("leaves noindex pages out of a collection's list", () => {
     const list = nodes(buildPageGraph({ locale: "en", path: "/blog", template: "collection" })).find(
       (node) => node["@type"] === "ItemList",
@@ -194,13 +179,13 @@ describe("check-metadata sources", () => {
 
   it("fails on a blank title", () => {
     const broken = clone();
-    broken.en.pages["/technology"].title = "";
-    expect(checkSources(broken)).toContain("en /technology: title is missing or empty");
+    broken.en.pages["/trust"].title = "";
+    expect(checkSources(broken)).toContain("en /trust: title is missing or empty");
   });
 
   it("fails on a duplicate description", () => {
     const broken = clone();
-    broken.en.pages["/trust"].description = broken.en.pages["/technology"].description;
-    expect(checkSources(broken)).toContain("en /trust: same description as /technology");
+    broken.en.pages["/about"].description = broken.en.pages["/trust"].description;
+    expect(checkSources(broken)).toContain("en /about: same description as /trust");
   });
 });

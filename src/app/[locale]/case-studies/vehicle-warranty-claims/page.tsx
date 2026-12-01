@@ -24,8 +24,8 @@ const ease = [0.4, 0, 0.2, 1] as const;
 
 const productLinks: Record<string, string> = {
   mira: "/platform/automated-coverage-check",
-  contextbuilder: "/platform",
-  claimeval: "/platform",
+  contextbuilder: "/platform/automated-coverage-check",
+  claimeval: "/platform/automated-coverage-check",
 };
 
 const baseStudy = caseStudies.find((cs) => cs.slug === "vehicle-warranty-claims")!;
@@ -63,7 +63,6 @@ export default function VehicleWarrantyCaseStudy() {
     <div className="min-h-screen">
       {/* Hero Section */}
       <PageHero
-        eyebrow={t("vehicleWarranty.eyebrow")}
         title={t("vehicleWarranty.title")}
         summary={t("vehicleWarranty.summary")}
         texture={{ name: "glass", position: "100% 100%" }}
@@ -200,7 +199,8 @@ export default function VehicleWarrantyCaseStudy() {
                 <h2 className="font-display text-[28px] md:text-[32px] font-bold text-strong mt-14 mb-4">
                   {t("vehicleWarranty.timeSaving.heading")}
                 </h2>
-                <div className={cn(CARD, "overflow-hidden overflow-x-auto")}>
+                <div className={cn(CARD, "overflow-hidden")}>
+                  <div className="overflow-x-auto">
                   <table className="w-full text-sm min-w-[560px]">
                     <thead>
                       <tr className="border-b border-hairline">
@@ -234,6 +234,7 @@ export default function VehicleWarrantyCaseStudy() {
                       })}
                     </tbody>
                   </table>
+                  </div>
                 </div>
                 <p className="text-xs text-muted leading-[1.6] mt-3">
                   {t("vehicleWarranty.timeSaving.footnote")}
@@ -248,7 +249,8 @@ export default function VehicleWarrantyCaseStudy() {
                 <h2 className="font-display text-[28px] md:text-[32px] font-bold text-strong mt-14 mb-4">
                   {t("vehicleWarranty.book.heading")}
                 </h2>
-                <div className={cn(CARD, "overflow-hidden overflow-x-auto")}>
+                <div className={cn(CARD, "overflow-hidden")}>
+                  <div className="overflow-x-auto">
                   <table className="w-full text-sm min-w-[480px]">
                     <thead>
                       <tr className="border-b border-hairline">
@@ -281,6 +283,7 @@ export default function VehicleWarrantyCaseStudy() {
                       })}
                     </tbody>
                   </table>
+                  </div>
                 </div>
                 <p className="text-xs text-muted leading-[1.6] mt-3">
                   {t.rich("vehicleWarranty.book.basis", { b: bold })}

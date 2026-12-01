@@ -37,39 +37,39 @@
     },
     "innosuisse": {
       "hero": {
-        "badge": "Innovationspartner des Bundes",
-        "titleLine1": "Von Innosuisse gefördert:",
-        "titleLine2": "Innovationspartner",
-        "description1": "Die Kerntechnologie von True Aim wird durch eine im Wettbewerb vergebene Forschungsförderung von Innosuisse, der Schweizerischen Agentur für Innovationsförderung, unterstützt. Die Förderung ist eine formelle Bestätigung auf nationaler Ebene für den technischen Ansatz und das Forschungsprogramm hinter der Arbeit von True Aim an prüfbarer KI.",
-        "description2": "Die Förderung unterstützt angewandte Forschung an transparenten, kontrollierbaren und regulatorisch belastbaren KI-Systemen für stark regulierte Branchen, mit klarem Fokus auf messbaren Ergebnissen und dem Einsatz in der Praxis."
+        "badge": "Forschungspartnerschaft",
+        "titleLine1": "Ein Innosuisse-Innovationsprojekt",
+        "titleLine2": "mit der ZHAW",
+        "description1": "True Aim und die ZHAW Zürcher Hochschule für Angewandte Wissenschaften arbeiten in einem Innovationsprojekt zusammen, das von Innosuisse, der Schweizerischen Innovationsagentur, unterstützt wird. Das Projekt erforscht hybride KI, die formale Logik mit maschinellem Lernen verbindet, für die automatisierte Schadenbeurteilung.",
+        "description2": "Die ZHAW ist Forschungspartnerin. True Aim ist Umsetzungspartner aus der Industrie und bringt die Forschung in die Schadenpraxis, wo jedes Ergebnis erklärbar sein muss und ein Mensch die endgültige Entscheidung behält."
       },
       "keyPoints": {
         "govValidation": {
-          "title": "Offizielle Bestätigung des Bundes",
-          "description": "Innosuisse ist die offizielle Innovationsagentur der Schweizerischen Eidgenossenschaft und fördert im Auftrag des Bundes Forschungs- und Entwicklungsprojekte mit kommerziellem Potenzial."
+          "title": "Über Innosuisse",
+          "description": "Innosuisse ist die Schweizerische Innovationsagentur. Sie unterstützt wissenschaftsbasierte Innovationsprojekte, die Unternehmen gemeinsam mit Forschungsinstitutionen durchführen."
         },
         "excellence": {
-          "title": "Im Wettbewerb bestanden",
-          "description": "Innosuisse-Fördermittel werden nach strengen Auswahlkriterien vergeben. Die Förderung belegt den technischen Wert und die Marktfähigkeit des neurosymbolischen Ansatzes von True Aim."
+          "title": "Die Forschungsfrage",
+          "description": "Wie arbeiten Logik und maschinelles Lernen so zusammen, dass ein Schadenergebnis konsistent, nachvollziehbar und überprüfbar ist? An dieser Frage arbeitet das Projekt für Versicherungsschäden."
         },
         "priority": {
-          "title": "Nationale strategische Priorität",
-          "description": "Die Förderung spiegelt das nationale Engagement der Schweiz für vertrauenswürdige KI in regulierten Branchen wider. True Aim gehört zu den Vorreitern dieser Initiative."
+          "title": "Von der Forschung in die Praxis",
+          "description": "Die Zusammenarbeit verbindet akademische Forschung mit der täglichen Schadenbearbeitung. Die Erkenntnisse werden an den Anforderungen einer regulierten Branche geprüft."
         },
         "zhawCollab": {
           "title": "Zusammenarbeit mit der ZHAW",
-          "description": "Das Forschungsprogramm wird in Partnerschaft mit der ZHAW (School of Engineering, Institut für angewandte Informationstechnologie, Centre for AI) durchgeführt und von Dr. Dandolo Flumini geleitet."
+          "description": "Die Forschung wird mit der ZHAW (School of Engineering, Institut für angewandte Informationstechnologie, Centre for AI) durchgeführt und von Dr. Dandolo Flumini geleitet."
         }
       },
-      "grantDetails": {
-        "label": "Innovationsförderung",
-        "title": "Innosuisse-Förderung für Innovationsprojekte",
-        "description": "Nicht verwässernde Förderung der Schweizerischen Eidgenossenschaft, um neurosymbolische KI für deterministische Deckungsentscheidungen in regulierten Branchen voranzubringen.",
+      "project": {
+        "label": "Innovationsprojekt",
+        "title": "Hybride Logik-KI für die automatisierte Schadenbeurteilung",
+        "description": "Ein Innosuisse-Innovationsprojekt mit der ZHAW Zürcher Hochschule für Angewandte Wissenschaften als Forschungspartnerin.",
         "visitLink": "Innosuisse besuchen"
       },
       "cta": {
         "heading": "Mehr über unsere Technologie",
-        "description": "Erfahren Sie, wie die von Innosuisse geförderte Innovation die Engine hinter dem Automated Coverage Check antreibt.",
+        "description": "Erfahren Sie, wie diese Forschung die Engine hinter dem Automated Coverage Check prägt.",
         "exploreTech": "Technologie entdecken",
         "bookDemo": "Demo anfragen"
       }
@@ -80,7 +80,7 @@
         "titleLine1": "Forschungspartnerschaft",
         "titleLine2": "mit der ZHAW",
         "description1": "Teile der Technologie von True Aim entstehen in Zusammenarbeit mit der ZHAW Zürcher Hochschule für Angewandte Wissenschaften, einer der führenden Hochschulen für angewandte Forschung in der Schweiz, anerkannt für Deep-Tech-Forschung in KI, Data Science und Engineering mit starkem Fokus auf den Einsatz in der Praxis.",
-        "description2": "Die Arbeit wird durch Innovationsförderung von Innosuisse unterstützt, mit der ZHAW als formellem Forschungspartner und True Aim als Umsetzungspartner aus der Industrie, um transparente und regulatorisch belastbare neurosymbolische KI für stark regulierte Branchen voranzubringen."
+        "description2": "Die Arbeit wird von Innosuisse unterstützt, mit der ZHAW als formellem Forschungspartner und True Aim als Umsetzungspartner aus der Industrie, um transparente und regulatorisch belastbare neurosymbolische KI für stark regulierte Branchen voranzubringen."
       },
       "research": {
         "heading": "Forschungsschwerpunkte",
@@ -106,7 +106,7 @@
         "description": "Die Forschung ist an der <schoolOfEngineering>School of Engineering</schoolOfEngineering> der ZHAW angesiedelt, konkret am <init>Institut für angewandte Informationstechnologie (InIT)</init> und am <cai>Centre for Artificial Intelligence (CAI)</cai>.",
         "dandolo": {
           "name": "Dr. Dandolo Flumini",
-          "bio": "Ursprünglicher Entwickler der Technologie hinter dem Automated Coverage Check. PhD in Mathematik und Informatik. Leitet das von Innosuisse geförderte Innovationsprojekt von True Aim."
+          "bio": "Ursprünglicher Entwickler der Technologie hinter dem Automated Coverage Check. PhD in Mathematik und Informatik. Leitet das Innosuisse-Innovationsprojekt mit True Aim."
         },
         "lukas": {
           "name": "Dr. Lukas Lichtensteiger",
@@ -191,16 +191,59 @@
         "bookDemo": "Demo anfragen"
       }
     },
+    "fif": {
+      "hero": {
+        "badge": "Ökosystem-Partner",
+        "titleLine1": "FIF Portugal",
+        "titleLine2": "True Aim, Rising Star of the Year 2026",
+        "description1": "FIF Portugal, das Fórum InsurTech e FinTech Portugal, ist ein gemeinnütziger Verband in Lissabon, der Innovatoren aus Versicherung, Banking, Zahlungsverkehr und Gesundheit zusammenbringt. Beim 5. Ibero-American Insurtech Forum gewann True Aim die Auszeichnung Rising Star of the Year 2026.",
+        "description2": "FIF Portugal richtet das Forum gemeinsam mit MadFintech aus, seinem Pendant und Partner in Madrid, und öffnete es 2026 für Insurtechs aus Portugal, Spanien und Lateinamerika. True Aim pitchte beim Forum in Lissabon und ist Partner von FIF Portugal.",
+        "logoAlt": "FIF Portugal, Forum InsurTech e FinTech"
+      },
+      "keyPoints": {
+        "award": {
+          "title": "Rising Star of the Year 2026",
+          "description": "Verliehen an True Aim beim 5. Ibero-American Insurtech Forum, ausgerichtet von FIF Portugal am 22. September 2026 in Lissabon."
+        },
+        "association": {
+          "title": "Ein gemeinnütziger Verband",
+          "description": "FIF Portugal ist ein privatrechtlicher, gemeinnütziger Verband. Sein Ziel ist es, den Einsatz, die Verbreitung und die Entwicklung neuer Finanztechnologien in Portugal zu fördern."
+        },
+        "ecosystem": {
+          "title": "Versicherung, Banking, Zahlungsverkehr und Gesundheit",
+          "description": "FIF Portugal bringt das Innovations-Ökosystem aus Versicherung, Banking, Zahlungsverkehr und Gesundheit zusammen, mit Themenforen zu Insurtech, Fintech und digitalen Zahlungen sowie Healthtech."
+        },
+        "reach": {
+          "title": "Von Lissabon bis Lateinamerika",
+          "description": "Mit MadFintech in Madrid richtet FIF Portugal das Ibero-American Insurtech Forum aus. 2026 öffnete sich das Forum für Insurtechs aus Portugal, Spanien und Lateinamerika."
+        }
+      },
+      "details": {
+        "label": "Partner",
+        "title": "Fórum InsurTech e FinTech Portugal",
+        "description": "FIF Portugal hat seinen Sitz in Lissabon. Auf seiner Website finden Sie seine Foren und Veranstaltungen.",
+        "visitLink": "FIF Portugal besuchen"
+      },
+      "cta": {
+        "heading": "Mehr über unsere Technologie",
+        "description": "Erfahren Sie, wie True Aim aus Schadendaten Entscheidungen macht, die Ihr Team prüfen und erklären kann.",
+        "exploreTech": "Technologie entdecken",
+        "bookDemo": "Demo anfragen"
+      }
+    },
     "hub": {
       "title": "Partner",
       "subtitle": "Das Innovationsökosystem hinter True Aim",
-      "intro": "True Aim baut auf den Stärken der Schweizer Versicherungsbranche, der Forschung und der Innovationsförderung des Bundes auf. Jeder Partner bringt Fachtiefe, Kapital oder Forschung ein, die prägen, wie wir prüfbare KI bauen.",
+      "intro": "True Aim baut auf den Stärken der Schweizer Versicherungsbranche, der Forschung und der Innovationsinstitutionen des Bundes auf. Jeder Partner bringt Fachtiefe, Kapital oder Forschung ein, die prägen, wie wir prüfbare KI bauen.",
       "viewPartner": "Partner ansehen",
+      "fif": {
+        "tagline": "Rising Star of the Year 2026 beim Insurtech-Forum in Lissabon"
+      },
       "yarowa": {
         "tagline": "Strategischer Partner und Muttergesellschaft von True Aim"
       },
       "innosuisse": {
-        "tagline": "Innovationsförderung und Bestätigung des Bundes"
+        "tagline": "Die Schweizerische Innovationsagentur"
       },
       "zhaw": {
         "tagline": "Zusammenarbeit in der angewandten Forschung"

@@ -4,94 +4,42 @@
       "title": "Faster claims, smarter decisions, lower costs",
       "summary": "Every claim assessed against the policy, every invoice benchmarked, every damage report prepared.\n\nAccurate, explainable outcomes in minutes.",
       "ctaDemo": "Book a demo",
-      "ctaHow": "How it works",
-      "scene": {
-        "alt": "A claim as the adjuster sees it: the lines grouped by outcome, each with its covered amount, and the payout",
-        "title": "Water damage claim",
-        "reference": "Claim 62850",
-        "columns": {
-          "description": "Description",
-          "quantity": "Qty",
-          "claimed": "Claimed",
-          "covered": "Covered"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Covered",
-            "total": "4'086.33",
-            "lines": [
-              {
-                "description": "Replace floor",
-                "quantity": "18 × m²",
-                "claimed": "2'860.00",
-                "covered": "2'860.00"
-              },
-              {
-                "description": "Drying",
-                "quantity": "3 × day",
-                "claimed": "540.00",
-                "covered": "540.00"
-              },
-              {
-                "description": "Plaster and paint",
-                "quantity": "2 × wall",
-                "claimed": "686.33",
-                "covered": "686.33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Excluded",
-            "total": "0.00",
-            "lines": [
-              {
-                "description": "Dishwasher, replacement",
-                "quantity": "1 × unit",
-                "claimed": "1'126.30",
-                "covered": "0.00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "Set aside for review",
-            "total": "321.10",
-            "lines": [
-              {
-                "description": "Hotel",
-                "quantity": "4 × night",
-                "claimed": "642.18",
-                "covered": "321.10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Deductible",
-        "deductible": "150.00",
-        "payoutLabel": "Payout",
-        "payout": "3'936.33"
+      "video": {
+        "alt": "A two-minute film of the True Aim platform at work on a claim"
       }
     },
     "benefits": {
       "heading": "What True Aim delivers",
       "items": {
+        "dataExtraction": {
+          "title": "Your claims data, ready for AI",
+          "text": "True Aim reads it, extracts it, contextualises it and builds an insurance-specific ontology, ready for agentic use cases.",
+          "link": "Data Extraction"
+        },
         "claimsDecisioning": {
           "title": "Claims settled in minutes, not weeks",
-          "text": "Every line is checked against the policy wording, the amount calculated and the reason written down, ready for your adjuster to confirm.",
+          "text": "Every line is checked against the policy wording, the amount is calculated and the reasoning is provided, ready for your adjuster to review.",
           "link": "Automated Coverage Check"
         },
         "invoiceBenchmarking": {
           "title": "Never overpay on an invoice again",
-          "text": "Every invoice, quote and estimate is benchmarked line by line, with a reissue request drafted for every line that is too high.",
+          "text": "Every invoice, quote and estimate is benchmarked line by line, with an automated reissue request drafted for every line that is overpriced.",
           "link": "Invoice Benchmarking"
         },
         "damageReporting": {
           "title": "Complete damage reports, prepared for you",
           "text": "Photographs and documents become a priced estimate and a full scope of work at first notification, before anyone visits the site.",
           "link": "AI Damage Assessment & Reporting"
+        },
+        "otus": {
+          "title": "An AI-powered expert for every team member",
+          "text": "Ask Otus anything about a claim, by voice or text, and the evidence comes from the claim, the policy and the record, with links to each.",
+          "link": "Otus"
         }
+      },
+      "controls": {
+        "previous": "Previous",
+        "next": "Next"
       }
     },
     "logos": {
@@ -100,7 +48,28 @@
       "coreGroup": "core Group",
       "zhaw": "ZHAW Zurich University of Applied Sciences",
       "swissInsurtechHub": "Swiss InsurTech Hub",
-      "nortonRoseFulbright": "Norton Rose Fulbright"
+      "nortonRoseFulbright": "Norton Rose Fulbright",
+      "fif": "FIF Portugal"
+    },
+    "vision": {
+      "heading": "Our vision",
+      "paragraphs": [
+        "Insurance depends on trust. Trust that claims are handled fairly, decisions are consistent and outcomes can be explained and defended. As AI transforms the industry, these principles must remain fundamental.",
+        "At True Aim, we combine human expertise with the speed and precision of AI, enabling insurance professionals to focus on where their judgement matters most.",
+        "We believe meaningful AI starts with understanding. By transforming fragmented information into connected, contextual and AI-ready knowledge, we create the foundation for better decisions.",
+        "However, efficiency alone is not enough. Decisions must be grounded in evidence, guided by clear rules and fully traceable. This is what we call <b>scalable trust</b>: delivering accurate, explainable and defensible outcomes at any volume.",
+        "We're working towards a new standard for how insurance decisions are made. One where technology strengthens human expertise, information becomes actionable intelligence, accountability is built into every process and insurers can embrace AI with confidence.",
+        "Our ambition is simple: to make better decisions possible for everyone, at scale, without compromising the trust on which insurance is built."
+      ],
+      "reuben": {
+        "role": "Co-founder and CEO",
+        "alt": "Reuben John, co-founder and CEO of True Aim"
+      },
+      "frederic": {
+        "role": "Co-founder and CTO",
+        "alt": "Frédéric Brunner, co-founder and CTO of True Aim"
+      },
+      "link": "Meet our team"
     },
     "compliance": {
       "heading": "Auditable by design",
@@ -112,7 +81,7 @@
       "badgeIso": "ISO/IEC 27001:2022",
       "badgeSoc": "SOC 2 Type II",
       "badgeIsoStatus": "Certified",
-      "badgeSocStatus": "Report under NDA"
+      "badgeSocStatus": "Audited"
     },
     "related": {
       "heading": "Explore our solutions",

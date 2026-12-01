@@ -13,15 +13,6 @@
       "ogDescription": "Jeder Schaden auf Deckung geprüft, jede Rechnung mit Referenzpreisen verglichen, jeder Bericht erstellt. Erklärbare Ergebnisse in Minuten. Ihr Team entscheidet.",
       "updated": "2026-11-05"
     },
-    "/platform": {
-      "title": "So funktioniert unsere Plattform | True Aim",
-      "description": "Eine Schadenakte wird eingelesen, ein auditierter Entscheidungsbaum entsteht. Wie unsere Lösungen, Orchestrate und Prove zusammenspielen. Ihr Team entscheidet.",
-      "h1": "So funktioniert unsere Plattform",
-      "breadcrumb": "Plattform",
-      "ogTitle": "So funktioniert unsere Plattform",
-      "ogDescription": "Eine Schadenakte wird eingelesen, ein auditierter Entscheidungsbaum entsteht. Wie unsere Lösungen, Orchestrate und Prove zusammenspielen. Ihr Team entscheidet.",
-      "updated": "2026-11-05"
-    },
     "/platform/data-extraction": {
       "title": "Data Extraction: Schadendaten, bereit für KI | True Aim",
       "description": "Schadendaten aus Dokumenten, Fotos, E-Mails und Altsystemen gelesen, in den Zusammenhang gestellt und als durchsuchbare Datenbank für Ihre KI gespeichert.",
@@ -52,7 +43,7 @@
     "/platform/ai-damage-assessment-and-reporting": {
       "title": "AI Damage Assessment & Reporting: Berichte in Minuten | True Aim",
       "description": "Aus Fotos, Videos und Dokumenten werden bei der Schadenmeldung Schadenbericht, regionale Reparaturkostenschätzung und vollständiger Reparaturumfang.",
-      "h1": "AI Damage Assessment & Reporting: von Fotos zu vollständigen Schadenberichten in Minuten",
+      "h1": "AI Damage Assessment & Reporting",
       "breadcrumb": "AI Damage Assessment & Reporting",
       "ogTitle": "AI Damage Assessment & Reporting von True Aim",
       "ogDescription": "Aus Fotos, Videos und Dokumenten werden bei der Schadenmeldung Schadenbericht, Kostenschätzung und Reparaturumfang. Gutachter nur, wo Fachwissen nötig ist.",
@@ -68,22 +59,13 @@
       "ogDescription": "KI-Experte für jedes Teammitglied, in jeder Lösung von True Aim. Erklärt jede Empfehlung verständlich, entwirft und fasst zusammen. Ohne Entscheidungsbefugnis.",
       "updated": "2026-11-05"
     },
-    "/technology": {
-      "title": "Neurosymbolische KI-Architektur für Schadenentscheidungen | True Aim",
-      "description": "True Aim verbindet KI-Agenten mit deterministischer Entscheidungsfindung, gebaut für regulierte Versicherer, mit einem Protokoll jeder Entscheidung. Keine Blackbox.",
-      "h1": "Neurosymbolische KI: die Architektur, der Aufsichtsbehörden vertrauen",
-      "breadcrumb": "Technologie",
-      "ogTitle": "Neurosymbolische KI: die Architektur, der Aufsichtsbehörden vertrauen",
-      "ogDescription": "True Aim verbindet KI-Agenten mit deterministischer Entscheidungsfindung, gebaut für regulierte Versicherer, mit einem Protokoll jeder Entscheidung. Keine Blackbox.",
-      "updated": "2026-11-05"
-    },
     "/trust": {
       "title": "Trust Center: ISO 27001, SOC 2, DSGVO, DSG, DORA | True Aim",
-      "description": "True Aim ist nach ISO/IEC 27001:2022 zertifiziert. Unser Bericht nach SOC 2 Type II (Security, 1. Mai bis 31. Juli 2026) ist unter NDA erhältlich. Ausgerichtet an DSGVO, Schweizer DSG und DORA.",
+      "description": "True Aim ist nach ISO/IEC 27001:2022 zertifiziert und nach SOC 2 Type II geprüft. Ausgerichtet an DSGVO, Schweizer DSG und DORA.",
       "h1": "Sicherheit und Compliance, eingebaut vom ersten Tag an",
       "breadcrumb": "Trust Center",
       "ogTitle": "Sicherheit und Compliance bei True Aim",
-      "ogDescription": "True Aim ist nach ISO/IEC 27001:2022 zertifiziert. Unser Bericht nach SOC 2 Type II (Security, 1. Mai bis 31. Juli 2026) ist unter NDA erhältlich. Ausgerichtet an DSGVO, Schweizer DSG und DORA.",
+      "ogDescription": "True Aim ist nach ISO/IEC 27001:2022 zertifiziert und nach SOC 2 Type II geprüft. Ausgerichtet an DSGVO, Schweizer DSG und DORA.",
       "updated": "2026-11-05"
     },
     "/about": {
@@ -133,12 +115,12 @@
     },
     "/partners": {
       "title": "Unsere Partner in Forschung und Versicherung | True Aim",
-      "description": "True Aim arbeitet mit Innosuisse, der ZHAW, der Yarowa AG und dem Swiss InsurTech Hub an Forschung, Förderung und Versicherungsinnovation in der Schweiz.",
+      "description": "True Aim arbeitet mit Innosuisse, der ZHAW, der Yarowa AG und dem Swiss InsurTech Hub an Forschung, Partnerschaft und Versicherungsinnovation in der Schweiz.",
       "h1": "Das Innovationsökosystem hinter True Aim",
       "breadcrumb": "Partner",
       "ogTitle": "Die Partner von True Aim",
-      "ogDescription": "Innosuisse, ZHAW, Yarowa AG und Swiss InsurTech Hub: Forschung, Förderung und Versicherungsinnovation in der Schweiz.",
-      "updated": "2026-11-05"
+      "ogDescription": "Innosuisse, ZHAW, Yarowa AG und Swiss InsurTech Hub: Forschung, Partnerschaft und Versicherungsinnovation in der Schweiz.",
+      "updated": "2026-11-30"
     },
     "/partners/yarowa": {
       "title": "Yarowa AG, strategischer Partner | True Aim",
@@ -149,23 +131,32 @@
       "ogDescription": "True Aim AG ist ein Spin-off der Yarowa AG, einer Schweizer InsurTech-Plattform, die zentrale Versicherungsprozesse in stark regulierten Umgebungen betreibt.",
       "updated": "2026-11-05"
     },
+    "/partners/fif": {
+      "title": "FIF Portugal: Partner und Rising Star 2026 | True Aim",
+      "description": "True Aim gewann beim 5. Ibero-American Insurtech Forum, ausgerichtet von FIF Portugal in Lissabon, die Auszeichnung Rising Star of the Year 2026. FIF Portugal ist Partner von True Aim.",
+      "h1": "FIF Portugal True Aim, Rising Star of the Year 2026",
+      "breadcrumb": "FIF Portugal",
+      "ogTitle": "FIF Portugal: Partner und Rising Star of the Year 2026",
+      "ogDescription": "True Aim gewann beim 5. Ibero-American Insurtech Forum, ausgerichtet von FIF Portugal in Lissabon, die Auszeichnung Rising Star of the Year 2026.",
+      "updated": "2026-11-20"
+    },
     "/partners/innosuisse": {
-      "title": "Von Innosuisse geförderter Innovationspartner | True Aim",
-      "description": "Die Kerntechnologie von True Aim wird durch eine im Wettbewerb vergebene Forschungsförderung von Innosuisse, der Schweizer Innovationsagentur, unterstützt.",
-      "h1": "Von Innosuisse gefördert: Innovationspartner",
+      "title": "Innosuisse-Innovationsprojekt mit der ZHAW | True Aim",
+      "description": "True Aim und die ZHAW arbeiten in einem Innovationsprojekt zusammen, das von Innosuisse, der Schweizerischen Innovationsagentur, unterstützt wird: hybride KI für Versicherungsschäden.",
+      "h1": "Ein Innosuisse-Innovationsprojekt mit der ZHAW",
       "breadcrumb": "Innosuisse",
-      "ogTitle": "Von Innosuisse geförderter Innovationspartner",
-      "ogDescription": "Die Kerntechnologie von True Aim wird durch eine im Wettbewerb vergebene Forschungsförderung von Innosuisse, der Schweizer Innovationsagentur, unterstützt.",
-      "updated": "2026-11-05"
+      "ogTitle": "Innosuisse-Innovationsprojekt mit der ZHAW",
+      "ogDescription": "True Aim und die ZHAW arbeiten in einem Innovationsprojekt zusammen, das von Innosuisse, der Schweizerischen Innovationsagentur, unterstützt wird: hybride KI für Versicherungsschäden.",
+      "updated": "2026-11-30"
     },
     "/partners/zhaw": {
       "title": "Forschungspartnerschaft mit der ZHAW | True Aim",
-      "description": "Teile der Technologie von True Aim entstehen mit der ZHAW Zürcher Hochschule für Angewandte Wissenschaften, gefördert von Innosuisse.",
+      "description": "Teile der Technologie von True Aim entstehen mit der ZHAW Zürcher Hochschule für Angewandte Wissenschaften, unterstützt von Innosuisse.",
       "h1": "Forschungspartnerschaft mit der ZHAW",
       "breadcrumb": "ZHAW",
       "ogTitle": "Forschungspartnerschaft mit der ZHAW",
-      "ogDescription": "Teile der Technologie von True Aim entstehen mit der ZHAW Zürcher Hochschule für Angewandte Wissenschaften, gefördert von Innosuisse.",
-      "updated": "2026-11-05"
+      "ogDescription": "Teile der Technologie von True Aim entstehen mit der ZHAW Zürcher Hochschule für Angewandte Wissenschaften, unterstützt von Innosuisse.",
+      "updated": "2026-11-30"
     },
     "/partners/swissinsurtechhub": {
       "title": "Swiss InsurTech Hub, strategischer Partner | True Aim",
@@ -408,7 +399,7 @@
     "/blog": {
       "title": "Blog: Prüfbare KI in der Schadenbearbeitung | True Aim",
       "description": "Artikel von True Aim über prüfbare KI, Schadenautomatisierung, KI-Regulatorik in der Versicherung und den Weg von Schaden-KI vom Piloten in die Produktion.",
-      "h1": "Einblicke und technische Vertiefungen",
+      "h1": "Aktuelles von True Aim",
       "breadcrumb": "Blog",
       "ogTitle": "Der Blog von True Aim",
       "ogDescription": "Artikel über prüfbare KI, Schadenautomatisierung, KI-Regulatorik in der Versicherung und den Weg von Schaden-KI vom Piloten in die Produktion.",

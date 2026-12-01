@@ -32,7 +32,7 @@ test.describe('Default locale (EN) routing', () => {
   });
 
   test('EN subpages render under /en/ with a trailing slash', async ({ page }) => {
-    for (const path of ['/technology/', '/company/', '/contact/']) {
+    for (const path of ['/trust/', '/about/', '/contact/']) {
       await page.goto(`${BASE_URL}/en${path}`);
       await page.waitForLoadState('domcontentloaded');
 
@@ -60,12 +60,12 @@ test.describe('Non-default locale routing', () => {
   }
 
   for (const locale of NON_DEFAULT_LOCALES) {
-    test(`${locale.toUpperCase()} subpage /technology renders with /${locale}/ prefix`, async ({ page }) => {
-      await page.goto(`${BASE_URL}/${locale}/technology`);
+    test(`${locale.toUpperCase()} subpage /trust renders with /${locale}/ prefix`, async ({ page }) => {
+      await page.goto(`${BASE_URL}/${locale}/trust`);
       await page.waitForLoadState('domcontentloaded');
 
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
-      expect(page.url()).toContain(`/${locale}/technology`);
+      expect(page.url()).toContain(`/${locale}/trust`);
     });
   }
 });
@@ -292,25 +292,26 @@ test.describe('EnglishOnlyBanner on legal pages', () => {
 // ============================================================================
 
 test.describe('Internal navigation preserves locale prefix', () => {
-  test('Clicking Technology link from /de stays in DE locale', async ({ page }) => {
+  test('Clicking the Trust link from /de stays in DE locale', async ({ page }) => {
     await page.goto(`${BASE_URL}/de`);
     await page.waitForLoadState('domcontentloaded');
 
-    // Navigation.tsx uses the i18n-aware Link from @/i18n/navigation, so the
-    // rendered nav label is translated ("Technologie" on /de) but the href
-    // still contains "technology" and carries the /de/ prefix.
-    const technologyLink = page.locator('nav a[href*="technology"]').first();
-    const linkCount = await technologyLink.count();
+    // The footer uses the i18n-aware Link from @/i18n/navigation, so the
+    // label is translated on /de but the href still contains "trust" and
+    // carries the /de/ prefix. (The Technology page this test once used is retired.)
+    const trustLink = page.locator('footer a[href*="/trust"]').first();
+    const linkCount = await trustLink.count();
 
     if (linkCount > 0) {
-      await technologyLink.click();
+      // The cookie banner lies over the foot of the page, so the link is followed directly.
+      await trustLink.evaluate((link: HTMLElement) => link.click());
       // Client-side transition: wait for the URL to actually settle.
-      await page.waitForURL(/\/de\/technology/);
+      await page.waitForURL(/\/de\/trust/);
 
-      expect(page.url()).toContain('/de/technology');
+      expect(page.url()).toContain('/de/trust');
       await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     } else {
-      test.skip(true, 'Technology link not found in navigation');
+      test.skip(true, 'Trust link not found in the footer');
     }
   });
 
@@ -320,18 +321,18 @@ test.describe('Internal navigation preserves locale prefix', () => {
 
     // Check footer links for locale awareness
     // Footer links may or may not be i18n-aware depending on implementation
-    const footerTechLink = page.locator('footer a[href*="technology"]').first();
-    const footerCount = await footerTechLink.count();
+    const footerTrustLink = page.locator('footer a[href*="/trust"]').first();
+    const footerCount = await footerTrustLink.count();
 
     if (footerCount > 0) {
-      const href = await footerTechLink.getAttribute('href');
+      const href = await footerTrustLink.getAttribute('href');
       // Document whether footer links include locale prefix
       if (href && href.includes('/fr/')) {
         // i18n-aware footer links
-        expect(href).toContain('/fr/technology');
+        expect(href).toContain('/fr/trust');
       } else {
         // Plain links without locale prefix
-        expect(href).toContain('/technology');
+        expect(href).toContain('/trust');
       }
     }
   });
@@ -382,8 +383,8 @@ test.describe('Translated content on locale pages', () => {
     await expect(page.locator('text=Automatizza le decisioni sui sinistri assicurativi')).toBeVisible();
   });
 
-  test('DE technology page loads correctly', async ({ page }) => {
-    await page.goto(`${BASE_URL}/de/technology`);
+  test('DE trust page loads correctly', async ({ page }) => {
+    await page.goto(`${BASE_URL}/de/trust`);
     await page.waitForLoadState('domcontentloaded');
 
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
@@ -416,10 +417,11 @@ test.describe('Navigation items on locale pages', () => {
   // Navigation.tsx uses the i18n-aware Link and translated labels from
   // messages/<locale>/common.json ("nav" namespace), so the visible nav text
   // is localized. Check each locale's actual translated labels.
-  const navLabels: Record<string, { technology: string; company: string; contact: string }> = {
-    de: { technology: 'Technologie', company: 'Unternehmen', contact: 'Kontakt' },
-    fr: { technology: 'Technologie', company: 'Entreprise', contact: 'Contact' },
-    it: { technology: 'Tecnologia', company: 'Azienda', contact: 'Contatti' },
+  // The header's menus are Platform, Solutions, Resources and Company; it has no Technology or Contact item.
+  const navLabels: Record<string, { solutions: string; company: string }> = {
+    de: { solutions: 'Lösungen', company: 'Unternehmen' },
+    fr: { solutions: 'Solutions', company: 'Entreprise' },
+    it: { solutions: 'Soluzioni', company: 'Azienda' },
   };
 
   for (const locale of NON_DEFAULT_LOCALES) {
@@ -427,8 +429,8 @@ test.describe('Navigation items on locale pages', () => {
       await page.goto(`${BASE_URL}/${locale}`);
       await page.waitForLoadState('domcontentloaded');
 
-      // Navigation header should be visible
-      await expect(page.locator('header nav')).toBeVisible();
+      // Navigation header should be visible (the header also holds the language menus, which are nav elements too)
+      await expect(page.locator('header nav').first()).toBeVisible();
 
       // Navigation items should be present, translated for the locale
       // Desktop nav items (hidden on mobile via md:flex)
@@ -436,9 +438,8 @@ test.describe('Navigation items on locale pages', () => {
       const navCount = await desktopNav.count();
       if (navCount > 0) {
         const labels = navLabels[locale];
-        await expect(page.locator('header nav').getByText(labels.technology, { exact: true }).first()).toBeVisible();
+        await expect(page.locator('header nav').getByText(labels.solutions, { exact: true }).first()).toBeVisible();
         await expect(page.locator('header nav').getByText(labels.company, { exact: true }).first()).toBeVisible();
-        await expect(page.locator('header nav').getByText(labels.contact, { exact: true }).first()).toBeVisible();
       }
     });
   }
@@ -488,7 +489,8 @@ test.describe('Not Found (404) page with locale', () => {
 // ============================================================================
 
 test.describe('HTML lang attribute consistency across pages', () => {
-  const pagePaths = ['', '/technology', '/company', '/contact', '/blog', '/trust'];
+  // /company is not in the list: it redirects to the English About page in every language (redirects.csv).
+  const pagePaths = ['', '/about', '/contact', '/blog', '/trust'];
 
   for (const locale of ALL_LOCALES) {
     test(`All pages set lang="${locale}" when accessed under /${locale}/`, async ({ page }) => {
@@ -517,11 +519,11 @@ test.describe('Trailing slash edge cases', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
-  test('Accessing /en/technology without a trailing slash lands on /en/technology/', async ({ page }) => {
-    await page.goto(`${BASE_URL}/en/technology`);
+  test('Accessing /en/trust without a trailing slash lands on /en/trust/', async ({ page }) => {
+    await page.goto(`${BASE_URL}/en/trust`);
     await page.waitForLoadState('domcontentloaded');
 
-    expect(page.url()).toContain('/en/technology/');
+    expect(page.url()).toContain('/en/trust/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 });

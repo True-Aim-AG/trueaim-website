@@ -13,15 +13,6 @@
       "ogDescription": "Sinistres évalués selon la police, factures comparées aux prix de référence, rapports préparés. Résultats explicables en minutes. Votre équipe a le dernier mot.",
       "updated": "2026-11-05"
     },
-    "/platform": {
-      "title": "Comment fonctionne notre plateforme | True Aim",
-      "description": "Un dossier sinistre entre, un arbre de décision audité en ressort. Comment nos solutions, Orchestrate et Prove s’articulent. Votre équipe garde le dernier mot.",
-      "h1": "Comment fonctionne notre plateforme",
-      "breadcrumb": "Plateforme",
-      "ogTitle": "Comment fonctionne notre plateforme",
-      "ogDescription": "Un dossier sinistre entre, un arbre de décision audité en ressort. Comment nos solutions, Orchestrate et Prove s’articulent. Votre équipe garde le dernier mot.",
-      "updated": "2026-11-05"
-    },
     "/platform/data-extraction": {
       "title": "Data Extraction : des données sinistres prêtes pour l’IA | True Aim",
       "description": "Informations sinistres lues dans les documents, photos, e-mails et systèmes existants, mises en contexte et stockées dans une base interrogeable par votre IA.",
@@ -52,7 +43,7 @@
     "/platform/ai-damage-assessment-and-reporting": {
       "title": "AI Damage Assessment & Reporting : rapports en minutes | True Aim",
       "description": "Photos, vidéos et documents deviennent rapport de dommages, estimation régionale des réparations et étendue des travaux complète dès la déclaration de sinistre.",
-      "h1": "AI Damage Assessment & Reporting : des photos aux rapports de dommages complets en quelques minutes",
+      "h1": "AI Damage Assessment & Reporting",
       "breadcrumb": "AI Damage Assessment & Reporting",
       "ogTitle": "AI Damage Assessment & Reporting par True Aim",
       "ogDescription": "Rapport de dommages, estimation et étendue des travaux dès la déclaration, d’après photos et documents. Experts seulement où l’expertise humaine est requise.",
@@ -68,22 +59,13 @@
       "ogDescription": "Otus, expert IA pour chaque membre de l’équipe, dans chaque solution True Aim. Il explique chaque recommandation, rédige et résume, sans pouvoir de décision.",
       "updated": "2026-11-05"
     },
-    "/technology": {
-      "title": "Architecture d’IA neuro-symbolique pour les sinistres | True Aim",
-      "description": "True Aim associe des agents IA à une prise de décision déterministe, conçue pour l’assurance réglementée, avec une trace de chaque décision. Pas une boîte noire.",
-      "h1": "IA neuro-symbolique : l’architecture qui inspire confiance aux autorités de contrôle",
-      "breadcrumb": "Technologie",
-      "ogTitle": "IA neuro-symbolique : l’architecture qui inspire confiance aux autorités de contrôle",
-      "ogDescription": "True Aim associe des agents IA à une prise de décision déterministe, conçue pour l’assurance réglementée, avec une trace de chaque décision. Pas une boîte noire.",
-      "updated": "2026-11-05"
-    },
     "/trust": {
       "title": "Trust Center : ISO 27001, SOC 2, RGPD, LPD, DORA | True Aim",
-      "description": "True Aim est certifié ISO/IEC 27001:2022. Notre rapport SOC 2 Type II (Security, du 1er mai au 31 juillet 2026) est disponible sous NDA. Aligné sur le RGPD, la LPD suisse et DORA.",
+      "description": "True Aim est certifié ISO/IEC 27001:2022 et audité SOC 2 Type II. Aligné sur le RGPD, la LPD suisse et DORA.",
       "h1": "Sécurité et conformité, intégrées dès le premier jour",
       "breadcrumb": "Trust Center",
       "ogTitle": "Sécurité et conformité chez True Aim",
-      "ogDescription": "True Aim est certifié ISO/IEC 27001:2022. Notre rapport SOC 2 Type II (Security, du 1er mai au 31 juillet 2026) est disponible sous NDA. Aligné sur le RGPD, la LPD suisse et DORA.",
+      "ogDescription": "True Aim est certifié ISO/IEC 27001:2022 et audité SOC 2 Type II. Aligné sur le RGPD, la LPD suisse et DORA.",
       "updated": "2026-11-05"
     },
     "/about": {
@@ -133,12 +115,12 @@
     },
     "/partners": {
       "title": "Nos partenaires en recherche et en assurance | True Aim",
-      "description": "True Aim travaille avec Innosuisse, la ZHAW, Yarowa AG et le Swiss InsurTech Hub sur la recherche, le financement et l’innovation en assurance en Suisse.",
+      "description": "True Aim travaille avec Innosuisse, la ZHAW, Yarowa AG et le Swiss InsurTech Hub sur la recherche, le partenariat et l’innovation en assurance en Suisse.",
       "h1": "L’écosystème d’innovation derrière True Aim",
       "breadcrumb": "Partenaires",
       "ogTitle": "Les partenaires de True Aim",
-      "ogDescription": "Innosuisse, ZHAW, Yarowa AG et Swiss InsurTech Hub : recherche, financement et innovation en assurance en Suisse.",
-      "updated": "2026-11-05"
+      "ogDescription": "Innosuisse, ZHAW, Yarowa AG et Swiss InsurTech Hub : recherche, partenariat et innovation en assurance en Suisse.",
+      "updated": "2026-11-30"
     },
     "/partners/yarowa": {
       "title": "Yarowa AG, partenaire stratégique | True Aim",
@@ -149,14 +131,23 @@
       "ogDescription": "True Aim AG est une spin-off de Yarowa AG, plateforme InsurTech suisse qui opère sur les processus centraux de l’assurance dans des environnements réglementés.",
       "updated": "2026-11-05"
     },
+    "/partners/fif": {
+      "title": "FIF Portugal : partenaire et Rising Star 2026 | True Aim",
+      "description": "True Aim a remporté le prix Rising Star of the Year 2026 lors du 5e Forum ibéro-américain de l’insurtech, organisé par FIF Portugal à Lisbonne. FIF Portugal est partenaire de True Aim.",
+      "h1": "FIF Portugal True Aim, Rising Star of the Year 2026",
+      "breadcrumb": "FIF Portugal",
+      "ogTitle": "FIF Portugal : partenaire et Rising Star of the Year 2026",
+      "ogDescription": "True Aim a remporté le prix Rising Star of the Year 2026 lors du 5e Forum ibéro-américain de l’insurtech, organisé par FIF Portugal à Lisbonne.",
+      "updated": "2026-11-20"
+    },
     "/partners/innosuisse": {
-      "title": "Partenaire d’innovation financé par Innosuisse | True Aim",
-      "description": "La technologie de base de True Aim est soutenue par une subvention de recherche attribuée sur concours par Innosuisse, l’agence suisse pour l’innovation.",
-      "h1": "Partenaire d’innovation financé par Innosuisse",
+      "title": "Projet d’innovation Innosuisse avec la ZHAW | True Aim",
+      "description": "True Aim et la ZHAW collaborent dans un projet d’innovation soutenu par Innosuisse, l’agence suisse pour l’innovation, sur une IA hybride pour les sinistres d’assurance.",
+      "h1": "Un projet d’innovation Innosuisse avec la ZHAW",
       "breadcrumb": "Innosuisse",
-      "ogTitle": "Partenaire d’innovation financé par Innosuisse",
-      "ogDescription": "La technologie de base de True Aim est soutenue par une subvention de recherche attribuée sur concours par Innosuisse, l’agence suisse pour l’innovation.",
-      "updated": "2026-11-05"
+      "ogTitle": "Projet d’innovation Innosuisse avec la ZHAW",
+      "ogDescription": "True Aim et la ZHAW collaborent dans un projet d’innovation soutenu par Innosuisse, l’agence suisse pour l’innovation, sur une IA hybride pour les sinistres d’assurance.",
+      "updated": "2026-11-30"
     },
     "/partners/zhaw": {
       "title": "Partenariat de recherche avec la ZHAW | True Aim",
@@ -408,7 +399,7 @@
     "/blog": {
       "title": "Blog : l’IA auditable dans les sinistres | True Aim",
       "description": "Articles de True Aim sur l’IA auditable, l’automatisation des sinistres, la réglementation de l’IA en assurance et le passage du pilote à la production.",
-      "h1": "Analyses et approfondissements techniques",
+      "h1": "Les dernières actualités de True Aim",
       "breadcrumb": "Blog",
       "ogTitle": "Le blog True Aim",
       "ogDescription": "Articles sur l’IA auditable, l’automatisation des sinistres, la réglementation de l’IA en assurance et le passage du pilote à la production.",

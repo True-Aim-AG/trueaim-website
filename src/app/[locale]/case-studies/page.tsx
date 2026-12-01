@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { CARD, CARD_HOVER, CtaBand, PageHero, SCENE_CARD_HERO, SECTION } from "@/components/content";
+import { CARD, CARD_HOVER, CtaBand, PageHero, SECTION } from "@/components/content";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { caseStudies, localizeCaseStudy, type CaseStudy, type CaseStudyCopy } from "@/data/case-studies";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -19,7 +19,7 @@ const READ_LINK = "inline-flex items-center gap-2 text-sm font-medium text-accen
 /** The first study as the hero graphic: the title with the client's logo beside it, the figures and the way in. */
 function ResultsCard({ study, readLabel }: { study: CaseStudy; readLabel: string }) {
   return (
-    <div className={cn(CARD, SCENE_CARD_HERO, "p-8")}>
+    <div className={cn(CARD, "p-8")}>
       <div className="flex items-start justify-between gap-6">
         <p className="font-display text-[22px] font-semibold leading-[1.3] tracking-[0.01em] text-strong text-balance">{study.title}</p>
         {study.customer.logo && (
@@ -53,12 +53,13 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
     localizeCaseStudy(cs, t.has(`studies.${cs.slug}`) ? (t.raw(`studies.${cs.slug}`) as CaseStudyCopy) : undefined),
   );
   const featured = studies[0];
+  const single = studies.length === 1;
+
   return (
     <>
       <PageSeo locale={locale} path="/case-studies" template="collection" />
 
       <PageHero
-        eyebrow={t("hero.eyebrow")}
         title={t("hero.title")}
         summary={t("hero.summary")}
         buttons={[{ label: t("hero.button"), href: "/contact" }]}
@@ -66,14 +67,16 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
         visual={featured ? <ResultsCard study={featured} readLabel={t("featured.readFullStudy")} /> : undefined}
       />
 
-      <section className={SECTION}>
+      {/* The hero already ends in open space, so the study follows it closely, as the cards do on Partners. */}
+      <section className={cn(SECTION, "pt-0")}>
         <div className="mx-auto max-w-7xl">
-          <ul className="grid grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-3">
+          {/* A single study fills the row as one wide card, texture on the left and text on the right; more than one stand in a grid. */}
+          <ul className={cn("grid grid-cols-1 gap-[29px]", !single && "md:grid-cols-2 lg:grid-cols-3")}>
             {studies.map((study) => (
               <li key={study.slug}>
-                <Link href={`/case-studies/${study.slug}`} className={cn(CARD, CARD_HOVER, "flex h-full flex-col overflow-hidden")}>
+                <Link href={`/case-studies/${study.slug}`} className={cn(CARD, CARD_HOVER, "flex h-full flex-col overflow-hidden", single && "lg:flex-row")}>
                   <div
-                    className="relative h-32 bg-cover"
+                    className={cn("relative h-32 bg-cover", single && "h-40 lg:h-auto lg:min-h-[300px] lg:w-[42%] lg:shrink-0")}
                     style={{ backgroundImage: "url(/brand/textures/circular-light-section.webp)", backgroundPosition: "12% 88%" }}
                   >
                     {study.customer.logo && (
@@ -82,15 +85,21 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ lo
                         alt={study.customer.name}
                         width={600}
                         height={191}
-                        className="absolute bottom-6 left-7 h-11 w-auto rounded-[8px] bg-white px-4 py-2 shadow-swatch"
+                        className={cn(
+                          "absolute bottom-6 left-7 w-auto rounded-[8px] bg-white shadow-swatch",
+                          // On the wide card the logo stands large in the middle of the texture.
+                          single
+                            ? "h-16 px-5 py-3 lg:bottom-auto lg:left-1/2 lg:top-1/2 lg:h-[120px] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-[14px] lg:px-8 lg:py-5"
+                            : "h-11 px-4 py-2",
+                        )}
                       />
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col gap-4 p-8">
+                  <div className={cn("flex flex-1 flex-col gap-4 p-8", single && "lg:justify-center lg:p-12")}>
                     <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-accent">{study.customer.industry}</p>
-                    <h2 className="font-display text-[20px] font-semibold leading-[1.3] tracking-[0.01em] text-strong">{study.title}</h2>
-                    <p className="text-[15px] leading-[1.55] text-muted">{study.challenge}</p>
-                    <span className={cn(READ_LINK, "mt-auto pt-2")}>
+                    <h2 className={cn("font-display text-[20px] font-semibold leading-[1.3] tracking-[0.01em] text-strong", single && "lg:text-[26px]")}>{study.title}</h2>
+                    <p className={cn("text-[15px] leading-[1.55] text-muted", single && "lg:max-w-[52ch] lg:text-[17px]")}>{study.challenge}</p>
+                    <span className={cn(READ_LINK, "pt-2", !single && "mt-auto")}>
                       {t("featured.readFullStudy")}
                       <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
                     </span>

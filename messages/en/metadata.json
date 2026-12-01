@@ -13,15 +13,6 @@
       "ogDescription": "Every claim assessed against the policy, every invoice benchmarked, every damage report prepared. Accurate, explainable outcomes in minutes. Your team keeps the final say.",
       "updated": "2026-10-17"
     },
-    "/platform": {
-      "title": "How Our Platform Works | True Aim",
-      "description": "A claim file is ingested. An audited decision tree is produced. How our solutions, Orchestrate and Prove fit together, with your team keeping the final say.",
-      "h1": "How our platform works",
-      "breadcrumb": "Platform",
-      "ogTitle": "How our platform works",
-      "ogDescription": "A claim file is ingested. An audited decision tree is produced. How our solutions, Orchestrate and Prove fit together, with your team keeping the final say.",
-      "updated": "2026-10-17"
-    },
     "/platform/invoice-benchmarking": {
       "title": "Invoice Benchmarking: Never Overpay on an Invoice | True Aim",
       "description": "Every invoice, quote and estimate checked against benchmark data by trade and region. See which lines are too high, by how much and why, with the saving recorded line by line.",
@@ -52,7 +43,7 @@
     "/platform/ai-damage-assessment-and-reporting": {
       "title": "AI Damage Assessment & Reporting: Reports in Minutes | True Aim",
       "description": "Photos, videos and documents become a detailed damage report, a region-specific repair estimate and a full scope of work at first notification of loss.",
-      "h1": "AI Damage Assessment & Reporting: from photos to complete damage reports in minutes",
+      "h1": "AI Damage Assessment & Reporting",
       "breadcrumb": "AI Damage Assessment & Reporting",
       "ogTitle": "AI Damage Assessment & Reporting by True Aim",
       "ogDescription": "Photos, videos and documents become a damage report, a repair estimate and a scope of work at first notification. Assessors only where expertise is needed.",
@@ -113,22 +104,13 @@
       "ogDescription": "Add the automated coverage check to the platform your clients already use, with a record of every decision.",
       "updated": "2026-10-17"
     },
-    "/technology": {
-      "title": "Neuro-Symbolic AI Architecture for Claims | True Aim",
-      "description": "True Aim combines agentic AI execution with deterministic decision-making, built for regulated insurance, with a record of every decision. Not a black box.",
-      "h1": "Neuro-Symbolic AI: The Architecture Regulators Trust",
-      "breadcrumb": "Technology",
-      "ogTitle": "Neuro-symbolic AI: the architecture regulators trust",
-      "ogDescription": "True Aim combines agentic AI execution with deterministic decision-making, built for regulated insurance, with a record of every decision.",
-      "updated": "2026-10-13"
-    },
     "/trust": {
       "title": "Trust Centre: ISO 27001, SOC 2, GDPR, FADP, DORA | True Aim",
-      "description": "True Aim is ISO/IEC 27001:2022 certified. Our SOC 2 Type II report (Security, 1 May to 31 July 2026) is available under NDA. Aligned with the GDPR, the Swiss FADP and DORA.",
+      "description": "True Aim is ISO/IEC 27001:2022 certified and SOC 2 Type II audited. Aligned with the GDPR, the Swiss FADP and DORA.",
       "h1": "Security and compliance, built in from day one",
       "breadcrumb": "Trust",
       "ogTitle": "Security and compliance at True Aim",
-      "ogDescription": "True Aim is ISO/IEC 27001:2022 certified. Our SOC 2 Type II report (Security, 1 May to 31 July 2026) is available under NDA. Aligned with the GDPR, the Swiss FADP and DORA.",
+      "ogDescription": "True Aim is ISO/IEC 27001:2022 certified and SOC 2 Type II audited. Aligned with the GDPR, the Swiss FADP and DORA.",
       "updated": "2026-10-17"
     },
     "/about": {
@@ -178,21 +160,30 @@
     },
     "/partners": {
       "title": "Our Partners in Research and Insurance | True Aim",
-      "description": "True Aim works with Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub on research, funding and insurance innovation in Switzerland.",
+      "description": "True Aim works with Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub on research, partnership and insurance innovation in Switzerland.",
       "h1": "The innovative ecosystem behind True Aim",
       "breadcrumb": "Partners",
       "ogTitle": "True Aim partners",
-      "ogDescription": "Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub: research, funding and insurance innovation in Switzerland.",
-      "updated": "2026-10-15"
+      "ogDescription": "Innosuisse, ZHAW, Yarowa AG and the Swiss InsurTech Hub: research, partnership and insurance innovation in Switzerland.",
+      "updated": "2026-11-30"
+    },
+    "/partners/fif": {
+      "title": "FIF Portugal: Partner and Rising Star 2026 | True Aim",
+      "description": "True Aim won Rising Star of the Year 2026 at the 5th Ibero-American Insurtech Forum, hosted by FIF Portugal in Lisbon. FIF Portugal is a True Aim partner.",
+      "h1": "FIF Portugal True Aim, Rising Star of the Year 2026",
+      "breadcrumb": "FIF Portugal",
+      "ogTitle": "FIF Portugal: partner and Rising Star of the Year 2026",
+      "ogDescription": "True Aim won Rising Star of the Year 2026 at the 5th Ibero-American Insurtech Forum, hosted by FIF Portugal in Lisbon.",
+      "updated": "2026-11-20"
     },
     "/partners/innosuisse": {
-      "title": "Innosuisse-Funded Innovation Partner | True Aim",
-      "description": "True Aim's core technology is supported by a competitive research grant from Innosuisse, Switzerland's national innovation agency.",
-      "h1": "Innosuisse-Funded Innovation Partner",
+      "title": "Innosuisse Innovation Project with ZHAW | True Aim",
+      "description": "True Aim and ZHAW work together in an innovation project supported by Innosuisse, the Swiss Innovation Agency, on hybrid AI for insurance claims.",
+      "h1": "An Innosuisse innovation project with ZHAW",
       "breadcrumb": "Innosuisse",
-      "ogTitle": "Innosuisse-funded innovation partner",
-      "ogDescription": "True Aim's core technology is supported by a competitive research grant from Innosuisse, Switzerland's national innovation agency.",
-      "updated": "2026-10-15"
+      "ogTitle": "Innosuisse innovation project with ZHAW",
+      "ogDescription": "True Aim and ZHAW work together in an innovation project supported by Innosuisse, the Swiss Innovation Agency, on hybrid AI for insurance claims.",
+      "updated": "2026-11-30"
     },
     "/partners/nortonrosefulbright": {
       "title": "Norton Rose Fulbright Strategic Partner | True Aim",
@@ -223,17 +214,17 @@
     },
     "/partners/zhaw": {
       "title": "ZHAW Research Partnership | True Aim",
-      "description": "Parts of True Aim's technology are developed with ZHAW Zurich University of Applied Sciences, supported by Innosuisse innovation funding.",
+      "description": "Parts of True Aim's technology are developed with ZHAW Zurich University of Applied Sciences, in an innovation project supported by Innosuisse.",
       "h1": "ZHAW Research Partnership",
       "breadcrumb": "ZHAW",
       "ogTitle": "ZHAW research partnership",
       "ogDescription": "Parts of True Aim's technology are developed with ZHAW Zurich University of Applied Sciences.",
-      "updated": "2026-09-16"
+      "updated": "2026-11-30"
     },
     "/blog": {
       "title": "Blog: Auditable AI in Insurance Claims | True Aim",
       "description": "Articles from True Aim on auditable AI, claims automation, AI regulation in insurance and taking claims AI from pilot to production.",
-      "h1": "Insights and technical deep dives",
+      "h1": "The latest from True Aim",
       "breadcrumb": "Blog",
       "ogTitle": "The True Aim blog",
       "ogDescription": "Articles on auditable AI, claims automation, AI regulation in insurance and taking claims AI from pilot to production.",

@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Guards for the launch copy of the home, platform, product and solutions pages (chunk C):
+ * Guards for the launch copy of the home, product and solutions pages (chunk C):
  * no retired product name, no dash used for rhythm, "adjuster" not "handler",
  * a summary of 40 to 60 words under every H1, and FAQ rows that can feed FAQPage.
  */
 const LOCALES = ["en", "de", "fr", "it"];
-const NAMESPACES = ["home", "platform", "products"];
+const NAMESPACES = ["home", "products"];
 /** Namespaces that exist in English only until their translations land. */
 const ENGLISH_ONLY = ["solutions"];
 const ENGLISH = [...NAMESPACES, ...ENGLISH_ONLY];
@@ -79,7 +79,6 @@ describe("launch copy", () => {
   it("gives every FAQ row a question and an answer", () => {
     const rows = [
       ...(find(JSON.parse(read("en", "home")), "items").flat() as unknown[]),
-      ...(find(JSON.parse(read("en", "platform")), "items").flat() as unknown[]),
       ...(find(JSON.parse(read("en", "products")), "faq").flat() as unknown[]),
       ...(find(JSON.parse(read("en", "solutions")), "faq").flat() as unknown[]),
     ].filter((row): row is { question: string; answer: string } => !!row && typeof row === "object" && "question" in row);

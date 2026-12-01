@@ -113,10 +113,6 @@ test.describe('Home Page - Global Header', () => {
     await expect(header.getByText('Insights and updates').first()).toBeVisible();
   });
 
-  test('GLOBAL_HEADER:NAV - Technology nav item exists', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /technology/i })).toBeVisible();
-  });
-
   test('GLOBAL_HEADER:NAV - Company nav item exists', async ({ page }) => {
     await expect(page.getByRole('link', { name: /company/i })).toBeVisible();
   });
@@ -639,7 +635,7 @@ test.describe('Partner Page - ZHAW (/partners/zhaw)', () => {
   test('HERO:BODY - Updated intro paragraph', async ({ page }) => {
     await expect(page.getByText('Parts of True Aim', { exact: false })).toBeVisible();
     await expect(page.getByText('ZHAW Zurich University of Applied Sciences', { exact: false })).toBeVisible();
-    await expect(page.getByText('Innosuisse innovation funding', { exact: false })).toBeVisible();
+    await expect(page.getByText('The work is supported by Innosuisse', { exact: false })).toBeVisible();
     // Old text should not exist
     await expect(page.getByText("True Aim's core technology originated at ZHAW")).not.toBeVisible();
   });
@@ -716,7 +712,6 @@ test.describe('Partner Page - ZHAW (/partners/zhaw)', () => {
   test('Global header and footer match home page', async ({ page }) => {
     // Verify header has same nav items (scope to header)
     const header = page.locator('header');
-    await expect(header.getByRole('link', { name: /technology/i }).first()).toBeVisible();
     await expect(header.getByRole('link', { name: /company/i }).first()).toBeVisible();
 
     // Verify footer copyright
@@ -807,8 +802,9 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await page.goto(`${BASE_URL}/partners/innosuisse`);
   });
 
-  test('HERO:KICKER - "Federal Innovation Partner" label', async ({ page }) => {
-    await expect(page.getByText('Federal Innovation Partner')).toBeVisible();
+  test('HERO:KICKER - no label stands above the heading', async ({ page }) => {
+    // Heroes carry no label above the H1 since the December 2026 redesign.
+    await expect(page.getByText('Research partnership')).toHaveCount(0);
   });
 
   test('HERO:IMAGE - Innosuisse logo is visible', async ({ page }) => {
@@ -816,48 +812,48 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await expect(logo).toBeVisible();
   });
 
-  test('HERO:TITLE - "Innosuisse-Funded Innovation Partner" heading', async ({ page }) => {
-    await expect(page.getByText('Innosuisse-Funded', { exact: false })).toBeVisible();
-    await expect(page.getByText('Innovation Partner').first()).toBeVisible();
+  test('HERO:TITLE - "An Innosuisse innovation project with ZHAW" heading', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('An Innosuisse innovation project');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('with ZHAW');
   });
 
   test('HERO:BODY - Updated intro paragraph', async ({ page }) => {
-    await expect(page.getByText('supported through a competitive research grant awarded by Innosuisse', { exact: false })).toBeVisible();
-    await expect(page.getByText("Switzerland's national innovation agency", { exact: false })).toBeVisible();
+    await expect(page.getByText('an innovation project supported by Innosuisse', { exact: false })).toBeVisible();
+    await expect(page.getByText('the Swiss Innovation Agency', { exact: false }).first()).toBeVisible();
     // Old text should not exist
     await expect(page.getByText('is backed by Innosuisse')).not.toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_1 - Official Government Validation', async ({ page }) => {
-    await expect(page.getByText('Official Government Validation')).toBeVisible();
-    await expect(page.getByText("Swiss Confederation's official innovation agency", { exact: false })).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_1 - About Innosuisse', async ({ page }) => {
+    await expect(page.getByText('About Innosuisse')).toBeVisible();
+    await expect(page.getByText('supports science-based innovation projects', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_2 - Competitive Excellence', async ({ page }) => {
-    await expect(page.getByText('Competitive Excellence')).toBeVisible();
-    await expect(page.getByText('rigorous selection criteria', { exact: false })).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_2 - The research question', async ({ page }) => {
+    await expect(page.getByText('The research question')).toBeVisible();
+    await expect(page.getByText('consistent, traceable and open to review', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_3 - National Strategic Priority', async ({ page }) => {
-    await expect(page.getByText('National Strategic Priority')).toBeVisible();
-    await expect(page.getByText("Switzerland's national commitment", { exact: false })).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_3 - From research to practice', async ({ page }) => {
+    await expect(page.getByText('From research to practice')).toBeVisible();
+    await expect(page.getByText('connects academic research with daily claims work', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_4 - ZHAW Collaboration', async ({ page }) => {
-    await expect(page.getByText('ZHAW Collaboration')).toBeVisible();
-    await expect(page.getByText('Dr. Dandolo Flumini', { exact: false })).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_4 - Collaboration with ZHAW', async ({ page }) => {
+    await expect(page.getByText('Collaboration with ZHAW')).toBeVisible();
+    await expect(page.getByText('Dr Dandolo Flumini', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:GRANT:KICKER - "Research Grant" label', async ({ page }) => {
-    await expect(page.getByText('Research Grant')).toBeVisible();
+  test('SECTION:GRANT:KICKER - "Innovation project" label', async ({ page }) => {
+    await expect(page.getByText('Innovation project', { exact: true })).toBeVisible();
   });
 
   test('SECTION:GRANT:TITLE - Grant box heading', async ({ page }) => {
-    await expect(page.getByText('Innosuisse Innovation Project Funding')).toBeVisible();
+    await expect(page.getByText('Hybrid logic-AI for automated claim determination')).toBeVisible();
   });
 
   test('SECTION:GRANT:BODY - Grant box description', async ({ page }) => {
-    await expect(page.getByText('Non-dilutive funding from the Swiss Confederation', { exact: false })).toBeVisible();
+    await expect(page.getByText('An Innosuisse innovation project, with ZHAW', { exact: false })).toBeVisible();
   });
 
   test('SECTION:GRANT:OUTBOUND_LINK - "Visit Innosuisse" link', async ({ page }) => {
@@ -869,7 +865,7 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
   });
 
   test('SECTION:CTA:BODY - Updated CTA body text', async ({ page }) => {
-    await expect(page.getByText('Innosuisse-backed innovation powers our claims decisioning engine', { exact: false })).toBeVisible();
+    await expect(page.getByText('See how this research shapes the engine behind Automated Coverage Check', { exact: false })).toBeVisible();
     // Old text should not exist
     await expect(page.getByText('Innosuisse-backed research powers', { exact: true })).not.toBeVisible();
   });
@@ -878,10 +874,10 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await expect(page.getByRole('link', { name: /explore our technology/i })).toBeVisible();
   });
 
-  test('SECTION:CTA:BUTTON_2 - "Book a Demo" button', async ({ page }) => {
+  test('SECTION:CTA:BUTTON_2 - "Request a demo" button', async ({ page }) => {
     // Scope to CTA section to avoid header match
     const ctaSection = page.locator('section').filter({ hasText: 'Learn More About Our Technology' });
-    await expect(ctaSection.getByRole('link', { name: /book a demo/i })).toBeVisible();
+    await expect(ctaSection.getByRole('link', { name: /request a demo/i })).toBeVisible();
   });
 });
 
@@ -895,7 +891,6 @@ test.describe('Cross-Page - Global Header/Footer Consistency', () => {
     { url: '/partners/zhaw', name: 'ZHAW Partner' },
     { url: '/partners/yarowa', name: 'Yarowa Partner' },
     { url: '/partners/innosuisse', name: 'Innosuisse Partner' },
-    { url: '/technology', name: 'Technology' },
     { url: '/company', name: 'Company' },
     { url: '/contact', name: 'Contact' },
   ];
@@ -956,14 +951,6 @@ test.describe('Navigation Functionality', () => {
     await header.getByText('Impact Estimator').first().click();
     // Should navigate to the impact estimator page
     await expect(page).toHaveURL(/impact|estimator|roi/i);
-  });
-
-  test('Technology nav item navigation', async ({ page }) => {
-    await page.goto(BASE_URL);
-
-    const header = page.locator('header');
-    await header.getByRole('link', { name: /technology/i }).first().click();
-    await expect(page).toHaveURL(/\/technology/);
   });
 
   test('Company nav item navigation', async ({ page }) => {

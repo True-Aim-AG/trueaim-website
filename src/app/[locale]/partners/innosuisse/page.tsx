@@ -4,7 +4,7 @@ import { ExternalLink, Award, Shield, Landmark, Microscope } from "lucide-react"
 import { PartnerOutboundLink } from "@/components/partners/PartnerOutboundLink";
 import { ButtonLink } from "@/components/brand/Button";
 import type { Metadata } from "next";
-import { CARD, PageHero, SCENE_CARD_HERO, SECTION, SECTION_LILAC } from "@/components/content";
+import { CARD, PageHero, SECTION, SECTION_LILAC } from "@/components/content";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,6 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
       <PageSeo locale={locale} path="/partners/innosuisse" template="partner" partner={{ name: "Innosuisse", url: "https://www.innosuisse.ch" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}
@@ -34,7 +33,7 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
         summary={t("hero.description1")}
         texture={{ name: "circ", position: "72% 18%" }}
         visual={
-          <div className={cn(CARD, SCENE_CARD_HERO, "grid min-h-[260px] place-items-center p-10")}>
+          <div className={cn(CARD, "grid min-h-[260px] place-items-center rounded-[28px] p-10")}>
             <Image src="/partners/innosuisse.webp" alt="Innosuisse logo" width={340} height={96} className="h-auto w-full max-w-[280px] object-contain" />
           </div>
         }
@@ -97,14 +96,14 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
-      {/* Grant Details */}
+      {/* The project */}
       <section className={SECTION_LILAC}>
         <div className="max-w-4xl mx-auto">
           <div className="rounded-[12px] bg-card p-8 shadow-[0_0_0_1px_rgba(44,43,42,.06),var(--shadow-card)] md:p-12">
-            <p className="text-caption-sm text-subtle mb-2">{t("grantDetails.label")}</p>
-            <p className="font-display text-3xl font-bold text-accent mb-4">{t("grantDetails.title")}</p>
+            <p className="text-caption-sm text-subtle mb-2">{t("project.label")}</p>
+            <p className="font-display text-3xl font-bold text-accent mb-4">{t("project.title")}</p>
             <p className="mt-6 max-w-[62ch] text-[18px] leading-[30px] text-body">
-              {t("grantDetails.description")}
+              {t("project.description")}
             </p>
             <div className="mt-6">
               <PartnerOutboundLink
@@ -112,7 +111,7 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
                 label="innosuisse"
                 className="inline-flex items-center gap-2 font-medium text-link hover:underline"
               >
-                {t("grantDetails.visitLink")}
+                {t("project.visitLink")}
                 <ExternalLink strokeWidth={1.5} className="w-4 h-4" />
               </PartnerOutboundLink>
             </div>
@@ -130,7 +129,7 @@ export default async function InnosuissePage({ params }: { params: Promise<{ loc
             {t("cta.description")}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <ButtonLink href="/technology" variant="primary" size="lg">
+            <ButtonLink href="/" variant="primary" size="lg">
               {t("cta.exploreTech")}
             </ButtonLink>
             <ButtonLink href="/contact" variant="on-dark" size="lg">

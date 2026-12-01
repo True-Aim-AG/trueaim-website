@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { CARD, SECTION_LILAC, SECTION_TIGHT } from "./surface";
+import { CARD, SECTION, SECTION_LILAC } from "./surface";
 import { SectionHead } from "./SectionHead";
 
 export type BadgeItem = {
@@ -26,22 +26,33 @@ const LG_COLS: Record<number, string> = {
 };
 
 /**
- * Credentials as the prototype's badge row: one rounded panel divided by
- * hairlines, the mark, a caption such as "Certified" or "Winner", the name
- * and one line under it. Each cell takes its four rows from the list's grid
+ * Credentials as a row of separate cards: the mark, a caption such as
+ * "Certified" or "Winner", the name and one line under it. Each cell takes its four rows from the list's grid
  * (subgrid), so caption, title and text sit level across the row even when
  * one caption or title wraps. `threeTwo` sets five items as three over two
- * on desktop: two panels, the bottom pair centred at the same cell width.
+ * on desktop: the bottom pair centred at the same card width.
  */
-export function BadgeRow({ heading, items, lilac, threeTwo }: { heading: string; items: BadgeItem[]; lilac?: boolean; threeTwo?: boolean }) {
+export function BadgeRow({
+  heading,
+  items,
+  lilac,
+  threeTwo,
+  className,
+}: {
+  heading: string;
+  items: BadgeItem[];
+  lilac?: boolean;
+  threeTwo?: boolean;
+  className?: string;
+}) {
   const split = threeTwo && items.length === 5;
   const lg = LG_COLS[Math.min(Math.max(items.length, 1), 5)];
   const renderList = (list: BadgeItem[], cols: string) => (
-    <ul className={cn("grid grid-cols-1 sm:grid-cols-2", cols, CARD)}>
+    <ul className={cn("grid grid-cols-1 gap-[29px] sm:grid-cols-2", cols)}>
       {list.map((item) => (
         <li
           key={item.title}
-          className="row-span-4 grid grid-rows-subgrid border-hairline px-7 py-7 border-t first:border-t-0 sm:[&:nth-child(2)]:border-t-0 sm:even:border-l lg:border-t-0 lg:border-l lg:first:border-l-0"
+          className={cn(CARD, "row-span-4 grid grid-rows-subgrid gap-y-0 px-7 py-7")}
         >
           <div className={cn("flex h-20 items-center", item.darkPlate && "w-fit rounded-[8px] bg-ta-charcoal px-3")}>
             {item.image ? (
@@ -67,13 +78,13 @@ export function BadgeRow({ heading, items, lilac, threeTwo }: { heading: string;
     </ul>
   );
   return (
-    <section className={lilac ? SECTION_LILAC : SECTION_TIGHT}>
+    <section className={cn(lilac ? SECTION_LILAC : SECTION, className)}>
       <div className="mx-auto max-w-7xl">
         <SectionHead heading={heading} className="mb-10" />
         {split ? (
-          <div className="space-y-6">
+          <div className="space-y-[29px]">
             {renderList(items.slice(0, 3), "lg:grid-cols-3")}
-            {renderList(items.slice(3), "lg:mx-auto lg:w-2/3 lg:grid-cols-2")}
+            {renderList(items.slice(3), "lg:mx-auto lg:w-[calc((200%-29px)/3)] lg:grid-cols-2")}
           </div>
         ) : (
           renderList(items, lg)

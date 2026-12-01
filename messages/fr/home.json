@@ -4,94 +4,42 @@
       "title": "Des sinistres réglés plus vite, des décisions plus éclairées, des coûts plus bas",
       "summary": "Chaque sinistre évalué au regard de la police, chaque facture comparée aux prix de référence, chaque rapport de dommages préparé.\n\nDes résultats précis et explicables en quelques minutes.",
       "ctaDemo": "Réserver une démo",
-      "ctaHow": "Comment ça marche",
-      "scene": {
-        "alt": "Un sinistre tel que le gestionnaire le voit : les lignes groupées par résultat, chacune avec son montant couvert, et l’indemnisation",
-        "title": "Sinistre dégât des eaux",
-        "reference": "Sinistre 62850",
-        "columns": {
-          "description": "Désignation",
-          "quantity": "Qté",
-          "claimed": "Réclamé",
-          "covered": "Couvert"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Couvert",
-            "total": "4 086,33",
-            "lines": [
-              {
-                "description": "Remplacement du sol",
-                "quantity": "18 × m²",
-                "claimed": "2 860,00",
-                "covered": "2 860,00"
-              },
-              {
-                "description": "Séchage",
-                "quantity": "3 × jour",
-                "claimed": "540,00",
-                "covered": "540,00"
-              },
-              {
-                "description": "Plâtre et peinture",
-                "quantity": "2 × mur",
-                "claimed": "686,33",
-                "covered": "686,33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Exclu",
-            "total": "0,00",
-            "lines": [
-              {
-                "description": "Lave-vaisselle, remplacement",
-                "quantity": "1 × unité",
-                "claimed": "1 126,30",
-                "covered": "0,00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "À examiner",
-            "total": "321,10",
-            "lines": [
-              {
-                "description": "Hôtel",
-                "quantity": "4 × nuit",
-                "claimed": "642,18",
-                "covered": "321,10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Franchise",
-        "deductible": "150,00",
-        "payoutLabel": "Indemnisation",
-        "payout": "3 936,33"
+      "video": {
+        "alt": "Un film de deux minutes sur la plateforme True Aim au travail sur un sinistre"
       }
     },
     "benefits": {
       "heading": "Ce que True Aim apporte",
       "items": {
+        "dataExtraction": {
+          "title": "Vos données sinistres, prêtes pour l’IA",
+          "text": "True Aim les lit, en extrait les informations, les met en contexte et construit une ontologie propre à l’assurance, prête pour des cas d’usage agentiques.",
+          "link": "Data Extraction"
+        },
         "claimsDecisioning": {
           "title": "Des sinistres réglés en minutes, pas en semaines",
-          "text": "Chaque ligne est vérifiée au regard des conditions de la police, le montant calculé et le motif consigné, prêts à être confirmés par votre gestionnaire.",
+          "text": "Chaque ligne est vérifiée au regard des conditions de la police, le montant est calculé et la justification fournie, le tout prêt à être examiné par votre gestionnaire.",
           "link": "Automated Coverage Check"
         },
         "invoiceBenchmarking": {
           "title": "Ne plus jamais surpayer une facture",
-          "text": "Chaque facture, devis et chiffrage est comparé ligne par ligne aux prix de référence, avec une demande de facture rectificative rédigée pour chaque ligne trop élevée.",
+          "text": "Chaque facture, devis et chiffrage est comparé ligne par ligne aux prix de référence, avec une demande de facture rectificative rédigée automatiquement pour chaque ligne surévaluée.",
           "link": "Invoice Benchmarking"
         },
         "damageReporting": {
           "title": "Des rapports de dommages complets, préparés pour vous",
           "text": "Dès la déclaration de sinistre, les photos et les documents deviennent un devis chiffré et l’étendue complète des travaux, avant toute visite sur place.",
           "link": "AI Damage Assessment & Reporting"
+        },
+        "otus": {
+          "title": "Un expert IA pour chaque membre de l’équipe",
+          "text": "Posez à Otus n’importe quelle question sur un sinistre, à la voix ou au clavier, et les preuves viennent du sinistre, de la police et du dossier, avec un lien vers chacun.",
+          "link": "Otus"
         }
+      },
+      "controls": {
+        "previous": "Précédent",
+        "next": "Suivant"
       }
     },
     "logos": {
@@ -100,7 +48,28 @@
       "coreGroup": "core Group",
       "zhaw": "ZHAW Haute école zurichoise des sciences appliquées",
       "swissInsurtechHub": "Swiss InsurTech Hub",
-      "nortonRoseFulbright": "Norton Rose Fulbright"
+      "nortonRoseFulbright": "Norton Rose Fulbright",
+      "fif": "FIF Portugal"
+    },
+    "vision": {
+      "heading": "Notre vision",
+      "paragraphs": [
+        "L’assurance repose sur la confiance. La confiance que les sinistres sont traités équitablement, que les décisions sont cohérentes et que les résultats peuvent être expliqués et défendus. Alors que l’IA transforme le secteur, ces principes doivent rester fondamentaux.",
+        "Chez True Aim, nous associons l’expertise humaine à la rapidité et à la précision de l’IA, pour que les professionnels de l’assurance se concentrent là où leur jugement compte le plus.",
+        "Nous pensons qu’une IA utile commence par la compréhension. En transformant des informations fragmentées en un savoir connecté, contextualisé et prêt pour l’IA, nous posons les bases de meilleures décisions.",
+        "Mais l’efficacité seule ne suffit pas. Les décisions doivent reposer sur des preuves, suivre des règles claires et être entièrement traçables. C’est ce que nous appelons la <b>confiance à grande échelle</b> : des résultats exacts, explicables et défendables, quel que soit le volume.",
+        "Nous travaillons à une nouvelle norme pour la prise de décision en assurance. Une norme où la technologie renforce l’expertise humaine, où l’information devient une connaissance exploitable, où la responsabilité est intégrée à chaque processus et où les assureurs peuvent adopter l’IA en toute confiance.",
+        "Notre ambition est simple : rendre de meilleures décisions possibles pour tous, à grande échelle, sans compromettre la confiance sur laquelle repose l’assurance."
+      ],
+      "reuben": {
+        "role": "Cofondateur et CEO",
+        "alt": "Reuben John, cofondateur et CEO de True Aim"
+      },
+      "frederic": {
+        "role": "Cofondateur et CTO",
+        "alt": "Frédéric Brunner, cofondateur et CTO de True Aim"
+      },
+      "link": "Découvrir notre équipe"
     },
     "compliance": {
       "heading": "Auditable dès la conception",
@@ -112,7 +81,7 @@
       "badgeIso": "ISO/IEC 27001:2022",
       "badgeSoc": "SOC 2 Type II",
       "badgeIsoStatus": "Certifié",
-      "badgeSocStatus": "Rapport sous NDA"
+      "badgeSocStatus": "Audité"
     },
     "related": {
       "heading": "Découvrez nos solutions",
@@ -157,7 +126,7 @@
           "alt": "Digitaler Leuchtturm Versicherungen",
           "label": "Lauréat",
           "name": "Digitaler Leuchtturm Versicherungen 2022",
-          "text": "Le prix allemand du «\u00a0phare numérique\u00a0» de l’assurance, décerné à la technologie sur laquelle True Aim s’appuie."
+          "text": "Le prix allemand du « phare numérique » de l’assurance, décerné à la technologie sur laquelle True Aim s’appuie."
         },
         "ikn": {
           "alt": "IKN Insurance Award, Miglior InsurTech",

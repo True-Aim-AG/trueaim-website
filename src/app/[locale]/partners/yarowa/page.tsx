@@ -4,7 +4,7 @@ import { Building2, Network, Globe, Handshake } from "lucide-react";
 import { PartnerOutboundLink } from "@/components/partners/PartnerOutboundLink";
 import { ButtonLink } from "@/components/brand/Button";
 import type { Metadata } from "next";
-import { CARD, PageHero, SCENE_CARD_HERO, SECTION } from "@/components/content";
+import { CARD, PageHero, SECTION } from "@/components/content";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,6 @@ export default async function YarowaPage({ params }: { params: Promise<{ locale:
       <PageSeo locale={locale} path="/partners/yarowa" template="partner" partner={{ name: "Yarowa AG", url: "https://www.yarowa.com" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}
@@ -34,7 +33,7 @@ export default async function YarowaPage({ params }: { params: Promise<{ locale:
         summary={t("hero.description1")}
         texture={{ name: "circ", position: "50% 50%" }}
         visual={
-          <div className={cn(CARD, SCENE_CARD_HERO, "grid min-h-[260px] place-items-center p-10")}>
+          <div className={cn(CARD, "grid min-h-[260px] place-items-center rounded-[28px] p-10")}>
             <Image src="/partners/yarowa.png" alt="Yarowa AG logo" width={200} height={56} className="h-auto w-full max-w-[280px] object-contain" />
           </div>
         }

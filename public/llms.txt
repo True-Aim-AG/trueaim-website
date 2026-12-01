@@ -14,7 +14,6 @@ True Aim builds AI-powered decisioning software for insurance claims. Our hybrid
 
 ## Products
 
-- [Platform overview](https://trueaim.ai/en/platform/): How the products fit together.
 - [Invoice Benchmarking](https://trueaim.ai/en/platform/invoice-benchmarking/): Checks every invoice, quote and estimate against benchmark data by trade and region, and shows which lines are too high and why.
 - [Automated Coverage Check](https://trueaim.ai/en/platform/automated-coverage-check/): Checks every line of a claim against the policy wording, with the amount calculated and the reason recorded.
 - [AI Damage Assessment & Reporting](https://trueaim.ai/en/platform/ai-damage-assessment-and-reporting/): Photos, videos and documents become a detailed damage report, a region-specific repair estimate and a full scope of work at first notification of loss.
@@ -29,7 +28,6 @@ True Aim builds AI-powered decisioning software for insurance claims. Our hybrid
 
 ## Links
 
-- Technology: https://trueaim.ai/en/technology/
 - About: https://trueaim.ai/en/about/
 - Case Studies: https://trueaim.ai/en/case-studies/
 - Trust & Compliance: https://trueaim.ai/en/trust/

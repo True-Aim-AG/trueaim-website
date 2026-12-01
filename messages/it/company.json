@@ -11,8 +11,8 @@
     },
     "mission": {
       "label": "Missione",
-      "text": "Portare fiducia scalabile alle decisioni sui sinistri. Ogni decisione abbastanza rapida da contare, abbastanza accurata da poterci fare affidamento e dimostrata ogni volta che viene messa in discussione.",
-      "attribution": "Reuben John, CEO di True Aim"
+      "text": "La nostra ambizione è semplice: rendere possibili decisioni migliori per tutti, su larga scala, senza compromettere la fiducia su cui si fonda l’assicurazione.",
+      "attribution": "Reuben John e Frédéric Brunner, cofondatori di True Aim"
     },
     "team": {
       "heading": "Il nostro team",
@@ -27,6 +27,11 @@
           "name": "Frédéric Brunner",
           "title": "Cofondatore e CTO",
           "bio": "Ingegnere del software da oltre 25 anni, Fred ha iniziato la carriera nell’industria aerospaziale, con un focus sulla data science. Negli ultimi 15 anni ha costruito sistemi sinistri per grandi aziende come enterprise architect presso Zurich Insurance e presso Guidewire."
+        },
+        "rolf": {
+          "name": "Rolf Schafroth",
+          "title": "Membro del consiglio di amministrazione",
+          "bio": "Rolf è membro del consiglio di amministrazione di True Aim e presiede quello di Yarowa, il nostro azionista strategico. Come CEO di Kuoni Global Travel Services ha portato il fatturato da 800 milioni di € a oltre 3 miliardi di € e ha guidato l’acquisizione, per 513 milioni di €, di GTA, allora il principale concorrente di Kuoni."
         },
         "arnaud": {
           "name": "Arnaud Terville",
@@ -61,7 +66,7 @@
         "kevin": {
           "name": "Kevin Sartori",
           "title": "Costruzione e crescita di aziende",
-          "bio": "Cofondatore ed ex co-CEO di Auterion, lo spin-off dell’ETH di Zurigo oggi valutato oltre 1,2 miliardi di USD. Attualmente membro del consiglio di amministrazione di Pionix e mentore presso Project Switzerland. Master in robotica all’ETH di Zurigo, MBA alla UC Berkeley ed ex BCG."
+          "bio": "Cofondatore ed ex co-CEO di Auterion, lo spin-off dell’ETH di Zurigo oggi valutato oltre 1,2 miliardi di $. Attualmente membro del consiglio di amministrazione di Pionix e mentore presso Project Switzerland. Master in robotica all’ETH di Zurigo, MBA alla UC Berkeley ed ex BCG."
         },
         "dave": {
           "name": "Dave Stoll",
@@ -71,7 +76,7 @@
         "lukas": {
           "name": "Dr. Lukas Lichtensteiger",
           "title": "Architettura tecnologica e IA",
-          "bio": "Laureato a Harvard con un MSc in fisica teorica e un dottorato in IA e robotica. Attualmente docente alla ZHAW, dove dirige il Medical Complex Systems Group. Fondatore seriale, la cui start-up Siltectra è stata venduta a Infineon per 124 milioni di euro."
+          "bio": "Laureato a Harvard con un MSc in fisica teorica e un dottorato in IA e robotica. Attualmente docente alla ZHAW, dove dirige il Medical Complex Systems Group. Fondatore seriale, la cui start-up Siltectra è stata venduta a Infineon per 124 milioni di €."
         },
         "eric": {
           "name": "Eric Zielinski",
@@ -92,6 +97,11 @@
           "name": "Dr. Christoph Nabholz",
           "title": "Ricerca sull’IA e assicurazioni",
           "bio": "Ha trascorso 23 anni in Swiss Re, da ultimo come Managing Director dello Swiss Re Institute, dove guidava 80 esperti in tutto il mondo nella ricerca su rischi emergenti, IA, fiducia digitale e adozione della GenAI. Ex research fellow a Harvard, oggi è consulente su strategia dell’IA, governance e rischi emergenti."
+        },
+        "maxence": {
+          "name": "Maxence Bizien",
+          "title": "Rischi operativi nell’assicurazione",
+          "bio": "Direttore esecutivo dell’Agenzia francese per la lotta alle frodi assicurative (ALFA) e direttore della comunicazione del Global Insurance Fraud Summit (GIFS), aiuta gli assicuratori a rafforzare il rilevamento delle frodi, a rendere più rigorosi i controlli e a ridurre l’esposizione ai rischi grazie a soluzioni basate sull’intelligence e sui dati."
         }
       },
       "groups": {

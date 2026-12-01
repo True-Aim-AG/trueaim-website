@@ -24,12 +24,11 @@ True Aim works for insurers, brokers, third-party administrators, warranty provi
 - ZHAW, Zurich University of Applied Sciences: research partner
 - Norton Rose Fulbright: strategic partner; crowned True Aim the most innovative InsurTech in the world at the Insurathon 2026 (https://trueaim.ai/en/partners/nortonrosefulbright/)
 - Swiss InsurTech Hub
+- FIF Portugal (Fórum InsurTech e FinTech Portugal): partner; True Aim won Rising Star of the Year 2026 at its 5th Ibero-American Insurtech Forum in Lisbon (https://trueaim.ai/en/partners/fif/)
 
 ---
 
 ## Platform
-
-**URL:** https://trueaim.ai/en/platform/
 
 We turn the claim file into the finished piece of work: a settled claim, a benchmarked invoice or a completed damage report. AI reads the documents, the decision is calculated from your policy wording and every step is recorded. Your team keeps the final say.
 
@@ -59,27 +58,12 @@ Otus is an AI-powered expert for every team member, in every True Aim solution. 
 
 ---
 
-## Technology
-
-**URL:** https://trueaim.ai/en/technology/
-
-### Neuro-Symbolic Architecture
-
-True Aim's technology is not probabilistic and not a black box. Our hybrid approach combines:
-
-- **Neural AI (Agentic Layer):** Handles document understanding, extraction, classification, and natural language processing tasks where flexibility is needed.
-- **Symbolic AI (Deterministic Layer):** Executes policy logic, computes coverage, calculates costs, and produces decisions with mathematical certainty.
-
-This combination ensures that while AI handles the messy, unstructured parts of claims processing, every actual decision is made by deterministic, auditable logic.
-
----
-
 ## Security and Compliance
 
 **URL:** https://trueaim.ai/en/trust/
 
 - ISO/IEC 27001:2022: certified.
-- SOC 2 Type II: report (Security, 1 May to 31 July 2026) available under NDA.
+- SOC 2 Type II: audited.
 - GDPR, Swiss FADP and DORA: aligned.
 - Every decision records the facts, the policy wording applied and the reasoning, so it can be reconstructed under audit, regulatory review or dispute.
 
@@ -126,12 +110,10 @@ From the vehicle warranty case study with NSA Services SA (https://trueaim.ai/en
 
 - Home: https://trueaim.ai
 - Products:
-  - Platform overview: https://trueaim.ai/en/platform/
   - Invoice Benchmarking: https://trueaim.ai/en/platform/invoice-benchmarking/
   - Automated Coverage Check: https://trueaim.ai/en/platform/automated-coverage-check/
   - AI Damage Assessment & Reporting: https://trueaim.ai/en/platform/ai-damage-assessment-and-reporting/
   - Otus, True Aim's claims specialist: https://trueaim.ai/en/platform/otus/
-- Technology: https://trueaim.ai/en/technology/
 - About: https://trueaim.ai/en/about/
 - Case Studies: https://trueaim.ai/en/case-studies/
 - Trust & Compliance: https://trueaim.ai/en/trust/

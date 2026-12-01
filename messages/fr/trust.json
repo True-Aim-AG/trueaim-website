@@ -18,7 +18,7 @@
         "soc2": {
           "name": "SOC 2 Type II",
           "status": "nda",
-          "description": "Notre rapport SOC 2 Type II est disponible sous NDA."
+          "description": "Contrôles de sécurité audités par un auditeur indépendant."
         },
         "gdpr": {
           "name": "RGPD",
@@ -39,7 +39,6 @@
       "statusLabels": {
         "certified": "Certifié",
         "nda": "Audité",
-        "pending": "Période d’audit terminée, rapport en attente",
         "aligned": "Aligné"
       }
     },
@@ -117,23 +116,6 @@
           "title": "Transparence de l’IA"
         }
       }
-    },
-    "faq": {
-      "heading": "Questions sur la sécurité et la conformité",
-      "items": [
-        {
-          "question": "Quelles certifications True Aim détient-il ?",
-          "answer": "True Aim est certifié ISO/IEC 27001:2022. Notre rapport SOC 2 Type II (Security, du 1er mai au 31 juillet 2026) est disponible sous NDA. Nos contrôles sont alignés sur le RGPD, la LPD suisse et DORA."
-        },
-        {
-          "question": "True Aim décide-t-il des sinistres sans intervention humaine ?",
-          "answer": "Pas par défaut. True Aim prépare une recommandation avec les faits, les règles et le raisonnement, et une personne la confirme. L’automatisation complète ne s’applique qu’aux types de sinistres pour lesquels vous et votre autorité de contrôle l’autorisez."
-        },
-        {
-          "question": "Une décision peut-elle être vérifiée après coup ?",
-          "answer": "Oui. Chaque décision est consignée avec ses entrées, les règles appliquées et le document source derrière chaque chiffre, et toute décision peut être relancée avec le même résultat."
-        }
-      ]
     },
     "cta": {
       "heading": "Voyez True Aim sur vos propres sinistres",

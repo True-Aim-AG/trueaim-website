@@ -16,17 +16,19 @@ export { BadgeRow, type BadgeItem } from "./BadgeRow";
 export { Reveal } from "./Reveal";
 export { Points, type Point } from "./Points";
 export { SplitText, type SplitImage } from "./SplitText";
+export { VisionSection, type VisionPerson } from "./VisionSection";
 export { ComparisonTable, type ComparisonRow } from "./ComparisonTable";
 export { FaqBlock } from "./FaqBlock";
 export { FaqSection } from "./FaqSection";
 export { PageHero, TextureBackdrop, type HeroButton, type HeroTexture } from "./PageHero";
+export { HeroFilm, type HeroFilmFiles } from "./HeroFilm";
 export { RelatedLinks, type RelatedLink } from "./RelatedLinks";
 export { SectionHead } from "./SectionHead";
 export { StepList, type Step } from "./StepList";
 export { TextSection } from "./TextSection";
 export { FigureSection } from "./FigureSection";
 export { Summary } from "./Summary";
-export { CARD, CARD_HOVER, SCENE_CARD, SCENE_CARD_HERO, SECTION, SECTION_LILAC, SECTION_TIGHT, section, type Tone } from "./surface";
+export { CARD, CARD_HOVER, SCENE_CARD, SCENE_CARD_HERO, SECTION, SECTION_LILAC, section, type Tone } from "./surface";
 export {
   breadcrumbListSchema,
   faqPageSchema,

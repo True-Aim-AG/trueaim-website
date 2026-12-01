@@ -234,7 +234,7 @@ staging but is 404 on the emulator. Checks worth running against it:
 
 ```bash
 curl -sI localhost:4280/ | grep -i location              # /en/
-curl -sI localhost:4280/technology | grep -i location    # /en/technology/, one hop
+curl -sI localhost:4280/trust | grep -i location    # /en/trust/, one hop
 curl -so /dev/null -w '%{http_code}' localhost:4280/en/nope/   # 404
 ```
 
