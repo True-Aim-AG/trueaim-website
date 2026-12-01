@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { shouldCarryOnMuted } from "@/lib/film-sound";
 import { cn } from "@/lib/utils";
 import { SCENE_CARD, SCENE_CARD_HERO } from "./surface";
 
@@ -53,24 +54,35 @@ export function HeroFilm({
       const active = track?.activeCues?.[0] as VTTCue | undefined;
       setCue(!video.muted && !fullScreen() ? (active?.text ?? "") : "");
     };
+    // The visitor pressed or keyed something on the player after the sound came on, so a pause that follows is theirs.
+    let actedSinceSoundOn = false;
+    const onAct = () => {
+      actedSinceSoundOn = true;
+    };
     const onVolume = () => {
       show();
       if (video.muted) return;
-      // A browser that cannot put out sound stops a film whose sound is on. Found stopped a moment later, it carries on without sound.
+      // A browser that cannot put out sound stops a film whose sound is on. Found stopped a moment later, with no
+      // further act of the visitor, it carries on without sound. A pause the visitor asked for stays (film-sound.ts).
       const wasPlaying = !video.paused;
+      actedSinceSoundOn = false;
       window.clearTimeout(check);
       check = window.setTimeout(() => {
-        if (!wasPlaying || !video.paused || video.muted || video.ended) return;
+        if (!shouldCarryOnMuted({ wasPlaying, paused: video.paused, muted: video.muted, ended: video.ended, actedSinceSoundOn })) return;
         video.muted = true;
         void video.play().catch(() => undefined);
       }, 700);
     };
     show();
     video.addEventListener("volumechange", onVolume);
+    video.addEventListener("pointerdown", onAct);
+    video.addEventListener("keydown", onAct);
     track?.addEventListener("cuechange", show);
     document.addEventListener("fullscreenchange", show);
     return () => {
       video.removeEventListener("volumechange", onVolume);
+      video.removeEventListener("pointerdown", onAct);
+      video.removeEventListener("keydown", onAct);
       track?.removeEventListener("cuechange", show);
       document.removeEventListener("fullscreenchange", show);
       window.clearTimeout(check);

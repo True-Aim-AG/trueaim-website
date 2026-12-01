@@ -144,7 +144,7 @@ export function OtusGlassScene({
   return (
     <div
       ref={rootRef}
-      data-paused={playing || still ? undefined : ""}
+      data-paused={playing && !still ? undefined : ""}
       className={cn("@container relative", bleed ? "font-body" : cn(SCENE_CARD, SCENE_CARD_HERO, "rounded-[10px]"), still && "h-full")}
     >
       <div role="img" aria-label={data.alt} className={cn(still && "h-full")}>

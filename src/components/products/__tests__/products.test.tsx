@@ -459,6 +459,24 @@ describe("Product scenes", () => {
     expect(routing).toContain('aria-label="Pause animation"');
   });
 
+  it("marks the Otus picture as paused where it is a still, so the mark's own loops do not run with no pause control", () => {
+    const html = renderToStaticMarkup(
+      <OtusGlassScene
+        still
+        data={{
+          alt: "Otus answers an adjuster's questions",
+          otusLabel: "Otus",
+          placeholder: "Ask Otus anything about a claim",
+          items: [{ id: "explain", prompt: "Why was line 4 excluded?", lines: ["Clause 4.2 excludes the appliance."], actions: ["Open the draft"] }],
+          pause: "Pause animation",
+          play: "Play animation",
+        }}
+      />,
+    );
+    expect(html).toContain('data-paused=""');
+    expect(html).not.toContain('aria-label="Pause animation"');
+  });
+
   it("renders the Otus hero as one image: each scenario's question, answer lines and actions, and the message bar", () => {
     const html = renderToStaticMarkup(
       <OtusGlassScene

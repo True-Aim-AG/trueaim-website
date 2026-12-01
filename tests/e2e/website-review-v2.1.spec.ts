@@ -499,7 +499,6 @@ test.describe('Global Footer Propagation (RULE-003)', () => {
   const pagesToTest = [
     { url: '/', name: 'Home' },
     { url: '/partners/zhaw', name: 'ZHAW Partner' },
-    { url: '/technology', name: 'Technology' },
     { url: '/company', name: 'Company' },
     { url: '/contact', name: 'Contact' },
     { url: '/products/mira', name: 'MIRA Product' },

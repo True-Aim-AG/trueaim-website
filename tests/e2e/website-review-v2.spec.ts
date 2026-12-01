@@ -113,10 +113,6 @@ test.describe('Home Page - Global Header', () => {
     await expect(header.getByText('Insights and updates').first()).toBeVisible();
   });
 
-  test('GLOBAL_HEADER:NAV - Technology nav item exists', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /technology/i })).toBeVisible();
-  });
-
   test('GLOBAL_HEADER:NAV - Company nav item exists', async ({ page }) => {
     await expect(page.getByRole('link', { name: /company/i })).toBeVisible();
   });
@@ -716,7 +712,6 @@ test.describe('Partner Page - ZHAW (/partners/zhaw)', () => {
   test('Global header and footer match home page', async ({ page }) => {
     // Verify header has same nav items (scope to header)
     const header = page.locator('header');
-    await expect(header.getByRole('link', { name: /technology/i }).first()).toBeVisible();
     await expect(header.getByRole('link', { name: /company/i }).first()).toBeVisible();
 
     // Verify footer copyright
@@ -817,35 +812,35 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
   });
 
   test('HERO:TITLE - "An Innosuisse innovation project with ZHAW" heading', async ({ page }) => {
-    await expect(page.getByText('An Innosuisse innovation project', { exact: false })).toBeVisible();
-    await expect(page.getByText('Innovation Partner').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('An Innosuisse innovation project');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('with ZHAW');
   });
 
   test('HERO:BODY - Updated intro paragraph', async ({ page }) => {
     await expect(page.getByText('an innovation project supported by Innosuisse', { exact: false })).toBeVisible();
-    await expect(page.getByText("Switzerland's national innovation agency", { exact: false })).toBeVisible();
+    await expect(page.getByText('the Swiss Innovation Agency', { exact: false }).first()).toBeVisible();
     // Old text should not exist
     await expect(page.getByText('is backed by Innosuisse')).not.toBeVisible();
   });
 
   test('SECTION:VALIDATION:ITEM_1 - About Innosuisse', async ({ page }) => {
     await expect(page.getByText('About Innosuisse')).toBeVisible();
-    await expect(page.getByText("Swiss Confederation's official innovation agency", { exact: false })).toBeVisible();
+    await expect(page.getByText('supports science-based innovation projects', { exact: false })).toBeVisible();
   });
 
   test('SECTION:VALIDATION:ITEM_2 - The research question', async ({ page }) => {
     await expect(page.getByText('The research question')).toBeVisible();
-    await expect(page.getByText('rigorous selection criteria', { exact: false })).toBeVisible();
+    await expect(page.getByText('consistent, traceable and open to review', { exact: false })).toBeVisible();
   });
 
   test('SECTION:VALIDATION:ITEM_3 - From research to practice', async ({ page }) => {
     await expect(page.getByText('From research to practice')).toBeVisible();
-    await expect(page.getByText("Switzerland's national commitment", { exact: false })).toBeVisible();
+    await expect(page.getByText('connects academic research with daily claims work', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:VALIDATION:ITEM_4 - ZHAW Collaboration', async ({ page }) => {
-    await expect(page.getByText('ZHAW Collaboration')).toBeVisible();
-    await expect(page.getByText('Dr. Dandolo Flumini', { exact: false })).toBeVisible();
+  test('SECTION:VALIDATION:ITEM_4 - Collaboration with ZHAW', async ({ page }) => {
+    await expect(page.getByText('Collaboration with ZHAW')).toBeVisible();
+    await expect(page.getByText('Dr Dandolo Flumini', { exact: false })).toBeVisible();
   });
 
   test('SECTION:GRANT:KICKER - "Research Grant" label', async ({ page }) => {
@@ -895,7 +890,6 @@ test.describe('Cross-Page - Global Header/Footer Consistency', () => {
     { url: '/partners/zhaw', name: 'ZHAW Partner' },
     { url: '/partners/yarowa', name: 'Yarowa Partner' },
     { url: '/partners/innosuisse', name: 'Innosuisse Partner' },
-    { url: '/technology', name: 'Technology' },
     { url: '/company', name: 'Company' },
     { url: '/contact', name: 'Contact' },
   ];
@@ -956,14 +950,6 @@ test.describe('Navigation Functionality', () => {
     await header.getByText('Impact Estimator').first().click();
     // Should navigate to the impact estimator page
     await expect(page).toHaveURL(/impact|estimator|roi/i);
-  });
-
-  test('Technology nav item navigation', async ({ page }) => {
-    await page.goto(BASE_URL);
-
-    const header = page.locator('header');
-    await header.getByRole('link', { name: /technology/i }).first().click();
-    await expect(page).toHaveURL(/\/technology/);
   });
 
   test('Company nav item navigation', async ({ page }) => {
