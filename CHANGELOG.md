@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.26.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.4...v1.26.0) (2026-12-01)
+
+
+### Features
+
+* **blog:** article 2, what a complete claims record contains ([#51](https://github.com/True-Aim-AG/trueaim-website/issues/51)) ([f82e83d](https://github.com/True-Aim-AG/trueaim-website/commit/f82e83d864bcbffb112c56afcdf925ecdd2032c0))
+* **blog:** article 4, how an automated coverage check is completed in minutes ([#54](https://github.com/True-Aim-AG/trueaim-website/issues/54)) ([b405ef0](https://github.com/True-Aim-AG/trueaim-website/commit/b405ef0336e70b309e2698583593f504e903e666))
+* **seo:** Organization sameAs lists the Crunchbase, Wikidata and Dealroom profiles ([#53](https://github.com/True-Aim-AG/trueaim-website/issues/53)) ([260e164](https://github.com/True-Aim-AG/trueaim-website/commit/260e164b857deda3cb0cfa6737f7e81162567671))
+* **site:** Home with the platform film and fixed solution tiles, glass layouts across the site, SOC and ISO wording ([#60](https://github.com/True-Aim-AG/trueaim-website/issues/60)) ([d7d7299](https://github.com/True-Aim-AG/trueaim-website/commit/d7d7299590da8241fa44cc5939f68269bd712093))
+
+
+### Bug Fixes
+
+* **seo:** ProfilePage dateModified carries a time, as Google's spec asks ([#52](https://github.com/True-Aim-AG/trueaim-website/issues/52)) ([0631b32](https://github.com/True-Aim-AG/trueaim-website/commit/0631b32b5a37e02029b8fc83eef37b1022fd7912))
+
 ## [1.25.4](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.3...v1.25.4) (2026-11-26)
 
 
