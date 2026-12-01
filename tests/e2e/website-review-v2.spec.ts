@@ -802,8 +802,9 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await page.goto(`${BASE_URL}/partners/innosuisse`);
   });
 
-  test('HERO:KICKER - "Research partnership" label', async ({ page }) => {
-    await expect(page.getByText('Research partnership')).toBeVisible();
+  test('HERO:KICKER - no label stands above the heading', async ({ page }) => {
+    // Heroes carry no label above the H1 since the December 2026 redesign.
+    await expect(page.getByText('Research partnership')).toHaveCount(0);
   });
 
   test('HERO:IMAGE - Innosuisse logo is visible', async ({ page }) => {
@@ -843,8 +844,8 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await expect(page.getByText('Dr Dandolo Flumini', { exact: false })).toBeVisible();
   });
 
-  test('SECTION:GRANT:KICKER - "Research Grant" label', async ({ page }) => {
-    await expect(page.getByText('Research Grant')).toBeVisible();
+  test('SECTION:GRANT:KICKER - "Innovation project" label', async ({ page }) => {
+    await expect(page.getByText('Innovation project', { exact: true })).toBeVisible();
   });
 
   test('SECTION:GRANT:TITLE - Grant box heading', async ({ page }) => {
@@ -864,7 +865,7 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
   });
 
   test('SECTION:CTA:BODY - Updated CTA body text', async ({ page }) => {
-    await expect(page.getByText('Innosuisse-backed innovation powers our claims decisioning engine', { exact: false })).toBeVisible();
+    await expect(page.getByText('See how this research shapes the engine behind Automated Coverage Check', { exact: false })).toBeVisible();
     // Old text should not exist
     await expect(page.getByText('Innosuisse-backed research powers', { exact: true })).not.toBeVisible();
   });
@@ -873,10 +874,10 @@ test.describe('Partner Page - Innosuisse (/partners/innosuisse)', () => {
     await expect(page.getByRole('link', { name: /explore our technology/i })).toBeVisible();
   });
 
-  test('SECTION:CTA:BUTTON_2 - "Book a Demo" button', async ({ page }) => {
+  test('SECTION:CTA:BUTTON_2 - "Request a demo" button', async ({ page }) => {
     // Scope to CTA section to avoid header match
     const ctaSection = page.locator('section').filter({ hasText: 'Learn More About Our Technology' });
-    await expect(ctaSection.getByRole('link', { name: /book a demo/i })).toBeVisible();
+    await expect(ctaSection.getByRole('link', { name: /request a demo/i })).toBeVisible();
   });
 });
 

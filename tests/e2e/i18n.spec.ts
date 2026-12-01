@@ -32,7 +32,7 @@ test.describe('Default locale (EN) routing', () => {
   });
 
   test('EN subpages render under /en/ with a trailing slash', async ({ page }) => {
-    for (const path of ['/trust/', '/company/', '/contact/']) {
+    for (const path of ['/trust/', '/about/', '/contact/']) {
       await page.goto(`${BASE_URL}/en${path}`);
       await page.waitForLoadState('domcontentloaded');
 
@@ -303,7 +303,8 @@ test.describe('Internal navigation preserves locale prefix', () => {
     const linkCount = await trustLink.count();
 
     if (linkCount > 0) {
-      await trustLink.click();
+      // The cookie banner lies over the foot of the page, so the link is followed directly.
+      await trustLink.evaluate((link: HTMLElement) => link.click());
       // Client-side transition: wait for the URL to actually settle.
       await page.waitForURL(/\/de\/trust/);
 
@@ -416,10 +417,11 @@ test.describe('Navigation items on locale pages', () => {
   // Navigation.tsx uses the i18n-aware Link and translated labels from
   // messages/<locale>/common.json ("nav" namespace), so the visible nav text
   // is localized. Check each locale's actual translated labels.
-  const navLabels: Record<string, { company: string; contact: string }> = {
-    de: { company: 'Unternehmen', contact: 'Kontakt' },
-    fr: { company: 'Entreprise', contact: 'Contact' },
-    it: { company: 'Azienda', contact: 'Contatti' },
+  // The header's menus are Platform, Solutions, Resources and Company; it has no Technology or Contact item.
+  const navLabels: Record<string, { solutions: string; company: string }> = {
+    de: { solutions: 'Lösungen', company: 'Unternehmen' },
+    fr: { solutions: 'Solutions', company: 'Entreprise' },
+    it: { solutions: 'Soluzioni', company: 'Azienda' },
   };
 
   for (const locale of NON_DEFAULT_LOCALES) {
@@ -427,8 +429,8 @@ test.describe('Navigation items on locale pages', () => {
       await page.goto(`${BASE_URL}/${locale}`);
       await page.waitForLoadState('domcontentloaded');
 
-      // Navigation header should be visible
-      await expect(page.locator('header nav')).toBeVisible();
+      // Navigation header should be visible (the header also holds the language menus, which are nav elements too)
+      await expect(page.locator('header nav').first()).toBeVisible();
 
       // Navigation items should be present, translated for the locale
       // Desktop nav items (hidden on mobile via md:flex)
@@ -436,8 +438,8 @@ test.describe('Navigation items on locale pages', () => {
       const navCount = await desktopNav.count();
       if (navCount > 0) {
         const labels = navLabels[locale];
+        await expect(page.locator('header nav').getByText(labels.solutions, { exact: true }).first()).toBeVisible();
         await expect(page.locator('header nav').getByText(labels.company, { exact: true }).first()).toBeVisible();
-        await expect(page.locator('header nav').getByText(labels.contact, { exact: true }).first()).toBeVisible();
       }
     });
   }
@@ -487,7 +489,8 @@ test.describe('Not Found (404) page with locale', () => {
 // ============================================================================
 
 test.describe('HTML lang attribute consistency across pages', () => {
-  const pagePaths = ['', '/company', '/contact', '/blog', '/trust'];
+  // /company is not in the list: it redirects to the English About page in every language (redirects.csv).
+  const pagePaths = ['', '/about', '/contact', '/blog', '/trust'];
 
   for (const locale of ALL_LOCALES) {
     test(`All pages set lang="${locale}" when accessed under /${locale}/`, async ({ page }) => {
