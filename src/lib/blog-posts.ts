@@ -14,6 +14,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "inconsistency-at-first-notification",
+    author: "reuben-john",
+    title: "Why inconsistency is cheaper to catch at first notification than after a claim is paid",
+    excerpt:
+      "Why an inconsistency found at first notification costs a question, while the same finding after payment becomes a recovery case, and how claims teams flag it for review.",
+    publishedIso: "2026-12-08T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "5 min read",
+    category: "Claims Integrity",
+    tags: ["Claims Integrity", "Fraud Detection", "First Notice of Loss", "Claims AI"],
+  },
+  {
     slug: "first-notice-of-loss-priced-estimate",
     author: "reuben-john",
     title: "What an insurer can have at first notice of loss: a priced estimate and a full scope of work",
