@@ -11,6 +11,7 @@ describe("blogPosts", () => {
       "auditability-evidence-chains",
       "automated-coverage-check",
       "build-vs-buy-idp-vendors",
+      "claims-leakage",
       "complete-claims-record",
       "first-notice-of-loss-priced-estimate",
       "inconsistency-at-first-notification",

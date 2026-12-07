@@ -14,6 +14,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "claims-leakage",
+    author: "reuben-john",
+    title: "What is claims leakage, and how do insurers measure it?",
+    excerpt:
+      "Claims leakage is what an insurer pays above what it owes. Where it enters a claim, how insurers measure it today and how it can be checked before payment.",
+    publishedIso: "2026-12-08T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "5 min read",
+    category: "Claims Automation",
+    tags: ["Claims Leakage", "Invoice Benchmarking", "Coverage Check", "Claims AI"],
+  },
+  {
     slug: "inconsistency-at-first-notification",
     author: "reuben-john",
     title: "Why inconsistency is cheaper to catch at first notification than after a claim is paid",
