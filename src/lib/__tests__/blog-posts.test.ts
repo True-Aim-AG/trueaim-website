@@ -12,6 +12,7 @@ describe("blogPosts", () => {
       "automated-coverage-check",
       "build-vs-buy-idp-vendors",
       "complete-claims-record",
+      "first-notice-of-loss-priced-estimate",
       "insurance-claims-automation",
       "where-the-language-model-does-not-belong",
       "why-claims-ai-pilots-stall",
