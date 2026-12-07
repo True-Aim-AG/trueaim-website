@@ -258,6 +258,15 @@
       "ogDescription": "Why an inconsistency found at first notification costs a question, while the same finding after payment becomes a recovery case, and how claims teams flag it for review.",
       "updated": "2026-12-08"
     },
+    "/blog/claims-leakage": {
+      "title": "What is claims leakage, and how is it measured? | True Aim",
+      "description": "Claims leakage is what an insurer pays above what it owes. Where it enters a claim, how insurers measure it today and how it can be checked before payment.",
+      "h1": "What is claims leakage, and how do insurers measure it?",
+      "breadcrumb": "Claims leakage",
+      "ogTitle": "What is claims leakage, and how do insurers measure it?",
+      "ogDescription": "Claims leakage is what an insurer pays above what it owes. Where it enters a claim, how insurers measure it today and how it can be checked before payment.",
+      "updated": "2026-12-08"
+    },
     "/blog/automated-coverage-check": {
       "title": "Automated Coverage Check: How It Is Done in Minutes | True Aim",
       "description": "How True Aim's Automated Coverage Check tests each claim line against the policy wording, calculates the amount and leaves the decision with the adjuster.",
