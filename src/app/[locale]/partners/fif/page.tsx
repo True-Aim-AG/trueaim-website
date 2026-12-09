@@ -87,10 +87,10 @@ export default async function FifPage({ params }: { params: Promise<{ locale: st
       </section>
 
       <section data-theme="dark" className="bg-page-tint px-6 py-20 md:py-[120px]">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl text-center">
           <h2 className="mb-6 font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:text-[40px]">{t("cta.heading")}</h2>
-          <p className="mb-10 mt-6 max-w-[62ch] text-[18px] leading-[30px] text-body">{t("cta.description")}</p>
-          <div className="flex flex-col gap-4 sm:flex-row">
+          <p className="mb-10 mt-6 mx-auto max-w-[62ch] text-[18px] leading-[30px] text-body">{t("cta.description")}</p>
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <ButtonLink href="/" variant="primary" size="lg">
               {t("cta.exploreTech")}
             </ButtonLink>
