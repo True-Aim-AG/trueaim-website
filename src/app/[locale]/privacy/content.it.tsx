@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { PageHero, SECTION } from "@/components/content";
 
 const PUBLISH_DATE = "2026-05-21";
-const LAST_UPDATED = "2026-11-26";
+const LAST_UPDATED = "2026-12-09";
 
 type TocItem = { id: string; label: string };
 
@@ -16,10 +16,11 @@ const TOC: TocItem[] = [
   { id: "transfers", label: "6. Trasferimenti internazionali" },
   { id: "security", label: "7. Sicurezza" },
   { id: "retention", label: "8. Conservazione" },
-  { id: "rights", label: "9. I vostri diritti" },
-  { id: "automated", label: "10. Processi decisionali automatizzati" },
-  { id: "changes", label: "11. Modifiche a questa informativa" },
-  { id: "contact", label: "12. Contatti" },
+  { id: "business-contacts", label: "9. Persone che potremmo contattare per motivi professionali" },
+  { id: "rights", label: "10. I vostri diritti" },
+  { id: "automated", label: "11. Processi decisionali automatizzati" },
+  { id: "changes", label: "12. Modifiche a questa informativa" },
+  { id: "contact", label: "13. Contatti" },
 ];
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,7 +39,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           </Link>
         </p>
       </PageHero>
-      <section className={SECTION}>
+      <section className={`${SECTION} pt-0`}>
         <div className="mx-auto max-w-[1232px] [&>*]:max-w-3xl [&>div>section:first-child>h2]:mt-0">
 
           <div className="mb-8">
@@ -172,8 +173,24 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               </p>
             </section>
 
+            <section id="business-contacts" className="scroll-mt-24">
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">9. Persone che potremmo contattare per motivi professionali</h2>
+              <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
+                <li><strong className="text-strong">Titolare del trattamento:</strong> True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Svizzera, è titolare del trattamento di questi dati. Contatto: <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.</li>
+                <li><strong className="text-strong">Dati:</strong> trattiamo nome, datore di lavoro, funzione e percorso professionale di persone che lavorano presso assicuratori e altre società del settore assicurativo in Europa.</li>
+                <li><strong className="text-strong">Fonte:</strong> riceviamo questi dati dalle reti professionali dei nostri fondatori, del nostro personale e dei nostri consulenti.</li>
+                <li><strong className="text-strong">Finalità:</strong> li utilizziamo per sapere chi conosciamo presso un assicuratore e per pianificare un contatto professionale. Non li vendiamo.</li>
+                <li><strong className="text-strong">Base giuridica:</strong> il nostro interesse legittimo a trovare i giusti contatti professionali.</li>
+                <li><strong className="text-strong">Destinatari:</strong> hanno accesso a questi dati il nostro personale commerciale e i consulenti da noi designati nominativamente. HubSpot (hosting nell’UE, con accesso dagli Stati Uniti nell’ambito dello Swiss-U.S. Data Privacy Framework) e il nostro fornitore di hosting in Svizzera li trattano per nostro conto.</li>
+                <li><strong className="text-strong">Conservazione:</strong> cancelliamo i vostri dati se non li utilizziamo per 12 mesi.</li>
+              </ul>
+              <p className="text-body leading-[1.6] mt-3">
+                Potete opporvi in qualsiasi momento. Scrivete a <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>: cancelleremo i vostri dati e non vi contatteremo più. Potete anche chiedere quali dati abbiamo su di voi.
+              </p>
+            </section>
+
             <section id="rights" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">9. I vostri diritti</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">10. I vostri diritti</h2>
               <p className="text-body leading-[1.6]">
                 Nei limiti della legge applicabile (compresi GDPR e LPD svizzera), avete il diritto di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione. Se siete utenti finali di un Tenant, rivolgetevi prima al Tenant; aiuteremo il Tenant a soddisfare la vostra richiesta. Per contattarci direttamente, scrivete a{" "}
                 <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>. Avete inoltre il diritto di presentare reclamo a un’autorità di controllo. In Svizzera, l’Incaricato federale della protezione dei dati e della trasparenza (IFPDT); nell’UE, la vostra autorità locale per la protezione dei dati.
@@ -184,27 +201,28 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             </section>
 
             <section id="automated" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">10. Processi decisionali automatizzati</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">11. Processi decisionali automatizzati</h2>
               <p className="text-body leading-[1.6]">
                 Il Servizio supporta una gestione dei sinistri con intervento umano. I risultati della nostra analisi documentale e dei nostri modelli linguistici sono raccomandazioni per gli operatori del Tenant; le decisioni finali sono prese dal personale autorizzato del Tenant. True Aim non prende nei confronti degli utenti finali alcuna decisione esclusivamente automatizzata che produca effetti giuridici o che li riguardi in modo analogamente significativo.
               </p>
             </section>
 
             <section id="changes" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">11. Modifiche a questa informativa</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">12. Modifiche a questa informativa</h2>
               <p className="text-body leading-[1.6]">
                 Aggiorneremo questa informativa man mano che le nostre prassi evolvono. La data «Ultimo aggiornamento» in cima a questa pagina indica la revisione più recente. Le modifiche sostanziali saranno comunicate ai Tenant attivi.
               </p>
             </section>
 
             <section id="contact" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">12. Contatti</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">13. Contatti</h2>
               <p className="text-body leading-[1.6]">
                 True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Svizzera.<br />
                 E-mail:{" "}
                 <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.
               </p>
             </section>
+
           </div>
         </div>
       </section>
