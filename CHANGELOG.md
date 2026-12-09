@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.27.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.26.0...v1.27.0) (2026-12-09)
+
+
+### Features
+
+* **privacy:** add section 9 on business contacts we may approach ([#55](https://github.com/True-Aim-AG/trueaim-website/issues/55)) ([d1fc5b2](https://github.com/True-Aim-AG/trueaim-website/commit/d1fc5b2eed26b7d305403823b9ebb4082dc9a3e8))
+* **site:** centre the dark closing band on every page ([#64](https://github.com/True-Aim-AG/trueaim-website/issues/64)) ([f0f2fce](https://github.com/True-Aim-AG/trueaim-website/commit/f0f2fcecb990192cecd6999fe085c653479ee8ad))
+
 ## [1.26.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.25.4...v1.26.0) (2026-12-01)
 
 
