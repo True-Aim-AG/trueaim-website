@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { PageHero, SECTION } from "@/components/content";
 
 const PUBLISH_DATE = "2026-05-21";
-const LAST_UPDATED = "2026-11-26";
+const LAST_UPDATED = "2026-12-09";
 
 type TocItem = { id: string; label: string };
 
@@ -20,6 +20,7 @@ const TOC: TocItem[] = [
   { id: "automated", label: "10. Automated decision-making" },
   { id: "changes", label: "11. Changes to this policy" },
   { id: "contact", label: "12. Contact" },
+  { id: "business-contacts", label: "13. Business contacts we may approach" },
 ];
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -203,6 +204,21 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                 True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Switzerland.<br />
                 Email:{" "}
                 <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.
+              </p>
+            </section>
+
+            <section id="business-contacts" className="scroll-mt-24">
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">13. Business contacts we may approach</h2>
+              <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
+                <li><strong className="text-strong">Responsible:</strong> True Aim AG, Metallstrasse 9, 6300 Zug, Switzerland, is responsible for this data. Contact: <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.</li>
+                <li><strong className="text-strong">Data:</strong> We process the name, employer, job title and work history of people who work at insurers and related firms in Europe.</li>
+                <li><strong className="text-strong">Source:</strong> We receive this data from the professional networks of our founders, staff and advisors.</li>
+                <li><strong className="text-strong">Purpose:</strong> We use it to find whom we know at an insurer and to plan business contact. We do not sell it.</li>
+                <li><strong className="text-strong">Recipients:</strong> Our sales staff and named advisors see it. HubSpot (EU hosting, with access from the US under the Swiss-U.S. Data Privacy Framework) and our hosting provider in Switzerland process it for us.</li>
+                <li><strong className="text-strong">Retention:</strong> We delete your data if we do not use it for 12 months.</li>
+              </ul>
+              <p className="text-body leading-[1.6] mt-3">
+                You can object at any time. Write to <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a> and we delete your data and do not contact you again. You can also ask what data we hold about you.
               </p>
             </section>
           </div>
