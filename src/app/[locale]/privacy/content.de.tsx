@@ -16,11 +16,11 @@ const TOC: TocItem[] = [
   { id: "transfers", label: "6. Internationale Übermittlungen" },
   { id: "security", label: "7. Sicherheit" },
   { id: "retention", label: "8. Aufbewahrung" },
-  { id: "rights", label: "9. Ihre Rechte" },
-  { id: "automated", label: "10. Automatisierte Entscheidungsfindung" },
-  { id: "changes", label: "11. Änderungen dieser Erklärung" },
-  { id: "contact", label: "12. Kontakt" },
-  { id: "business-contacts", label: "13. Geschäftskontakte, die wir ansprechen können" },
+  { id: "business-contacts", label: "9. Geschäftskontakte, die wir ansprechen können" },
+  { id: "rights", label: "10. Ihre Rechte" },
+  { id: "automated", label: "11. Automatisierte Entscheidungsfindung" },
+  { id: "changes", label: "12. Änderungen dieser Erklärung" },
+  { id: "contact", label: "13. Kontakt" },
 ];
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -39,7 +39,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           </Link>
         </p>
       </PageHero>
-      <section className={SECTION}>
+      <section className={`${SECTION} pt-0`}>
         <div className="mx-auto max-w-[1232px] [&>*]:max-w-3xl [&>div>section:first-child>h2]:mt-0">
 
           <div className="mb-8">
@@ -173,8 +173,24 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               </p>
             </section>
 
+            <section id="business-contacts" className="scroll-mt-24">
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">9. Geschäftskontakte, die wir ansprechen können</h2>
+              <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
+                <li><strong className="text-strong">Verantwortlich:</strong> Die True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Schweiz, ist für diese Daten verantwortlich. Kontakt: <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.</li>
+                <li><strong className="text-strong">Daten:</strong> Wir verarbeiten Name, Arbeitgeber, Funktion und beruflichen Werdegang von Personen, die bei Versicherern und verwandten Unternehmen in Europa arbeiten.</li>
+                <li><strong className="text-strong">Herkunft:</strong> Wir erhalten diese Daten aus den beruflichen Netzwerken unserer Gründer, Mitarbeitenden und Berater.</li>
+                <li><strong className="text-strong">Zweck:</strong> Wir nutzen sie, um herauszufinden, wen wir bei einem Versicherer kennen, und um die geschäftliche Kontaktaufnahme zu planen. Wir verkaufen sie nicht.</li>
+                <li><strong className="text-strong">Rechtsgrundlage:</strong> Unser berechtigtes Interesse, die richtigen Geschäftskontakte zu finden.</li>
+                <li><strong className="text-strong">Empfänger:</strong> Unsere Mitarbeitenden im Vertrieb und von uns benannte Berater sehen sie. HubSpot (Hosting in der EU, mit Zugriff aus den USA gestützt auf das Swiss-U.S. Data Privacy Framework) und unser Hosting-Anbieter in der Schweiz verarbeiten sie in unserem Auftrag.</li>
+                <li><strong className="text-strong">Aufbewahrung:</strong> Wir löschen Ihre Daten, wenn wir sie 12 Monate lang nicht verwenden.</li>
+              </ul>
+              <p className="text-body leading-[1.6] mt-3">
+                Sie können jederzeit widersprechen. Schreiben Sie an <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>; wir löschen dann Ihre Daten und kontaktieren Sie nicht mehr. Sie können auch Auskunft darüber verlangen, welche Daten wir über Sie haben.
+              </p>
+            </section>
+
             <section id="rights" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">9. Ihre Rechte</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">10. Ihre Rechte</h2>
               <p className="text-body leading-[1.6]">
                 Nach geltendem Recht (einschließlich DSGVO und Schweizer DSG) haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Wenn Sie Endnutzer eines Mandanten sind, wenden Sie sich bitte zuerst an den Mandanten; wir unterstützen den Mandanten bei der Erfüllung Ihres Antrags. Um uns direkt zu kontaktieren, schreiben Sie an{" "}
                 <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>. Sie haben außerdem das Recht, Beschwerde bei einer Aufsichtsbehörde einzulegen. In der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB); in der EU bei Ihrer örtlichen Datenschutzbehörde.
@@ -185,21 +201,21 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             </section>
 
             <section id="automated" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">10. Automatisierte Entscheidungsfindung</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">11. Automatisierte Entscheidungsfindung</h2>
               <p className="text-body leading-[1.6]">
                 Der Dienst unterstützt eine Schadenbearbeitung mit menschlicher Beteiligung. Die Ergebnisse unserer Dokumentenanalyse und Sprachmodelle sind Empfehlungen an die Bearbeiter des Mandanten; endgültige Entscheidungen trifft das befugte Personal des Mandanten. True Aim trifft gegenüber Endnutzern keine ausschließlich automatisierten Entscheidungen, die rechtliche Wirkung entfalten oder sie in ähnlicher Weise erheblich beeinträchtigen.
               </p>
             </section>
 
             <section id="changes" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">11. Änderungen dieser Erklärung</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">12. Änderungen dieser Erklärung</h2>
               <p className="text-body leading-[1.6]">
                 Wir aktualisieren diese Erklärung, wenn sich unsere Praxis weiterentwickelt. Das Datum „Zuletzt aktualisiert“ oben auf dieser Seite gibt die letzte Überarbeitung an. Wesentliche Änderungen teilen wir aktiven Mandanten mit.
               </p>
             </section>
 
             <section id="contact" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">12. Kontakt</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">13. Kontakt</h2>
               <p className="text-body leading-[1.6]">
                 True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Schweiz.<br />
                 E-Mail:{" "}
@@ -207,20 +223,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               </p>
             </section>
 
-            <section id="business-contacts" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">13. Geschäftskontakte, die wir ansprechen können</h2>
-              <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
-                <li><strong className="text-strong">Verantwortlich:</strong> Die True Aim AG, Metallstrasse 9, 6300 Zug, Schweiz, ist für diese Daten verantwortlich. Kontakt: <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.</li>
-                <li><strong className="text-strong">Daten:</strong> Wir bearbeiten Name, Arbeitgeber, Funktion und beruflichen Werdegang von Personen, die bei Versicherern und verwandten Unternehmen in Europa arbeiten.</li>
-                <li><strong className="text-strong">Herkunft:</strong> Wir erhalten diese Daten aus den beruflichen Netzwerken unserer Gründer, Mitarbeitenden und Beraterinnen und Berater.</li>
-                <li><strong className="text-strong">Zweck:</strong> Wir nutzen sie, um herauszufinden, wen wir bei einem Versicherer kennen, und um geschäftliche Kontakte zu planen. Wir verkaufen sie nicht.</li>
-                <li><strong className="text-strong">Empfänger:</strong> Unsere Mitarbeitenden im Vertrieb und namentlich bestimmte Beraterinnen und Berater sehen sie. HubSpot (Hosting in der EU, mit Zugriff aus den USA unter dem Swiss-U.S. Data Privacy Framework) und unser Hosting-Anbieter in der Schweiz bearbeiten sie in unserem Auftrag.</li>
-                <li><strong className="text-strong">Aufbewahrung:</strong> Wir löschen Ihre Daten, wenn wir sie 12 Monate lang nicht verwenden.</li>
-              </ul>
-              <p className="text-body leading-[1.6] mt-3">
-                Sie können jederzeit widersprechen. Schreiben Sie an <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>; wir löschen dann Ihre Daten und kontaktieren Sie nicht mehr. Sie können auch Auskunft darüber verlangen, welche Daten wir über Sie haben.
-              </p>
-            </section>
           </div>
         </div>
       </section>

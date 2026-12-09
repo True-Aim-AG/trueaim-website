@@ -16,11 +16,11 @@ const TOC: TocItem[] = [
   { id: "transfers", label: "6. International transfers" },
   { id: "security", label: "7. Security" },
   { id: "retention", label: "8. Retention" },
-  { id: "rights", label: "9. Your rights" },
-  { id: "automated", label: "10. Automated decision-making" },
-  { id: "changes", label: "11. Changes to this policy" },
-  { id: "contact", label: "12. Contact" },
-  { id: "business-contacts", label: "13. Business contacts we may approach" },
+  { id: "business-contacts", label: "9. Business contacts we may approach" },
+  { id: "rights", label: "10. Your rights" },
+  { id: "automated", label: "11. Automated decision-making" },
+  { id: "changes", label: "12. Changes to this policy" },
+  { id: "contact", label: "13. Contact" },
 ];
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -39,7 +39,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
           </Link>
         </p>
       </PageHero>
-      <section className={SECTION}>
+      <section className={`${SECTION} pt-0`}>
         <div className="mx-auto max-w-[1232px] [&>*]:max-w-3xl [&>div>section:first-child>h2]:mt-0">
 
           <div className="mb-8">
@@ -173,8 +173,24 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               </p>
             </section>
 
+            <section id="business-contacts" className="scroll-mt-24">
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">9. Business contacts we may approach</h2>
+              <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
+                <li><strong className="text-strong">Responsible:</strong> True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Switzerland, is responsible for this data. Contact: <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.</li>
+                <li><strong className="text-strong">Data:</strong> We process the name, employer, job title and work history of people who work at insurers and related firms in Europe.</li>
+                <li><strong className="text-strong">Source:</strong> We receive this data from the professional networks of our founders, staff and advisors.</li>
+                <li><strong className="text-strong">Purpose:</strong> We use it to find whom we know at an insurer and to plan business contact. We do not sell it.</li>
+                <li><strong className="text-strong">Lawful basis:</strong> Our legitimate interest in finding the right business contacts.</li>
+                <li><strong className="text-strong">Recipients:</strong> Our sales staff and named advisors see it. HubSpot (EU hosting, with access from the US under the Swiss-U.S. Data Privacy Framework) and our hosting provider in Switzerland process it for us.</li>
+                <li><strong className="text-strong">Retention:</strong> We delete your data if we do not use it for 12 months.</li>
+              </ul>
+              <p className="text-body leading-[1.6] mt-3">
+                You can object at any time. Write to <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a> and we delete your data and do not contact you again. You can also ask what data we hold about you.
+              </p>
+            </section>
+
             <section id="rights" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">9. Your rights</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">10. Your rights</h2>
               <p className="text-body leading-[1.6]">
                 Subject to applicable law (including GDPR and Swiss FADP), you have rights of access, rectification, erasure, restriction, portability, and objection. If you are an end user of a Tenant, please contact the Tenant first; we will support the Tenant in fulfilling your request. To contact us directly, email{" "}
                 <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>. You also have the right to lodge a complaint with a supervisory authority. In Switzerland, the Federal Data Protection and Information Commissioner (FDPIC); in the EU, your local data protection authority.
@@ -185,21 +201,21 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             </section>
 
             <section id="automated" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">10. Automated decision-making</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">11. Automated decision-making</h2>
               <p className="text-body leading-[1.6]">
                 The Service supports human-in-the-loop claims processing. Outputs of our document intelligence and language models are recommendations to Tenant operators; final decisions are made by the Tenant&rsquo;s authorised personnel. No solely-automated decisions producing legal or similarly significant effects are taken by True Aim against end users.
               </p>
             </section>
 
             <section id="changes" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">11. Changes to this policy</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">12. Changes to this policy</h2>
               <p className="text-body leading-[1.6]">
                 We will update this policy as our practices evolve. The &ldquo;Last updated&rdquo; date at the top of this page reflects the most recent revision. Material changes will be communicated to active Tenants.
               </p>
             </section>
 
             <section id="contact" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">12. Contact</h2>
+              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">13. Contact</h2>
               <p className="text-body leading-[1.6]">
                 True Aim AG, c/o Yarowa AG, Metallstrasse 9, 6300 Zug, Switzerland.<br />
                 Email:{" "}
@@ -207,20 +223,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               </p>
             </section>
 
-            <section id="business-contacts" className="scroll-mt-24">
-              <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">13. Business contacts we may approach</h2>
-              <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
-                <li><strong className="text-strong">Responsible:</strong> True Aim AG, Metallstrasse 9, 6300 Zug, Switzerland, is responsible for this data. Contact: <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a>.</li>
-                <li><strong className="text-strong">Data:</strong> We process the name, employer, job title and work history of people who work at insurers and related firms in Europe.</li>
-                <li><strong className="text-strong">Source:</strong> We receive this data from the professional networks of our founders, staff and advisors.</li>
-                <li><strong className="text-strong">Purpose:</strong> We use it to find whom we know at an insurer and to plan business contact. We do not sell it.</li>
-                <li><strong className="text-strong">Recipients:</strong> Our sales staff and named advisors see it. HubSpot (EU hosting, with access from the US under the Swiss-U.S. Data Privacy Framework) and our hosting provider in Switzerland process it for us.</li>
-                <li><strong className="text-strong">Retention:</strong> We delete your data if we do not use it for 12 months.</li>
-              </ul>
-              <p className="text-body leading-[1.6] mt-3">
-                You can object at any time. Write to <a href="mailto:privacy@trueaim.ai" className="text-link hover:underline">privacy@trueaim.ai</a> and we delete your data and do not contact you again. You can also ask what data we hold about you.
-              </p>
-            </section>
           </div>
         </div>
       </section>
