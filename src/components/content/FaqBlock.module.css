@@ -1,0 +1,138 @@
+/*
+ * The FAQ on the glass material (the `glass` utility in globals.css). Each
+ * question is one tile of glass on the page ground. On the glass sit plain
+ * fills and type only: never glass on glass. Blue is an accent: the open
+ * tile gets a thin blue rim and a blue chevron, never a blue fill.
+ */
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+/* Radii nest: the tile is 24px, the chevron plate inside it, 14px from the edge, is round. */
+.tile {
+  border-radius: 24px;
+  transition: box-shadow 0.3s var(--ease-brand);
+  interpolate-size: allow-keywords;
+}
+.tile[open] {
+  box-shadow:
+    var(--glass-bevel),
+    0 0 0 1px color-mix(in oklab, var(--ta-blue) 38%, transparent),
+    0 12px 32px -6px color-mix(in oklab, var(--glass-shade) 14%, transparent),
+    0 1px 3px 0 color-mix(in oklab, var(--glass-shade) 10%, transparent);
+}
+
+.summary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 72px;
+  padding: 14px 14px 14px 28px;
+  border-radius: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+/* keyboard focus is drawn round the whole tile, so no second shape appears inside it */
+.summary:focus-visible {
+  outline: none;
+}
+.tile:has(.summary:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.question {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+
+/* a plain plate on the glass, not a second piece of glass */
+.plate {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--ta-primary-dark) 5%, transparent);
+  transition:
+    transform 0.3s var(--ease-brand),
+    color 0.3s var(--ease-brand),
+    background-color 0.3s var(--ease-brand);
+}
+.tile:hover .plate {
+  color: var(--accent);
+}
+.tile[open] .plate {
+  transform: rotate(180deg);
+  color: var(--accent);
+  background: color-mix(in oklab, var(--ta-blue) 10%, transparent);
+}
+
+.answer {
+  position: relative;
+  z-index: 1;
+  /* the summary leaves 24px under the question, and the line's own leading adds 5px above and below the words */
+  margin: -5px 0 0;
+  padding: 0 78px 19px 28px;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+/* the answer opens and closes smoothly where the browser can do it; elsewhere it opens at once */
+.tile::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 0.35s var(--ease-brand),
+    opacity 0.3s var(--ease-brand),
+    content-visibility 0.35s allow-discrete;
+}
+.tile[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .tile,
+  .summary {
+    border-radius: 20px;
+  }
+  .summary {
+    gap: 14px;
+    min-height: 64px;
+    padding: 12px 12px 12px 20px;
+  }
+  .question {
+    font-size: 17px;
+  }
+  .plate {
+    width: 40px;
+    height: 40px;
+  }
+  .answer {
+    padding: 0 20px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .plate,
+  .tile::details-content {
+    transition: none;
+  }
+}

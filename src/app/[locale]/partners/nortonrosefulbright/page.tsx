@@ -4,7 +4,7 @@ import { Award, Globe, Scale, Handshake } from "lucide-react";
 import { PartnerOutboundLink } from "@/components/partners/PartnerOutboundLink";
 import { ButtonLink } from "@/components/brand/Button";
 import type { Metadata } from "next";
-import { CARD, PageHero, SCENE_CARD_HERO, SECTION } from "@/components/content";
+import { CARD, PageHero, SECTION } from "@/components/content";
 import { PageSeo } from "@/components/seo/PageSeo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,6 @@ export default async function NortonRoseFulbrightPage({ params }: { params: Prom
       <PageSeo locale={locale} path="/partners/nortonrosefulbright" template="partner" partner={{ name: "Norton Rose Fulbright", url: "https://www.nortonrosefulbright.com/" }} />
       {/* Hero */}
       <PageHero
-        eyebrow={t("hero.badge")}
         title={
           <>
             {t("hero.titleLine1")}
@@ -34,7 +33,7 @@ export default async function NortonRoseFulbrightPage({ params }: { params: Prom
         summary={t("hero.description1")}
         texture={{ name: "circ", position: "88% 78%" }}
         visual={
-          <div className={cn(CARD, SCENE_CARD_HERO, "grid min-h-[260px] place-items-center p-10")}>
+          <div className={cn(CARD, "grid min-h-[260px] place-items-center rounded-[28px] p-10")}>
             <Image src="/awards/norton-rose-fulbright.svg" alt="Norton Rose Fulbright logo" width={380} height={42} className="h-auto w-full max-w-[320px] object-contain" />
           </div>
         }

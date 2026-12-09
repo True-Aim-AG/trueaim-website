@@ -1428,7 +1428,7 @@ test.describe('REQ-TECH: Technology Page', () => {
     ).toBeVisible();
 
     await expect(
-      page.getByText('Innosuisse-funded research programme', { exact: false })
+      page.getByText('research programme supported by', { exact: false })
     ).toBeVisible();
 
     // Verify ZHAW is a link to /partners/zhaw

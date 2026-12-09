@@ -13,12 +13,12 @@
         "iso27001": {
           "name": "ISO/IEC 27001:2022",
           "status": "certified",
-          "description": "Certified information security management: policies, controls and audits of how we protect your data."
+          "description": "Certified information security management."
         },
         "soc2": {
           "name": "SOC 2 Type II",
           "status": "nda",
-          "description": "Our SOC 2 Type II report (Security, 1 May to 31 July 2026) is available under NDA."
+          "description": "Security controls audited by an independent auditor."
         },
         "gdpr": {
           "name": "GDPR",
@@ -38,8 +38,7 @@
       },
       "statusLabels": {
         "certified": "Certified",
-        "nda": "Report under NDA",
-        "pending": "Audit window completed, report pending",
+        "nda": "Audited",
         "aligned": "Aligned"
       }
     },
@@ -117,23 +116,6 @@
           "title": "AI Transparency"
         }
       }
-    },
-    "faq": {
-      "heading": "Questions about security and compliance",
-      "items": [
-        {
-          "question": "Which certifications does True Aim hold?",
-          "answer": "True Aim is ISO/IEC 27001:2022 certified. Our SOC 2 Type II report (Security, 1 May to 31 July 2026) is available under NDA. Our controls are aligned with the GDPR, the Swiss FADP and DORA."
-        },
-        {
-          "question": "Does True Aim decide claims without a person?",
-          "answer": "Not by default. True Aim prepares a recommendation with the facts, the rules and the reasoning, and a person confirms it. Full automation runs only for the claim types where you and your regulator allow it."
-        },
-        {
-          "question": "Can a decision be checked after the fact?",
-          "answer": "Yes. Every decision is recorded with its inputs, the rules that applied and the source document behind each figure, and any decision can be run again with the same result."
-        }
-      ]
     },
     "cta": {
       "heading": "See True Aim on your own claims",

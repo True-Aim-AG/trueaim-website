@@ -3,33 +3,32 @@
     "common": {
       "ctaDemo": "Book a demo",
       "faqHeading": "Common questions",
-      "helpHeading": "Explore our solutions",
-      "help": {
-        "claimsDecisioning": {
-          "title": "Automated Coverage Check",
-          "text": "An automated coverage check: every claim tested against the policy wording, with the reasoning shown and the payout calculated.",
-          "link": "Explore Automated Coverage Check"
-        },
-        "invoiceBenchmarking": {
-          "title": "Invoice Benchmarking",
-          "text": "Every invoice and quote measured against what the work should cost in each region.",
-          "link": "Explore Invoice Benchmarking"
-        },
-        "damageReporting": {
-          "title": "AI Damage Assessment & Reporting",
-          "text": "Photographs and documents turned into a priced estimate and a complete scope of work.",
-          "link": "Explore AI Damage Assessment & Reporting"
-        },
-        "otus": {
-          "title": "Otus",
-          "text": "Answers for every member of your clients' teams, inside the AI assistant they have already approved.",
-          "link": "Meet Otus"
-        }
-      },
       "cta": {
         "heading": "See True Aim on your own claims",
         "lede": "Bring a recent set of claims, invoices or damage reports, and we will show you the finished outcome.",
         "button": "Book a demo"
+      },
+      "trust": {
+        "heading": "Security and integration",
+        "paragraphs": [
+          "True Aim works alongside the systems your claims team already uses. Every action, by a person or by the AI, is recorded with its time and its source."
+        ],
+        "items": [
+          {
+            "title": "Certified security",
+            "text": "ISO/IEC 27001:2022 certified and SOC 2 Type II audited."
+          },
+          {
+            "title": "Swiss hosting",
+            "text": "Hosting and AI inference stay in Switzerland, the EEA or the UK."
+          },
+          {
+            "title": "Your systems stay",
+            "text": "Documents arrive from any channel or straight from your claims and document systems."
+          }
+        ],
+        "link": "Visit the Trust Centre",
+        "imageAlt": "A shield with the True Aim symbol"
       }
     },
     "insurers": {
@@ -37,7 +36,7 @@
         "title": "P&C claims, settled faster",
         "summary": "True Aim is built for your claims teams. Every claim is assessed against the policy wording, every invoice is benchmarked and every damage report is prepared, each for the right amount. Your adjusters keep the final decision and regain the hours once lost to reading, re-keying and chasing.",
         "scene": {
-          "alt": "A claim as the adjuster sees it: each line grouped by outcome with its covered amount, and the payout",
+          "alt": "A water damage claim checked line by line: each line is linked to the policy clause it rests on, the payout is calculated, and the adjuster makes the final decision",
           "title": "Water damage claim",
           "reference": "Claim 62850",
           "columns": {
@@ -50,13 +49,25 @@
             {
               "kind": "approved",
               "label": "Covered",
-              "total": "2'860.00",
+              "total": "4'086.33",
               "lines": [
                 {
                   "description": "Replace floor",
                   "quantity": "18 × m²",
                   "claimed": "2'860.00",
                   "covered": "2'860.00"
+                },
+                {
+                  "description": "Drying",
+                  "quantity": "3 × day",
+                  "claimed": "540.00",
+                  "covered": "540.00"
+                },
+                {
+                  "description": "Plaster and paint",
+                  "quantity": "2 × wall",
+                  "claimed": "686.33",
+                  "covered": "686.33"
                 }
               ]
             },
@@ -90,37 +101,161 @@
           "deductibleLabel": "Deductible",
           "deductible": "150.00",
           "payoutLabel": "Payout",
-          "payout": "2'710.00"
+          "payout": "3'936.33",
+          "policyLabel": "Policy",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Sudden water damage to the building is covered."
+            },
+            {
+              "ref": "4.2",
+              "text": "Household appliances are excluded."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotel costs are capped at half, pending review."
+            }
+          ],
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Approve payout"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
-      "benefits": {
-        "heading": "What this means for your team",
+      "gains": {
+        "heading": "Every claim answered\nat the speed of the evidence",
+        "paragraphs": [
+          "We believe claims professionals should spend their day on judgement, not on paperwork. True Aim reads the file, applies your policy wording and prepares the outcome, so every policyholder receives a fast, fair and fully explained answer."
+        ],
         "items": [
           {
-            "title": "Time back for adjusters",
-            "text": "Reading, re-keying and chasing no longer fill their day."
+            "title": "Settlement in minutes, not weeks",
+            "text": "A coverage recommendation with its full calculation is typically ready within two minutes of the documents arriving."
           },
           {
-            "title": "Consistent decisions",
-            "text": "The same facts lead to the same answer, whoever reviews the claim."
+            "title": "Decisions that stand up to scrutiny",
+            "text": "Every amount is calculated from your wording and quotes its clause. The same facts lead to the same answer, ready for audit, complaint or regulator."
           },
           {
-            "title": "Costs you can explain",
-            "text": "Every amount carries its reason, ready for audit."
+            "title": "Indemnity spend you can stand behind",
+            "text": "Every invoice and estimate is measured against benchmark prices, so you pay what the repair should cost."
           },
           {
-            "title": "Earlier reserve estimates",
-            "text": "A damage estimate and a reserve figure from first notification."
-          },
-          {
-            "title": "Fewer status calls",
-            "text": "Customers see their claim progress, so they have less reason to call."
-          },
-          {
-            "title": "Every invoice checked",
-            "text": "Each invoice and quote is tested against your benchmark."
+            "title": "Adjusters free for the work that needs them",
+            "text": "Reading, re-keying and chasing are taken care of. Expertise goes to complex losses and to customers."
           }
         ]
+      },
+      "solutions": {
+        "heading": "A solution for every stage of the claim",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "From the first document. Every file on the claim becomes structured, searchable data, with each value linked to its source.",
+            "link": "Explore Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "At the coverage decision. Each line is checked against your policy wording, with the clause, the reason and the amount ready for your adjuster.",
+            "link": "Explore Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Before payment. Every invoice line is measured against benchmark prices by trade and region, so overcharges are caught early.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "At the assessment. Photographs and documents become a priced estimate and a scope of work, ready for review.",
+            "link": "Explore AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "Alongside every adjuster. Otus summarises the file, drafts the correspondence and helps plan the caseload. The decisions stay with your team.",
+            "link": "Meet Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "One claim, from first notice to settlement",
+        "scene": {
+          "alt": "The claim record: every action in order with its actor and its hash, and a forensic view grouped by actor",
+          "title": "Claim 62850 Record",
+          "subtitle": "Every action, in order",
+          "tabs": {
+            "timeline": "Timeline",
+            "forensic": "Forensic view"
+          },
+          "phases": [
+            "Received",
+            "Read",
+            "Checked",
+            "Calculated",
+            "Decided",
+            "Settled"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Four documents read and classified",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Evidence integrity check passed",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Each line checked against the wording",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Payout calculated: 3'936.33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Adjuster",
+              "text": "Recommendation reviewed, payout approved",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Review recorded",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agents",
+            "engine": "Rules engine",
+            "human": "Adjuster"
+          },
+          "actions": {
+            "one": "action",
+            "many": "actions"
+          },
+          "verified": "6 actions, each with its author and time",
+          "exportLabel": "Export PDF",
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "faq": [
         {
@@ -132,12 +267,12 @@
           "answer": "Your adjusters. True Aim prepares a recommendation with its full reasoning, and a person confirms it. Full automation runs only where you and your regulator permit it."
         },
         {
-          "question": "Do we have to replace our claims system?",
-          "answer": "No. True Aim sits above the claims or ERP system you already run, reads each claim from it and writes its results back."
+          "question": "Can our adjusters change a recommendation?",
+          "answer": "Yes. An adjuster can switch any line between covered and not covered, add a line or grant goodwill. Each change needs a reason, and the totals update at once."
         },
         {
-          "question": "How is True Aim priced?",
-          "answer": "Per outcome, not per seat. You pay for each settled claim, benchmarked invoice or completed damage report, so costs rise only with the value you receive."
+          "question": "Can we set our own rules and thresholds?",
+          "answer": "Yes. The checks run on your policy wording and your business rules. Your team sets the thresholds, such as how far above the benchmark a price must be before it is marked."
         }
       ]
     },
@@ -145,6 +280,100 @@
       "hero": {
         "title": "Claims captured and handled from the first call",
         "summary": "Brokers are often the first call after a loss. With True Aim, P&C claims are captured on first contact, checked against the policy and kept moving, with your client informed at every step and the insurer's decision explained in full, line by line.",
+        "scene": {
+          "alt": "Otus answers two questions from a broker in turn: where a client's claim stands, and why a line was excluded. Otus has no decision rights.",
+          "otusLabel": "Otus",
+          "placeholder": "Ask Otus anything about a claim",
+          "items": [
+            {
+              "id": "status",
+              "prompt": "Where does the Meier claim stand? My client is asking.",
+              "lines": [
+                "Claim 62850 was reported on Monday through the client portal.",
+                "All four documents are read. Nothing is missing.",
+                "The insurer's adjuster is reviewing the recommendation today.",
+                "An update for your client is drafted. Nothing is sent until you send it."
+              ],
+              "actions": [
+                "Open the draft",
+                "Show the record"
+              ]
+            },
+            {
+              "id": "explain",
+              "prompt": "Why was line 4 excluded? I need to explain it to my client.",
+              "lines": [
+                "Line 4 was excluded under clause 4.2 of the policy.",
+                "The clause excludes the appliance that caused the loss.",
+                "The repairer's report names it as the source.",
+                "A plain-language explanation for your client is ready."
+              ],
+              "actions": [
+                "Open the explanation",
+                "Show clause 4.2"
+              ]
+            }
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
+      },
+      "gains": {
+        "heading": "From the first call\nto a clear answer\nfor your client",
+        "paragraphs": [
+          "We believe a broker's value is the advice and the relationship, not the administration around a claim. True Aim captures the loss at first contact, checks it against the policy and keeps every party informed, so you can explain each outcome to your client with confidence."
+        ],
+        "items": [
+          {
+            "title": "First notice captured once",
+            "text": "The loss is recorded at first contact, from a call, an email or a message, and the documents are read as they arrive. Nothing is keyed twice."
+          },
+          {
+            "title": "A status you can give at any moment",
+            "text": "Client, insurer and repairer work from one claim record, so you always know where the claim stands."
+          },
+          {
+            "title": "Outcomes you can explain",
+            "text": "Every line shows the clause behind it, so you can walk your client through the insurer's decision with confidence."
+          },
+          {
+            "title": "Service levels on the record",
+            "text": "Service levels and binder obligations are tracked step by step, ready for any review."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "A solution for every step of your client's claim",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "At first notice. Your client's documents are read as they arrive and gathered into one claim record.",
+            "link": "Explore Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Before you speak to your client. Each line is checked against the policy wording, with the clause shown, so the outcome is clear.",
+            "link": "Explore Automated Coverage Check"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "From your client's photographs. A priced estimate and a scope of work, ready to share with the insurer.",
+            "link": "Explore AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "When the invoice arrives. Each line is measured against benchmark prices, so your client's claim is settled on fair costs.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "Otus",
+            "text": "At your side. Ask for the status of any client's claim, a summary or a drafted update, in plain language.",
+            "link": "Meet Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "One claim record for your client,\nthe insurer and the repairer",
         "scene": {
           "alt": "Claims arrive on four channels, merge into one record, and every party is updated from it",
           "channelsLabel": "Arrives on any channel",
@@ -167,7 +396,7 @@
               },
               {
                 "label": "Incident",
-                "value": "Water damage, kitchen"
+                "value": "Property damage"
               },
               {
                 "label": "Documents",
@@ -194,25 +423,10 @@
               "name": "Adjuster",
               "text": "Assigned, documents already read"
             }
-          ]
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
-      },
-      "benefits": {
-        "heading": "What this means for your team",
-        "items": [
-          {
-            "title": "Administration time removed",
-            "text": "Claims are captured, read and filed as they arrive, so your team no longer re-keys details or chases documents."
-          },
-          {
-            "title": "Consistent decisions",
-            "text": "The same facts lead to the same answer, whoever reviews the claim."
-          },
-          {
-            "title": "One record for every party",
-            "text": "Your client, the insurer and the repairer all work from the same claim record, so everyone sees the same status."
-          }
-        ]
       },
       "faq": [
         {
@@ -278,22 +492,91 @@
           "showingLabel": "Showing 3"
         }
       },
-      "benefits": {
-        "heading": "What this means for your team",
+      "gains": {
+        "heading": "Every mandate handled\nwith the same precision",
+        "paragraphs": [
+          "We believe a claims administrator earns trust through precision at scale. True Aim applies each insurer's wording, limits and mandate to every claim and keeps the full record, so your team can take on more volume and answer any client audit with ease."
+        ],
         "items": [
           {
-            "title": "More claims per adjuster",
-            "text": "Reading, checking and calculating are done before the claim is opened."
+            "title": "More volume with the same team",
+            "text": "Reading, checking and calculating are complete before an adjuster opens the claim."
           },
           {
             "title": "Every mandate applied exactly",
-            "text": "Each claim is decided within that insurer's wording, limits and mandate."
+            "text": "Each claim is handled within that insurer's wording, limits and handling authority."
           },
           {
-            "title": "Audits answered from the record",
-            "text": "A client's audit question takes minutes, not a project."
+            "title": "Service levels met and evidenced",
+            "text": "Deadlines are tracked live across every client, so nothing is missed and every step is on the record."
+          },
+          {
+            "title": "Client audits answered in minutes",
+            "text": "Each decision keeps its clause, its evidence and its author, and the claim review exports as a PDF."
           }
         ]
+      },
+      "solutions": {
+        "heading": "A solution for every mandate you handle",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "At intake. Every document becomes structured data, whichever insurer the claim belongs to.",
+            "link": "Explore Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Per mandate. Each claim is checked against the wording and limits of the insurer it belongs to.",
+            "link": "Explore Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Before payment. Every invoice line is measured against benchmark prices, protecting each client's indemnity spend.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "At the assessment. Photographs become a priced estimate, so fewer claims wait for a site visit.",
+            "link": "Explore AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "For every adjuster. A summary of any file and a plan for the day's caseload, across all your clients.",
+            "link": "Meet Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Every claim routed within its mandate",
+        "scene": {
+          "alt": "A claim is routed by the routing rules: to adjuster A, to adjuster B, to a senior adjuster above the handling authority, or back to the insurer where the mandate reserves the decision",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Routing rules",
+          "items": [
+            {
+              "id": "desk",
+              "desk": "Adjuster A",
+              "when": "The claim falls under insurer A's mandate."
+            },
+            {
+              "id": "next",
+              "desk": "Adjuster B",
+              "when": "The claim falls under insurer B's mandate."
+            },
+            {
+              "id": "senior",
+              "desk": "Senior adjuster",
+              "when": "The amount is above the handling authority."
+            },
+            {
+              "id": "site",
+              "desk": "Back to the insurer",
+              "when": "The mandate reserves this decision for the insurer."
+            }
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "faq": [
         {
@@ -370,25 +653,178 @@
             }
           ],
           "payoutLabel": "Payout",
-          "payout": "2'305.00"
+          "payout": "2'305.00",
+          "policyLabel": "Policy",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "2.1",
+              "text": "Listed components are covered, parts and labour."
+            },
+            {
+              "ref": "2.4",
+              "text": "Consumables such as oil and filters are excluded."
+            },
+            {
+              "ref": "6.2",
+              "text": "A courtesy vehicle is covered for five days, pending review."
+            }
+          ],
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Approve payout"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
-      "benefits": {
-        "heading": "What this means for your team",
+      "gains": {
+        "heading": "Every invoice settled\non the terms, line by line",
+        "paragraphs": [
+          "We believe a warranty claim should be settled on its facts, quickly and fairly for customer and garage alike. True Aim reads each invoice to the line, tests it against your terms and benchmark prices, and prepares the outcome for your adjuster to confirm."
+        ],
         "items": [
           {
-            "title": "Line by line, in two minutes",
-            "text": "Parts, labour and fees, each tested against the terms."
+            "title": "An answer for the garage in minutes",
+            "text": "Parts, labour and fees are read from the estimate and tested against the terms, typically within two minutes."
           },
           {
-            "title": "The right repair",
-            "text": "The proposed repair is checked against the damage, not only against the cover."
+            "title": "The terms applied the same way every time",
+            "text": "Covered components, exclusions and consumables follow fixed rules, each with its clause."
           },
           {
-            "title": "The garage kept informed",
-            "text": "Refused lines are struck through and a reissue request is drafted."
+            "title": "Fair prices for parts and labour",
+            "text": "Each line is measured against benchmark prices, and lines above the range are identified."
+          },
+          {
+            "title": "Clear answers for garage and customer",
+            "text": "Lines that are not covered are struck through on the estimate, and a reissue request is drafted."
           }
         ]
+      },
+      "solutions": {
+        "heading": "A solution for every line of the invoice",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "Against your warranty terms. Each part, labour and fee line is checked, with the clause and the amount shown.",
+            "link": "Explore Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Against the market. Parts and labour are measured against benchmark prices by region.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "Data Extraction",
+            "text": "From the garage's documents. Estimates, invoices and service history become structured data, line by line.",
+            "link": "Explore Data Extraction"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "From photographs and documents. A priced estimate and a scope of work to set beside the garage's estimate.",
+            "link": "Explore AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "For your adjusters. Ask why a line was excluded, or for a drafted reply to the garage.",
+            "link": "Meet Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Each invoice line measured against the market",
+        "scene": {
+          "alt": "Three invoice lines shown in turn against comparable prices for their trade and region: two sit inside the expected range, one sits above it and has a reissue request drafted",
+          "label": "Invoice INV-2204",
+          "rangeLabel": "Expected range",
+          "axis": {
+            "low": "Lower",
+            "high": "Higher"
+          },
+          "bars": [
+            10,
+            18,
+            30,
+            48,
+            68,
+            86,
+            96,
+            86,
+            68,
+            48,
+            30,
+            18,
+            10
+          ],
+          "lines": [
+            {
+              "kind": "approved",
+              "description": "Turbocharger, part",
+              "status": "In range",
+              "amount": "1'260.00",
+              "range": "Expected for this trade in this region: 1'150.00 to 1'340.00",
+              "position": 52,
+              "marker": "+1%",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "1'245.00"
+                },
+                {
+                  "label": "Deviation",
+                  "value": "Within the expected range"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "description": "Labour, 6.5 hours",
+              "status": "39% above expected",
+              "amount": "640.00",
+              "range": "Expected for this trade in this region: 420.00 to 500.00",
+              "position": 80,
+              "marker": "+39%",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "460.00"
+                },
+                {
+                  "label": "Reissue request",
+                  "value": "Drafted",
+                  "ok": true
+                },
+                {
+                  "label": "Potential saving",
+                  "value": "180.00",
+                  "ok": true
+                }
+              ]
+            },
+            {
+              "kind": "approved",
+              "description": "Diagnostics",
+              "status": "In range",
+              "amount": "340.00",
+              "range": "Expected for this trade in this region: 310.00 to 390.00",
+              "position": 46,
+              "marker": "-3%",
+              "foot": [
+                {
+                  "label": "Median",
+                  "value": "350.00"
+                },
+                {
+                  "label": "Deviation",
+                  "value": "Within the expected range"
+                }
+              ]
+            }
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "story": {
         "heading": "How this works in practice",
@@ -429,9 +865,107 @@
         "title": "Add the coverage check to the workflow your clients already use",
         "summary": "You own the workflow, and True Aim takes care of each decision. We work alongside your team to make claims handling simpler inside your platform, with a record of how every decision was reached that you can pass on to your clients.",
         "scene": {
+          "alt": "Your platform sends a claim to True Aim and receives the recommendation, the clause behind it, the calculated amount and the record",
+          "platform": "Your platform",
+          "sent": "Claim sent",
+          "fields": [
+            {
+              "label": "Claim",
+              "value": "62850"
+            },
+            {
+              "label": "Rules",
+              "value": "Client wording, version 4"
+            },
+            {
+              "label": "Documents",
+              "value": "4 attached"
+            }
+          ],
+          "out": "Claim",
+          "back": "Outcome",
+          "engine": "True Aim",
+          "returned": "Outcome provided",
+          "rows": [
+            {
+              "label": "Recommendation",
+              "value": "Approve"
+            },
+            {
+              "label": "Reason",
+              "value": "Clause 3.1"
+            },
+            {
+              "label": "Amount",
+              "value": "3'936.33"
+            },
+            {
+              "label": "Record",
+              "value": "6 actions, each with its author"
+            }
+          ]
+        }
+      },
+      "gains": {
+        "heading": "Explainable claim decisions,\ninside your platform",
+        "paragraphs": [
+          "We believe the best claims technology makes every decision explainable. True Aim adds the coverage check to the workflow you already own, and returns each recommendation with its reasoning and its record, ready to pass on to your clients."
+        ],
+        "items": [
+          {
+            "title": "A decision engine without the build",
+            "text": "Add coverage decisions to your platform without building and maintaining a rules engine of your own."
+          },
+          {
+            "title": "Inside the screens your clients know",
+            "text": "Your platform sends the claim and receives the recommendation, its reasoning and the calculated amount."
+          },
+          {
+            "title": "Every client's own rulebook",
+            "text": "Policy wording, an industry catalogue or a client's own rules, set up per client and versioned."
+          },
+          {
+            "title": "A record you can pass on",
+            "text": "Each decision returns with its inputs, the clauses applied and the calculation, ready for your clients' audits."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "The building blocks for your platform",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "The decision, returned to your workflow. Each line is checked against your client's wording, with clause, reason and amount.",
+            "link": "Explore Automated Coverage Check"
+          },
+          {
+            "title": "Data Extraction",
+            "text": "The documents, read for you. Every file becomes structured data your platform can use.",
+            "link": "Explore Data Extraction"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "The cost check. Every invoice line is measured against benchmark prices by trade and region.",
+            "link": "Explore Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "The damage estimate. Photographs and documents become a priced estimate and a scope of work inside your workflow.",
+            "link": "Explore AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "Answers for every member of your clients' teams, inside the AI assistant they have already approved.",
+            "link": "Meet Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "A full record you can pass on to your clients",
+        "scene": {
           "alt": "The claim record: every action in order with its actor and its hash, and a forensic view grouped by actor",
           "title": "Claim 62850 Record",
-          "subtitle": "Water damage",
+          "subtitle": "Every action, in order",
           "tabs": {
             "timeline": "Timeline",
             "forensic": "Forensic view"
@@ -453,17 +987,31 @@
               "hash": "a7f3"
             },
             {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agent",
+              "text": "Evidence integrity check passed",
+              "hash": "4c19"
+            },
+            {
               "time": "09:14:31",
               "actor": "engine",
               "who": "Rules engine",
-              "text": "Each line checked against the wording, clause 4.2 applied",
+              "text": "Each line checked against the wording",
               "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Rules engine",
+              "text": "Payout calculated: 3'936.33",
+              "hash": "3f6a"
             },
             {
               "time": "09:21:40",
               "actor": "human",
               "who": "Adjuster",
-              "text": "Line 5 confirmed, two nights above the cap set aside",
+              "text": "Recommendation reviewed, payout approved",
               "hash": "e5d1"
             },
             {
@@ -483,27 +1031,11 @@
             "one": "action",
             "many": "actions"
           },
-          "exportLabel": "Export PDF"
+          "verified": "6 actions, each with its author and time",
+          "exportLabel": "Export PDF",
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
-      },
-      "team": {
-        "heading": "What this means for your team",
-        "paragraphs": [],
-        "items": [
-          {
-            "title": "Works alongside your product",
-            "text": "Connects over an API, so your clients keep the system they know."
-          },
-          {
-            "title": "Any rulebook",
-            "text": "Policy wording, an industry catalogue or a client's own rules."
-          },
-          {
-            "title": "A full record of every decision",
-            "text": "Every decision carries its rule version, its reasoning and its author."
-          }
-        ],
-        "imageAlt": "Interlocking metal rings"
       },
       "faq": [
         {

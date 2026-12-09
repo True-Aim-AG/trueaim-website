@@ -8,10 +8,12 @@ import { routing } from "./routing";
  * French and Italian URLs redirect to English (redirects/redirects.csv).
  */
 export const englishOnlyPaths = [
+  "/blog/complete-claims-record",
+  "/blog/automated-coverage-check",
   "/blog/insurance-claims-automation",
 ];
 
-/** Locales a page exists in, for a path without the locale prefix ("/blog/x", "/technology#a"). */
+/** Locales a page exists in, for a path without the locale prefix ("/blog/x", "/trust#a"). */
 export function pageLocales(path: string): readonly string[] {
   const clean = "/" + path.split(/[?#]/)[0].replace(/^\/+|\/+$/g, "");
   const englishOnly = englishOnlyPaths.some((prefix) => clean === prefix || clean.startsWith(prefix + "/"));

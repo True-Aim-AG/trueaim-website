@@ -35,6 +35,39 @@
           "mismatch": "Zur Prüfung markiert: gleicher Betrag und gleiches Datum wie {other}",
           "pause": "Animation anhalten",
           "play": "Animation abspielen"
+        },
+        "record": {
+          "alt": "Eine Schadenakte in der Mitte, in die Versicherungsnehmer, Risiko, Policenstand, Schadenereignis, Makler und Versicherer eingelesen sind",
+          "claim": {
+            "label": "Schaden",
+            "value": "CL-04812"
+          },
+          "nodes": [
+            {
+              "label": "Versicherungsnehmer",
+              "value": "Lea Gerber"
+            },
+            {
+              "label": "Versichertes Risiko",
+              "value": "Gebäude"
+            },
+            {
+              "label": "Policenstand",
+              "value": "HB-418203"
+            },
+            {
+              "label": "Schadenereignis",
+              "value": "Sturm"
+            },
+            {
+              "label": "Makler",
+              "value": "Reto Ammann"
+            },
+            {
+              "label": "Versicherer",
+              "value": "Bergwald Insurance"
+            }
+          ]
         }
       },
       "keys": {
@@ -157,7 +190,7 @@
         "title": "Automated Coverage Check: Schäden in Minuten statt Wochen reguliert",
         "summary": "Wir prüfen die Versicherungsbedingungen anhand des Sachverhalts und empfehlen, ob der Schaden anerkannt oder abgelehnt werden sollte. Wird er anerkannt, berechnen wir den geschuldeten Betrag Position für Position, und Ihr Sachbearbeiter trifft die endgültige Entscheidung.",
         "scene": {
-          "alt": "Ein Schaden, wie der Sachbearbeiter ihn sieht: die Positionen nach Ergebnis gruppiert, jede mit ihrem gedeckten Betrag, und die Auszahlung",
+          "alt": "Ein Wasserschaden, Position für Position geprüft: Jede Position ist mit der Klausel der Police verknüpft, auf der sie beruht, die Auszahlung wird berechnet, und der Sachbearbeiter trifft die endgültige Entscheidung",
           "title": "Wasserschaden",
           "reference": "Schaden 62850",
           "columns": {
@@ -222,7 +255,29 @@
           "deductibleLabel": "Selbstbeteiligung",
           "deductible": "150,00",
           "payoutLabel": "Auszahlung",
-          "payout": "3.936,33"
+          "payout": "3.936,33",
+          "policyLabel": "Police",
+          "clauseWord": "Klausel",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Plötzlicher Wasserschaden am Gebäude ist gedeckt."
+            },
+            {
+              "ref": "4.2",
+              "text": "Haushaltsgeräte sind ausgeschlossen."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotelkosten sind bis zur Prüfung auf die Hälfte begrenzt."
+            }
+          ],
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Auszahlung freigeben"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
       "keys": {
@@ -331,7 +386,9 @@
               "name": "Sachbearbeiter",
               "text": "Zugewiesen, Dokumente bereits gelesen"
             }
-          ]
+          ],
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
       "routing": {
@@ -427,7 +484,9 @@
             "many": "Aktionen"
           },
           "verified": "6 Aktionen, jede mit Bearbeiter und Zeitpunkt",
-          "exportLabel": "PDF exportieren"
+          "exportLabel": "PDF exportieren",
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
       "otus": {
@@ -488,63 +547,79 @@
         "title": "Invoice Benchmarking: nie wieder zu viel für eine Rechnung zahlen",
         "summary": "Jede Rechnung, jedes Angebot und jeder Kostenvoranschlag wird mit Referenzpreisen abgeglichen, nach Sparte und nach Region. Ihr Team sieht, welche Positionen zu hoch sind, um wie viel und warum. Die Aufforderung zur Neuausstellung ist bereits vorformuliert. Rechnungen mit niedrigeren Beträgen bleiben nicht länger ungeprüft, und jede Einsparung wird Position für Position festgehalten.",
         "scene": {
-          "alt": "Eine Rechnung, bei der jede Position im Vergleich zum Referenzpreis farblich markiert ist, und eine vorformulierte Aufforderung zur Neuausstellung für die zu hohe Position",
+          "alt": "Eine Rechnung, Position für Position mit dem Referenzpreis abgeglichen: Eine Position liegt über der erwarteten Spanne, dafür ist eine Korrekturanfrage entworfen, und der Sachbearbeiter sendet sie",
           "title": "Rechnung INV-2204",
-          "subtitle": "Carrosserie Nord, Lausanne",
-          "count": "5 Positionen",
+          "supplier": "Rénovations du Lac, Lausanne",
+          "columns": {
+            "line": "Position",
+            "benchmark": "Referenzpreis",
+            "amount": "Betrag"
+          },
           "lines": [
             {
-              "kind": "denied",
-              "description": "Komplettlackierung",
-              "amount": "1.840,00"
+              "kind": "approved",
+              "description": "Laminatboden",
+              "amount": "1.260,00",
+              "position": 52
             },
             {
               "kind": "referred",
-              "description": "Türblech hinten",
-              "amount": "620,00"
+              "description": "Putzausbesserung",
+              "amount": "285,00",
+              "position": 66
             },
             {
               "kind": "approved",
-              "description": "Arbeitskosten, 6,5 h",
-              "amount": "715,00"
+              "description": "Wandanstrich",
+              "amount": "340,00",
+              "position": 46
+            },
+            {
+              "kind": "denied",
+              "description": "Trocknungsgeräte",
+              "amount": "640,00",
+              "position": 88
             },
             {
               "kind": "approved",
-              "description": "Teile, Stoßfängerclips",
-              "amount": "48,00"
-            },
-            {
-              "kind": "approved",
-              "description": "Lackmaterial",
-              "amount": "210,00"
+              "description": "Sockelleisten",
+              "amount": "210,00",
+              "position": 50
             }
           ],
           "totalLabel": "Rechnungsbetrag",
-          "total": "3.433,00",
+          "total": "2.735,00",
           "summaryLabel": "Gegenüber dem Referenzpreis",
-          "action": {
-            "title": "Korrekturanfrage entworfen",
-            "text": "Komplettlackierung: 1.840,00 gegenüber 1.440,00 erwartet",
-            "saveLabel": "Einsparung",
-            "save": "400"
-          },
-          "rows": [
+          "tally": [
             {
               "kind": "approved",
-              "label": "Im Rahmen",
-              "count": "3 Positionen"
+              "label": "Im Rahmen"
             },
             {
               "kind": "referred",
-              "label": "Prüfen",
-              "count": "1 Position"
+              "label": "Prüfen"
             },
             {
               "kind": "denied",
-              "label": "Über Referenzpreis",
-              "count": "1 Position"
+              "label": "Über Referenzpreis"
             }
-          ]
+          ],
+          "reissue": {
+            "title": "Korrekturanfrage entworfen",
+            "line": "Trocknungsgeräte",
+            "invoicedLabel": "In Rechnung gestellt",
+            "invoiced": "640,00",
+            "expectedLabel": "Erwartet",
+            "expected": "460,00",
+            "saveLabel": "Mögliche Einsparung",
+            "save": "180,00"
+          },
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Anfrage senden"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
       "keys": {
@@ -587,9 +662,9 @@
         "imageAlt": "Ein Pfeil in der Mitte einer Zielscheibe aus Metall"
       },
       "lineBench": {
-        "heading": "So gleicht True Aim Position für Position ab",
+        "heading": "So gleichen wir Position für Position ab",
         "scene": {
-          "alt": "Drei Rechnungspositionen, eine davon aufgeklappt, um zu zeigen, wie weit sie über der erwarteten Spanne für ihr Gewerk und ihre Region liegt",
+          "alt": "Drei Rechnungspositionen, nacheinander mit vergleichbaren Preisen für ihr Gewerk und ihre Region abgeglichen: Zwei liegen in der erwarteten Spanne, eine liegt darüber, und dafür ist eine Korrekturanfrage vorformuliert",
           "label": "Rechnung INV-2204",
           "rangeLabel": "Erwartete Spanne",
           "axis": {
@@ -614,16 +689,16 @@
           "lines": [
             {
               "kind": "approved",
-              "description": "Arbeitskosten, 6,5 h",
+              "description": "Laminatboden",
               "status": "Im Rahmen",
-              "amount": "715,00",
-              "range": "Erwartet für dieses Gewerk in dieser Region: 650,00 bis 780,00",
-              "position": 51,
+              "amount": "1.260,00",
+              "range": "Erwartet für dieses Gewerk in dieser Region: 1.150,00 bis 1.340,00",
+              "position": 52,
               "marker": "+1 %",
               "foot": [
                 {
                   "label": "Median",
-                  "value": "708,00"
+                  "value": "1.245,00"
                 },
                 {
                   "label": "Abweichung",
@@ -633,16 +708,16 @@
             },
             {
               "kind": "denied",
-              "description": "Komplettlackierung",
-              "status": "28 % über dem Erwartungswert",
-              "amount": "1.840,00",
-              "range": "Erwartet für dieses Gewerk in dieser Region: 1.320,00 bis 1.560,00",
-              "position": 76,
-              "marker": "+28 %",
+              "description": "Trocknungsgeräte",
+              "status": "39 % über dem Erwartungswert",
+              "amount": "640,00",
+              "range": "Erwartet für dieses Gewerk in dieser Region: 420,00 bis 500,00",
+              "position": 80,
+              "marker": "+39 %",
               "foot": [
                 {
                   "label": "Median",
-                  "value": "1.440,00"
+                  "value": "460,00"
                 },
                 {
                   "label": "Korrekturanfrage",
@@ -650,24 +725,24 @@
                   "ok": true
                 },
                 {
-                  "label": "Eingespart",
-                  "value": "400,00",
+                  "label": "Mögliche Einsparung",
+                  "value": "180,00",
                   "ok": true
                 }
               ]
             },
             {
               "kind": "approved",
-              "description": "Lackmaterial",
+              "description": "Wandanstrich",
               "status": "Im Rahmen",
-              "amount": "210,00",
-              "range": "Erwartet für dieses Gewerk in dieser Region: 190,00 bis 230,00",
+              "amount": "340,00",
+              "range": "Erwartet für dieses Gewerk in dieser Region: 310,00 bis 390,00",
               "position": 46,
               "marker": "-3 %",
               "foot": [
                 {
                   "label": "Median",
-                  "value": "216,00"
+                  "value": "350,00"
                 },
                 {
                   "label": "Abweichung",
@@ -675,7 +750,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
       "features": {
@@ -735,59 +812,75 @@
       "name": "AI Damage Assessment & Reporting",
       "tagline": "Von Fotos zu vollständigen Schadenberichten in Minuten.",
       "hero": {
-        "title": "AI Damage Assessment & Reporting: von Fotos zu vollständigen Schadenberichten in Minuten",
-        "summary": "Fotos, Videos und Belege werden automatisch ausgewertet, um Schäden zu erkennen, ihre Schwere zu bewerten und schon bei der Schadenmeldung detaillierte Schadenberichte zu erstellen. Dazu kommen regionale Reparaturkostenschätzungen und ein vollständiger Reparaturumfang mit den erforderlichen Gewerken, Arbeitsschritten und der Reparaturreihenfolge. Besichtigungen vor Ort werden seltener, weil Gutachter nur dort eingesetzt werden, wo menschliches Fachwissen gebraucht wird.",
+        "title": "AI Damage Assessment\n& Reporting",
+        "summary": "Fotos, Videos und Belege werden in Minuten automatisch ausgewertet, um Schäden zu erkennen, ihre Schwere zu bewerten und schon bei der Schadenmeldung detaillierte Schadenberichte zu erstellen. Dazu kommen regionale Reparaturkostenschätzungen und ein vollständiger Reparaturumfang mit den erforderlichen Gewerken, Arbeitsschritten und der Reparaturreihenfolge. Besichtigungen vor Ort werden seltener, weil Gutachter nur dort eingesetzt werden, wo menschliches Fachwissen gebraucht wird.",
         "scene": {
-          "alt": "Vier Fotos werden am ersten Tag zu einem bepreisten Schadenbericht und Reparaturumfang",
-          "photosLabel": "4 Fotos eingegangen",
+          "alt": "Drei Fotos und ein Video werden nacheinander gelesen: Jeder Befund wird in den Schadenbericht geschrieben, der Leistungsumfang wird kalkuliert, und der Sachbearbeiter prüft den Bericht",
+          "photosLabel": "3 Fotos und 1 Video eingegangen",
           "files": [
             {
               "name": "kitchen_01.jpg",
-              "meta": "2,4 MB, gelesen"
+              "size": "2,4 MB"
             },
             {
               "name": "kitchen_02.jpg",
-              "meta": "2,1 MB, gelesen"
+              "size": "2,1 MB"
             },
             {
               "name": "floor_03.jpg",
-              "meta": "1,8 MB, gelesen"
+              "size": "1,8 MB"
             },
             {
-              "name": "wall_04.jpg",
-              "meta": "2,6 MB, gelesen"
+              "name": "wall_04.mp4",
+              "size": "18,4 MB",
+              "kind": "video"
             }
           ],
           "title": "Schadenbericht",
           "subtitle": "Wasserschaden, Küche. Reparaturumfang",
+          "columns": {
+            "item": "Position",
+            "quantity": "Menge",
+            "amount": "Betrag"
+          },
           "lines": [
             {
               "item": "Bodenbelag, Laminat",
+              "finding": "Wassereintritt, aufgequollen",
               "quantity": "14 m²",
               "amount": "1.260"
             },
             {
               "item": "Sockelleisten",
+              "finding": "Aufgequollen, abgelöst",
               "quantity": "9 m",
               "amount": "210"
             },
             {
               "item": "Trocknungsgeräte",
+              "finding": "Stehendes Wasser",
               "quantity": "5 Tage",
               "amount": "640"
             },
             {
               "item": "Wand, Neuanstrich",
+              "finding": "Feuchter Fleck, 2 m²",
               "quantity": "12 m²",
               "amount": "340"
             }
           ],
           "estimateLabel": "Kostenvoranschlag",
-          "estimate": "2.450"
+          "estimate": "2.450",
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "Bericht prüfen"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
         }
       },
       "steps": {
-        "heading": "Vom ersten Foto\nzum vollständigen Bericht",
+        "heading": "Von der Schadenmeldung zum vollständigen Bericht",
         "items": [
           {
             "title": "Der Schaden kommt an",
@@ -804,6 +897,116 @@
           {
             "title": "Die Gewerke werden koordiniert",
             "text": "Konkrete Anfragen gehen an die Betriebe, die Sie auswählen. Die eingehenden Angebote werden mit dem Referenzpreis abgeglichen."
+          }
+        ]
+      },
+      "scope": {
+        "heading": "Der Reparaturumfang, Gewerk für Gewerk",
+        "scene": {
+          "alt": "Der Reparaturumfang als Ablaufplan: Zuerst läuft die Trocknung, dann folgen Maler, Bodenleger und Schreiner, jedes Gewerk beginnt, wenn das vorherige endet, mit dem Betrag je Gewerk und dem gesamten Kostenvoranschlag",
+          "title": "Reparaturumfang",
+          "dayLabel": "Arbeitstag",
+          "days": 11,
+          "trades": [
+            {
+              "name": "Trocknung",
+              "task": "Trocknungsgeräte, 5 Tage",
+              "start": 1,
+              "length": 5,
+              "amount": "640"
+            },
+            {
+              "name": "Maler",
+              "task": "Wand, Neuanstrich, 12 m²",
+              "start": 6,
+              "length": 2,
+              "amount": "340"
+            },
+            {
+              "name": "Bodenleger",
+              "task": "Bodenbelag, Laminat, 14 m²",
+              "start": 8,
+              "length": 3,
+              "amount": "1.260"
+            },
+            {
+              "name": "Schreiner",
+              "task": "Sockelleisten, 9 m",
+              "start": 11,
+              "length": 1,
+              "amount": "210"
+            }
+          ],
+          "durationLabel": "Dauer",
+          "duration": "11 Arbeitstage",
+          "totalLabel": "Kostenvoranschlag",
+          "total": "2.450",
+          "adjuster": {
+            "label": "Ihr Sachbearbeiter",
+            "action": "An Gewerke freigeben"
+          },
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
+      },
+      "routing": {
+        "heading": "Jeder Schadenfall an der richtigen Stelle",
+        "scene": {
+          "alt": "Ein Schadenfall wird nach den eigenen Regeln des Versicherers zugewiesen: an Sachbearbeiter 1, an Sachbearbeiter 2, wenn der erste ausgelastet ist, an einen Senior-Sachbearbeiter, wenn eine Beurteilung nötig ist, oder an einen Gutachter vor Ort, wenn eine Besichtigung erforderlich ist",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Ihre Zuweisungsregeln",
+          "items": [
+            {
+              "id": "desk",
+              "desk": "Sachbearbeiter 1",
+              "when": "Der Bericht ist anhand der Fotos vollständig."
+            },
+            {
+              "id": "next",
+              "desk": "Sachbearbeiter 2",
+              "when": "Der erste Sachbearbeiter ist ausgelastet."
+            },
+            {
+              "id": "senior",
+              "desk": "Senior-Sachbearbeiter",
+              "when": "Eine Beurteilung ist nötig oder die Angaben widersprechen sich."
+            },
+            {
+              "id": "site",
+              "desk": "Gutachter vor Ort",
+              "when": "Eine Besichtigung vor Ort ist erforderlich."
+            }
+          ],
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
+      },
+      "features": {
+        "heading": "Was das für Ihr Team bedeutet",
+        "items": [
+          {
+            "title": "Ein Kostenvoranschlag am ersten Tag",
+            "text": "Ihre Gutachter erhalten bei der ersten Schadenmeldung einen Kostenvoranschlag und einen Reparaturumfang."
+          },
+          {
+            "title": "Ortsbesuche dort, wo sie zählen",
+            "text": "Jeder Bericht hält fest, was noch vor Ort geprüft werden muss."
+          },
+          {
+            "title": "Nach Region kalkuliert",
+            "text": "Jede Position wird anhand dessen kalkuliert, was jedes Gewerk in dieser Region verlangt."
+          },
+          {
+            "title": "Die Reparaturreihenfolge festgelegt",
+            "text": "Jedes benötigte Gewerk, in der Reihenfolge, in der die Arbeit laufen muss."
+          },
+          {
+            "title": "Beginnt mit dem, was Sie haben",
+            "text": "Fotos, Dokumente oder ein Bericht Dritter, ein Kostenvoranschlag oder ein Gutachten."
+          },
+          {
+            "title": "Zuweisung nach Ihren Regeln",
+            "text": "Jeder Schadenfall geht an den Sachbearbeiter, den Ihre Geschäftsregeln vorsehen, und an einen Senior-Sachbearbeiter, wo eine Beurteilung nötig ist."
           }
         ]
       },
@@ -836,53 +1039,60 @@
       "tagline": "Ein KI-gestützter Experte für jedes Teammitglied.",
       "hero": {
         "title": "Otus, der Schadenspezialist von True Aim",
-        "summary": "Otus ist ein KI-gestützter Experte für jedes Teammitglied, in jeder Lösung von True Aim. Fragen Sie Otus alles zu einem Schaden, per Sprache oder Text, und die Antwort kommt aus dem Schaden, der Police und der Akte. Otus entwirft, erklärt und plant und hat keine Entscheidungsbefugnis: Ihr Team entscheidet."
-      },
-      "prompts": {
-        "label": "Otus: wählen Sie ein Szenario und sehen Sie die Antwort",
-        "youLabel": "Sie",
-        "otusLabel": "Otus",
-        "items": [
-          {
-            "id": "plan",
-            "tab": "Meinen Tag planen",
-            "prompt": "Otus, ich muss heute meinen Rückstand abarbeiten. Wo fange ich an?",
-            "answer": [
-              "Sie haben 14 offene Schäden. Sechs sind bereit zur Bestätigung: Die Empfehlung ist vollständig und nichts fehlt, insgesamt etwa 20 Minuten. Drei warten auf Reparaturbetriebe, Erinnerungen gingen um 8:30 Uhr hinaus. Zwei brauchen Dokumente vom Kunden, heute Morgen nachgefasst.",
-              "Bleiben drei für Ihr Urteil: 62850 (Hotelnächte über der Höchstgrenze), 64812 (strittige Ursache) und 64799 (zwei Kostenvoranschläge weit auseinander). Beginnen Sie mit diesen drei, solange Sie frisch sind, und bestätigen Sie dann die sechs."
-            ],
-            "actions": [
-              "62850 öffnen",
-              "Die sechs anzeigen"
-            ]
-          },
-          {
-            "id": "handover",
-            "tab": "Einen Schaden übergeben",
-            "prompt": "Entwirf eine Übergabe-E-Mail für Schaden 5964 an meinen Kollegen in der Sachsparte.",
-            "answer": [
-              "Entwurf fertig. Betreff: Übergabe, Schaden 5964, Kfz-Garantie, J. Odermatt. Was bisher geschah: gemeldet am 3. Oktober, fünf Dokumente gelesen, Turbolader und Arbeitskosten anerkannt, Öl und Filter nach Klausel 2.4 ausgeschlossen, Ersatzfahrzeug an der Fünf-Tage-Grenze zurückgestellt.",
-              "Was offen ist: Die überarbeitete Rechnung der Werkstatt ist am Freitag fällig. Nächster Schritt: die Tage des Ersatzfahrzeugs bestätigen, sobald sie da ist. Die vollständige Akte ist verlinkt."
-            ],
-            "actions": [
-              "Aus Gmail senden",
-              "Kopieren"
-            ]
-          },
-          {
-            "id": "explain",
-            "tab": "Eine Entscheidung erklären",
-            "prompt": "Warum wurde Position 4 bei Schaden 62850 ausgeschlossen? Der Kunde fragt nach.",
-            "answer": [
-              "Position 4 ist der Ersatz des Geschirrspülers, 1.126,30. Die Police deckt den Schaden, den das Wasser verursacht hat, nicht das Gerät, das ihn verursacht hat: Klausel 4.2, ausgeschlossene Ursachen. Die Rechnung und der Bericht des Installateurs nennen beide den Geschirrspüler als Quelle des Lecks.",
-              "Hier ist eine Antwort an den Kunden in verständlicher Sprache, mit Zitat der Klausel. Nichts wird gesendet, bevor Sie es senden."
-            ],
-            "actions": [
-              "Entwurf öffnen",
-              "Klausel 4.2 anzeigen"
-            ]
-          }
-        ]
+        "summary": "Otus ist ein KI-gestützter Experte für jedes Teammitglied, in jeder Lösung von True Aim. Fragen Sie Otus alles zu einem Schaden, per Sprache oder Text, und die Belege kommen aus dem Schaden, der Police und der Akte, jeweils mit Link. Otus entwirft, erklärt und plant und hat keine Entscheidungsbefugnis: Ihr Team entscheidet.",
+        "scene": {
+          "alt": "Otus beantwortet nacheinander drei Fragen eines Sachbearbeiters: womit der Tag beginnt, eine Übergabe-E-Mail zu einem Schaden und warum eine Position ausgeschlossen wurde. Jede Antwort wird Zeile für Zeile geschrieben, mit den Aktionen, die Otus anbietet. Otus hat keine Entscheidungsbefugnis.",
+          "otusLabel": "Otus",
+          "placeholder": "Fragen Sie Otus alles zu einem Schaden",
+          "items": [
+            {
+              "id": "plan",
+              "prompt": "Otus, ich muss heute meinen Rückstand abarbeiten. Wo fange ich an?",
+              "lines": [
+                "Sie haben 14 offene Schäden.",
+                "Sechs sind bereit zur Bestätigung, insgesamt etwa 20 Minuten.",
+                "Fünf warten auf Reparaturbetriebe oder Kundenunterlagen. Erinnerungen sind verschickt.",
+                "Drei brauchen Ihr Urteil: 62850, 64812 und 64799. Beginnen Sie dort."
+              ],
+              "actions": [
+                "62850 öffnen",
+                "Die sechs anzeigen"
+              ]
+            },
+            {
+              "id": "handover",
+              "prompt": "Entwirf eine Übergabe-E-Mail für Schaden 5964 an meinen Kollegen in der Sachsparte.",
+              "lines": [
+                "Entwurf fertig: Übergabe von Schaden 5964, Kfz-Garantie.",
+                "Genehmigt: Turbolader und Arbeitszeit.",
+                "Ausgeschlossen nach Klausel 2.4: Öl und Filter.",
+                "Offen: die korrigierte Rechnung der Werkstatt. Die vollständige Akte ist verlinkt."
+              ],
+              "actions": [
+                "E-Mail senden",
+                "Kopieren"
+              ]
+            },
+            {
+              "id": "explain",
+              "prompt": "Warum wurde Position 4 bei Schaden 62850 ausgeschlossen? Der Kunde fragt nach.",
+              "lines": [
+                "Position 4 ist der Ersatz des Geschirrspülers, 1.126,30.",
+                "Klausel 4.2 schließt das Gerät aus, das das Leck verursacht hat.",
+                "Der Bericht des Installateurs nennt den Geschirrspüler als Ursache.",
+                "Eine Antwort an den Kunden ist entworfen. Nichts wird gesendet, bevor Sie es senden."
+              ],
+              "actions": [
+                "Entwurf öffnen",
+                "Klausel 4.2 anzeigen",
+                "Bericht anzeigen",
+                "Schaden 62850 anzeigen"
+              ]
+            }
+          ],
+          "pause": "Animation anhalten",
+          "play": "Animation abspielen"
+        }
       },
       "keys": {
         "heading": "Ein Kollege für alle",

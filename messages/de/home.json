@@ -4,94 +4,42 @@
       "title": "Schnellere Schadenregulierung, klügere Entscheidungen, geringere Kosten",
       "summary": "Jeder Schaden anhand der Police geprüft, jede Rechnung mit Referenzpreisen abgeglichen, jeder Schadenbericht vorbereitet.\n\nPräzise, erklärbare Ergebnisse in Minuten.",
       "ctaDemo": "Demo buchen",
-      "ctaHow": "So funktioniert es",
-      "scene": {
-        "alt": "Ein Schaden, wie der Sachbearbeiter ihn sieht: die Positionen nach Ergebnis gruppiert, jede mit ihrem gedeckten Betrag, und die Auszahlung",
-        "title": "Wasserschaden",
-        "reference": "Schaden 62850",
-        "columns": {
-          "description": "Beschreibung",
-          "quantity": "Menge",
-          "claimed": "Gefordert",
-          "covered": "Gedeckt"
-        },
-        "groups": [
-          {
-            "kind": "approved",
-            "label": "Gedeckt",
-            "total": "4.086,33",
-            "lines": [
-              {
-                "description": "Boden ersetzen",
-                "quantity": "18 × m²",
-                "claimed": "2.860,00",
-                "covered": "2.860,00"
-              },
-              {
-                "description": "Trocknung",
-                "quantity": "3 × Tag",
-                "claimed": "540,00",
-                "covered": "540,00"
-              },
-              {
-                "description": "Verputzen und Streichen",
-                "quantity": "2 × Wand",
-                "claimed": "686,33",
-                "covered": "686,33"
-              }
-            ]
-          },
-          {
-            "kind": "denied",
-            "label": "Ausgeschlossen",
-            "total": "0,00",
-            "lines": [
-              {
-                "description": "Geschirrspüler, Ersatz",
-                "quantity": "1 × Stück",
-                "claimed": "1.126,30",
-                "covered": "0,00"
-              }
-            ]
-          },
-          {
-            "kind": "referred",
-            "label": "Zur Prüfung zurückgestellt",
-            "total": "321,10",
-            "lines": [
-              {
-                "description": "Hotel",
-                "quantity": "4 × Nacht",
-                "claimed": "642,18",
-                "covered": "321,10"
-              }
-            ]
-          }
-        ],
-        "deductibleLabel": "Selbstbeteiligung",
-        "deductible": "150,00",
-        "payoutLabel": "Auszahlung",
-        "payout": "3.936,33"
+      "video": {
+        "alt": "Zweiminütiger Film der True Aim Plattform bei der Bearbeitung eines Schadenfalls"
       }
     },
     "benefits": {
       "heading": "Was True Aim liefert",
       "items": {
+        "dataExtraction": {
+          "title": "Ihre Schadendaten, bereit für KI",
+          "text": "True Aim liest es, extrahiert es, stellt es in seinen Zusammenhang und baut daraus eine versicherungsspezifische Ontologie, bereit für agentische Anwendungsfälle.",
+          "link": "Data Extraction"
+        },
         "claimsDecisioning": {
           "title": "Schäden in Minuten statt Wochen reguliert",
-          "text": "Jede Position wird anhand der Versicherungsbedingungen geprüft, der Betrag berechnet und die Begründung festgehalten, bereit zur Bestätigung durch Ihren Sachbearbeiter.",
+          "text": "Jede Position wird anhand der Versicherungsbedingungen geprüft, der Betrag wird berechnet und die Begründung geliefert, bereit zur Prüfung durch Ihren Sachbearbeiter.",
           "link": "Automated Coverage Check"
         },
         "invoiceBenchmarking": {
           "title": "Nie wieder zu viel für eine Rechnung zahlen",
-          "text": "Jede Rechnung, jedes Angebot und jeder Kostenvoranschlag wird Position für Position mit Referenzpreisen abgeglichen, mit einer vorformulierten Aufforderung zur Neuausstellung für jede zu hohe Position.",
+          "text": "Jede Rechnung, jedes Angebot und jeder Kostenvoranschlag wird Position für Position mit Referenzpreisen abgeglichen, mit einer automatisch vorformulierten Aufforderung zur Neuausstellung für jede überteuerte Position.",
           "link": "Invoice Benchmarking"
         },
         "damageReporting": {
           "title": "Vollständige Schadenberichte, für Sie vorbereitet",
           "text": "Aus Fotos und Dokumenten entstehen schon bei der Schadenmeldung ein Kostenvoranschlag und der vollständige Reparaturumfang, bevor jemand vor Ort war.",
           "link": "AI Damage Assessment & Reporting"
+        },
+        "otus": {
+          "title": "Ein KI-gestützter Experte für jedes Teammitglied",
+          "text": "Fragen Sie Otus alles zu einem Schaden, per Sprache oder Text, und die Belege kommen aus dem Schaden, der Police und der Akte, jeweils mit Link.",
+          "link": "Otus"
         }
+      },
+      "controls": {
+        "previous": "Zurück",
+        "next": "Weiter"
       }
     },
     "logos": {
@@ -100,7 +48,28 @@
       "coreGroup": "core Group",
       "zhaw": "ZHAW Zürcher Hochschule für Angewandte Wissenschaften",
       "swissInsurtechHub": "Swiss InsurTech Hub",
-      "nortonRoseFulbright": "Norton Rose Fulbright"
+      "nortonRoseFulbright": "Norton Rose Fulbright",
+      "fif": "FIF Portugal"
+    },
+    "vision": {
+      "heading": "Unsere Vision",
+      "paragraphs": [
+        "Versicherung beruht auf Vertrauen. Vertrauen darauf, dass Schäden fair bearbeitet werden, Entscheidungen einheitlich sind und Ergebnisse erklärt und begründet werden können. Während KI die Branche verändert, müssen diese Grundsätze unverändert gelten.",
+        "Bei True Aim verbinden wir menschliches Fachwissen mit der Geschwindigkeit und Präzision von KI, damit sich Fachleute in der Versicherung dort einbringen können, wo ihr Urteil am meisten zählt.",
+        "Wir sind überzeugt: Sinnvolle KI beginnt mit Verständnis. Indem wir verstreute Informationen in vernetztes, kontextbezogenes und KI-fähiges Wissen verwandeln, schaffen wir die Grundlage für bessere Entscheidungen.",
+        "Effizienz allein reicht jedoch nicht. Entscheidungen müssen auf Belegen beruhen, klaren Regeln folgen und vollständig nachvollziehbar sein. Das nennen wir <b>skalierbares Vertrauen</b>: genaue, erklärbare und belastbare Ergebnisse bei jedem Volumen.",
+        "Wir arbeiten an einem neuen Standard dafür, wie Versicherungsentscheidungen getroffen werden. Einem Standard, bei dem Technologie menschliches Fachwissen stärkt, Informationen zu verwertbarem Wissen werden, Verantwortlichkeit in jeden Prozess eingebaut ist und Versicherer KI mit Zuversicht einsetzen können.",
+        "Unser Anspruch ist einfach: bessere Entscheidungen für alle möglich zu machen, in großem Maßstab, ohne das Vertrauen zu gefährden, auf dem Versicherung beruht."
+      ],
+      "reuben": {
+        "role": "Mitgründer und CEO",
+        "alt": "Reuben John, Mitgründer und CEO von True Aim"
+      },
+      "frederic": {
+        "role": "Mitgründer und CTO",
+        "alt": "Frédéric Brunner, Mitgründer und CTO von True Aim"
+      },
+      "link": "Unser Team kennenlernen"
     },
     "compliance": {
       "heading": "Prüfbar von Grund auf",
@@ -112,7 +81,7 @@
       "badgeIso": "ISO/IEC 27001:2022",
       "badgeSoc": "SOC 2 Type II",
       "badgeIsoStatus": "Zertifiziert",
-      "badgeSocStatus": "Bericht unter NDA"
+      "badgeSocStatus": "Geprüft"
     },
     "related": {
       "heading": "Unsere Lösungen entdecken",

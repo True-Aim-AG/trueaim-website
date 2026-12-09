@@ -7,7 +7,6 @@ import {
   type FaqItem,
 } from "@/components/content/schema";
 import { ORGANIZATION_ID, organization } from "@/data/organization";
-import { products } from "@/data/products";
 import { DEFAULT_OG_IMAGE } from "@/lib/og-image";
 import { SITE_URL, localeUrl } from "@/lib/site-url";
 import { childPages, findPageEntry, pageEntry, pageKey, siteText } from "./pages";
@@ -16,19 +15,17 @@ import { childPages, findPageEntry, pageEntry, pageKey, siteText } from "./pages
  * Page types and the schema.org types they emit (Firon's table, plus Kai's
  * mapping of 15 Oct 2026 for the page types the table does not cover):
  * home WebSite + Organization + WebPage; about AboutPage + Organization;
- * platform WebPage + ItemList of the products; product WebPage +
+ * product WebPage +
  * SoftwareApplication; contact ContactPage; news NewsArticle; blogPost
  * BlogPosting; caseStudy Article; collection CollectionPage + ItemList of the
- * pages below it; partner WebPage about the partner; technology, trust and
+ * pages below it; partner WebPage about the partner; trust and
  * page WebPage; person ProfilePage with the Person as mainEntity. Every page below home adds a BreadcrumbList, and FAQPage when
  * it renders an FAQ. No rating, review or price markup anywhere.
  */
 export type PageTemplate =
   | "home"
   | "about"
-  | "platform"
   | "product"
-  | "technology"
   | "trust"
   | "contact"
   | "news"
@@ -130,7 +127,9 @@ export function buildPageGraph(input: PageGraphInput) {
     description: page.description,
     inLanguage: locale,
     isPartOf: ref(WEBSITE_ID),
-    dateModified: page.updated,
+    // Google's ProfilePage spec wants dateModified as a date and time; the
+    // other page types accept the bare ISO date the page entry holds.
+    dateModified: template === "person" && /^\d{4}-\d{2}-\d{2}$/.test(String(page.updated)) ? `${page.updated}T00:00:00Z` : page.updated,
     ...(isHome ? {} : { breadcrumb: ref(ids.breadcrumb) }),
   };
   graph.push(webPage);
@@ -156,21 +155,6 @@ export function buildPageGraph(input: PageGraphInput) {
       break;
     case "contact":
       webPage.about = ref(ORGANIZATION_ID);
-      break;
-    case "platform":
-      webPage.mainEntity = ref(ids.list);
-      graph.push(
-        itemList(
-          ids.list,
-          undefined,
-          undefined,
-          products.map((product) => {
-            const productPath = `/platform/${product.slug}`;
-            const productUrl = localeUrl(locale, productPath);
-            return { name: pageEntry(locale, productPath).breadcrumb, url: productUrl, item: ref(`${productUrl}#software`) };
-          }),
-        ),
-      );
       break;
     case "product":
       webPage.mainEntity = ref(ids.software);

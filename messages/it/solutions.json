@@ -3,33 +3,32 @@
     "common": {
       "ctaDemo": "Prenota una demo",
       "faqHeading": "Domande frequenti",
-      "helpHeading": "Scoprite le nostre soluzioni",
-      "help": {
-        "claimsDecisioning": {
-          "title": "Automated Coverage Check",
-          "text": "Una verifica automatica della copertura: ogni sinistro controllato rispetto alle condizioni di polizza, con il ragionamento visibile e l’indennizzo calcolato.",
-          "link": "Scopri Automated Coverage Check"
-        },
-        "invoiceBenchmarking": {
-          "title": "Invoice Benchmarking",
-          "text": "Ogni fattura e ogni preventivo misurati rispetto a quanto il lavoro dovrebbe costare in ciascuna regione.",
-          "link": "Scopri Invoice Benchmarking"
-        },
-        "damageReporting": {
-          "title": "AI Damage Assessment & Reporting",
-          "text": "Foto e documenti trasformati in un preventivo quantificato e in un ambito dei lavori completo.",
-          "link": "Scopri AI Damage Assessment & Reporting"
-        },
-        "otus": {
-          "title": "Otus",
-          "text": "Risposte per ogni membro dei team dei vostri clienti, all’interno dell’assistente IA che hanno già approvato.",
-          "link": "Scopri Otus"
-        }
-      },
       "cta": {
         "heading": "Vedete True Aim all’opera sui vostri sinistri",
         "lede": "Portate una serie recente di sinistri, fatture o rapporti danni, e vi mostreremo il risultato finale.",
         "button": "Prenota una demo"
+      },
+      "trust": {
+        "heading": "Sicurezza e integrazione",
+        "paragraphs": [
+          "True Aim lavora accanto ai sistemi che il vostro team sinistri già utilizza. Ogni azione, di una persona o dell’IA, viene registrata con l’ora e la fonte."
+        ],
+        "items": [
+          {
+            "title": "Sicurezza certificata",
+            "text": "Certificazione ISO/IEC 27001:2022 e verifica SOC 2 Type II."
+          },
+          {
+            "title": "Hosting in Svizzera",
+            "text": "Hosting e inferenza IA restano in Svizzera, nel SEE o nel Regno Unito."
+          },
+          {
+            "title": "I vostri sistemi restano",
+            "text": "I documenti arrivano da qualsiasi canale o direttamente dai vostri sistemi sinistri e documentali."
+          }
+        ],
+        "link": "Vai al Trust Center",
+        "imageAlt": "Uno scudo con il simbolo True Aim"
       }
     },
     "insurers": {
@@ -37,7 +36,7 @@
         "title": "Sinistri rami danni, liquidati più rapidamente",
         "summary": "True Aim è costruito per i vostri team sinistri. Ogni sinistro viene valutato rispetto alle condizioni di polizza, ogni fattura confrontata con i prezzi di riferimento e ogni rapporto danni preparato, ciascuno per l’importo corretto. I vostri liquidatori mantengono la decisione finale e recuperano le ore prima perse a leggere, reinserire dati e sollecitare.",
         "scene": {
-          "alt": "Un sinistro come lo vede il liquidatore: ogni voce raggruppata per esito con il suo importo coperto, e l’indennizzo",
+          "alt": "Un sinistro danno da acqua verificato voce per voce: ogni voce è collegata alla clausola di polizza su cui si basa, l’indennizzo viene calcolato e il liquidatore prende la decisione finale",
           "title": "Sinistro danno da acqua",
           "reference": "Sinistro 62850",
           "columns": {
@@ -50,13 +49,25 @@
             {
               "kind": "approved",
               "label": "Coperto",
-              "total": "2.860,00",
+              "total": "4.086,33",
               "lines": [
                 {
                   "description": "Sostituzione pavimento",
                   "quantity": "18 × m²",
                   "claimed": "2.860,00",
                   "covered": "2.860,00"
+                },
+                {
+                  "description": "Asciugatura",
+                  "quantity": "3 × giorno",
+                  "claimed": "540,00",
+                  "covered": "540,00"
+                },
+                {
+                  "description": "Intonaco e pittura",
+                  "quantity": "2 × parete",
+                  "claimed": "686,33",
+                  "covered": "686,33"
                 }
               ]
             },
@@ -90,37 +101,161 @@
           "deductibleLabel": "Franchigia",
           "deductible": "150,00",
           "payoutLabel": "Indennizzo",
-          "payout": "2.710,00"
+          "payout": "3.936,33",
+          "policyLabel": "Polizza",
+          "clauseWord": "Clausola",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "I danni improvvisi da acqua all’edificio sono coperti."
+            },
+            {
+              "ref": "4.2",
+              "text": "Gli elettrodomestici sono esclusi."
+            },
+            {
+              "ref": "5.4",
+              "text": "Le spese d’albergo sono limitate alla metà, in attesa di esame."
+            }
+          ],
+          "adjuster": {
+            "label": "Il vostro liquidatore",
+            "action": "Approva l’indennizzo"
+          },
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
       },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
+      "gains": {
+        "heading": "Ogni sinistro gestito\nalla velocità delle prove",
+        "paragraphs": [
+          "Siamo convinti che i professionisti dei sinistri debbano dedicare la giornata al giudizio, non alle pratiche. True Aim legge il fascicolo, applica le vostre condizioni di polizza e prepara l’esito, perché ogni assicurato riceva una risposta rapida, equa e pienamente motivata."
+        ],
         "items": [
           {
-            "title": "Tempo restituito ai liquidatori",
-            "text": "Leggere, reinserire dati e sollecitare non riempiono più la loro giornata."
+            "title": "Liquidazione in minuti, non in settimane",
+            "text": "Una raccomandazione di copertura, con il calcolo completo, è in genere pronta entro due minuti dall’arrivo dei documenti."
           },
           {
-            "title": "Decisioni coerenti",
-            "text": "Gli stessi fatti portano alla stessa risposta, chiunque esamini il sinistro."
+            "title": "Decisioni che reggono a ogni verifica",
+            "text": "Ogni importo è calcolato dalle vostre condizioni e cita la sua clausola. Gli stessi fatti portano alla stessa risposta, pronta per audit, reclamo o autorità di vigilanza."
           },
           {
-            "title": "Costi che potete spiegare",
-            "text": "Ogni importo porta la sua motivazione, pronta per l’audit."
+            "title": "Un costo dei sinistri sotto controllo",
+            "text": "Ogni fattura e ogni preventivo vengono confrontati con prezzi di riferimento. Pagate ciò che la riparazione deve costare."
           },
           {
-            "title": "Stime di riserva più tempestive",
-            "text": "Una stima del danno e un importo di riserva già alla denuncia di sinistro."
-          },
-          {
-            "title": "Meno chiamate per avere notizie",
-            "text": "I clienti vedono l’avanzamento del loro sinistro e hanno meno motivi per chiamare."
-          },
-          {
-            "title": "Ogni fattura controllata",
-            "text": "Ogni fattura e ogni preventivo vengono confrontati con i vostri prezzi di riferimento."
+            "title": "Liquidatori liberi per il lavoro che conta",
+            "text": "Lettura, reinserimento dei dati e solleciti sono già fatti. La competenza va ai sinistri complessi e agli assicurati."
           }
         ]
+      },
+      "solutions": {
+        "heading": "Una soluzione per ogni fase del sinistro",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "Dal primo documento. Ogni file del sinistro diventa un dato strutturato e ricercabile, con ogni valore collegato alla sua fonte.",
+            "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Alla decisione di copertura. Ogni voce viene verificata rispetto alle vostre condizioni di polizza. Clausola, motivazione e importo sono pronti per il vostro liquidatore.",
+            "link": "Scopri Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Prima del pagamento. Ogni voce di fattura viene confrontata con prezzi di riferimento per categoria di lavori e regione. I sovrapprezzi emergono subito.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Alla stima del danno. Foto e documenti diventano un preventivo quantificato e un ambito dei lavori, pronti per la verifica.",
+            "link": "Scopri AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "Accanto a ogni liquidatore. Otus riassume il fascicolo, prepara la corrispondenza e aiuta a pianificare il carico di lavoro. Le decisioni restano al vostro team.",
+            "link": "Scopri Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un sinistro, dalla denuncia alla liquidazione",
+        "scene": {
+          "alt": "Il fascicolo sinistro: ogni azione in ordine con il suo attore e il suo hash, e una vista forense raggruppata per attore",
+          "title": "Fascicolo del sinistro 62850",
+          "subtitle": "Ogni azione, in ordine",
+          "tabs": {
+            "timeline": "Cronologia",
+            "forensic": "Vista forense"
+          },
+          "phases": [
+            "Ricevuto",
+            "Letto",
+            "Verificato",
+            "Calcolato",
+            "Deciso",
+            "Liquidato"
+          ],
+          "rows": [
+            {
+              "time": "09:14:02",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Quattro documenti letti e classificati",
+              "hash": "a7f3"
+            },
+            {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Controllo di integrità delle prove superato",
+              "hash": "4c19"
+            },
+            {
+              "time": "09:14:31",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Ogni voce verificata rispetto alle condizioni",
+              "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Indennizzo calcolato: 3.936,33",
+              "hash": "3f6a"
+            },
+            {
+              "time": "09:21:40",
+              "actor": "human",
+              "who": "Liquidatore",
+              "text": "Raccomandazione esaminata, indennizzo approvato",
+              "hash": "e5d1"
+            },
+            {
+              "time": "09:21:41",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Esame registrato",
+              "hash": "c90d"
+            }
+          ],
+          "groups": {
+            "agent": "Agenti",
+            "engine": "Motore di regole",
+            "human": "Liquidatore"
+          },
+          "actions": {
+            "one": "azione",
+            "many": "azioni"
+          },
+          "verified": "6 azioni, ciascuna con autore e orario",
+          "exportLabel": "Esporta PDF",
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
       },
       "faq": [
         {
@@ -132,12 +267,12 @@
           "answer": "I vostri liquidatori. True Aim prepara una raccomandazione con il ragionamento completo, e una persona la conferma. L’automazione completa opera solo dove voi e la vostra autorità di vigilanza lo permettete."
         },
         {
-          "question": "Dobbiamo sostituire il nostro sistema sinistri?",
-          "answer": "No. True Aim si colloca sopra il sistema sinistri o ERP che già utilizzate, ne legge ogni sinistro e riporta i risultati nel sistema."
+          "question": "I nostri liquidatori possono modificare una raccomandazione?",
+          "answer": "Sì. Un liquidatore può spostare una voce da coperta a non coperta, aggiungere una voce o concedere un gesto di cortesia. Ogni modifica richiede un motivo e i totali si aggiornano subito."
         },
         {
-          "question": "Come viene fatturato True Aim?",
-          "answer": "Per risultato, non per utente. Pagate ogni sinistro liquidato, ogni fattura confrontata con i prezzi di riferimento o ogni rapporto danni completato, così i costi crescono solo con il valore che ricevete."
+          "question": "Possiamo definire regole e soglie nostre?",
+          "answer": "Sì. Le verifiche si basano sulle vostre condizioni di polizza e sulle vostre regole aziendali. Il vostro team fissa le soglie, per esempio di quanto un prezzo deve superare il prezzo di riferimento prima di essere segnalato."
         }
       ]
     },
@@ -145,6 +280,100 @@
       "hero": {
         "title": "Sinistri acquisiti e gestiti fin dalla prima chiamata",
         "summary": "Il broker è spesso la prima chiamata dopo un danno. Con True Aim, i sinistri rami danni vengono acquisiti al primo contatto, verificati rispetto alla polizza e portati avanti senza interruzioni, con il vostro cliente informato a ogni passaggio e la decisione dell’assicuratore spiegata per intero, voce per voce.",
+        "scene": {
+          "alt": "Otus risponde a turno a due domande di un broker: a che punto è il sinistro di un cliente e perché una voce è stata esclusa. Otus non ha poteri decisionali.",
+          "otusLabel": "Otus",
+          "placeholder": "Chiedete a Otus qualsiasi cosa su un sinistro",
+          "items": [
+            {
+              "id": "status",
+              "prompt": "A che punto è il sinistro Meier? Il mio cliente me lo chiede.",
+              "lines": [
+                "Il sinistro 62850 è stato denunciato lunedì tramite il portale clienti.",
+                "Tutti e quattro i documenti sono letti. Non manca nulla.",
+                "Il liquidatore dell’assicuratore esamina oggi la raccomandazione.",
+                "Un aggiornamento per il vostro cliente è pronto in bozza. Nulla parte finché non inviate."
+              ],
+              "actions": [
+                "Apri la bozza",
+                "Mostra il fascicolo"
+              ]
+            },
+            {
+              "id": "explain",
+              "prompt": "Perché la voce 4 è stata esclusa? Devo spiegarlo al mio cliente.",
+              "lines": [
+                "La voce 4 è stata esclusa in base alla clausola 4.2 della polizza.",
+                "La clausola esclude l’apparecchio che ha causato il danno.",
+                "Il rapporto del riparatore lo indica come origine.",
+                "Una spiegazione chiara per il vostro cliente è pronta."
+              ],
+              "actions": [
+                "Apri la spiegazione",
+                "Mostra la clausola 4.2"
+              ]
+            }
+          ],
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
+      },
+      "gains": {
+        "heading": "Dalla prima chiamata\na una risposta chiara\nper il vostro cliente",
+        "paragraphs": [
+          "Siamo convinti che il valore di un broker stia nella consulenza e nella relazione, non nell’amministrazione di un sinistro. True Aim registra il sinistro al primo contatto, lo verifica rispetto alla polizza e tiene informate tutte le parti, così potete spiegare ogni esito al vostro cliente con sicurezza."
+        ],
+        "items": [
+          {
+            "title": "La denuncia registrata una sola volta",
+            "text": "Il sinistro viene registrato al primo contatto, per telefono, e-mail o messaggio, e i documenti vengono letti all’arrivo. Nulla viene inserito due volte."
+          },
+          {
+            "title": "Lo stato della pratica in ogni momento",
+            "text": "Cliente, assicuratore e riparatore lavorano sullo stesso fascicolo. Sapete sempre a che punto è il sinistro."
+          },
+          {
+            "title": "Esiti che potete spiegare",
+            "text": "Ogni voce mostra la clausola su cui si fonda. Così spiegate al vostro cliente la decisione dell’assicuratore con sicurezza."
+          },
+          {
+            "title": "Livelli di servizio a registro",
+            "text": "I livelli di servizio e gli obblighi di delega sono seguiti passo dopo passo, pronti per ogni verifica."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "Una soluzione per ogni fase del sinistro del vostro cliente",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "Alla denuncia. I documenti del vostro cliente vengono letti all’arrivo e riuniti in un unico fascicolo.",
+            "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Prima di parlare con il vostro cliente. Ogni voce viene verificata rispetto alle condizioni di polizza, con la clausola in evidenza. L’esito è chiaro.",
+            "link": "Scopri Automated Coverage Check"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Dalle foto del vostro cliente. Un preventivo quantificato e un ambito dei lavori, pronti da condividere con l’assicuratore.",
+            "link": "Scopri AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "All’arrivo della fattura. Ogni voce viene confrontata con prezzi di riferimento, perché il sinistro del vostro cliente sia liquidato a costi equi.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "Otus",
+            "text": "Al vostro fianco. Chiedete in parole semplici lo stato del sinistro di un cliente, un riepilogo o una bozza di aggiornamento.",
+            "link": "Scopri Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un unico fascicolo per il vostro cliente,\nl’assicuratore e il riparatore",
         "scene": {
           "alt": "I sinistri arrivano da quattro canali, confluiscono in un unico fascicolo, e ogni parte viene aggiornata da lì",
           "channelsLabel": "Arriva da qualsiasi canale",
@@ -167,7 +396,7 @@
               },
               {
                 "label": "Evento",
-                "value": "Danno da acqua, cucina"
+                "value": "Danno materiale"
               },
               {
                 "label": "Documenti",
@@ -194,25 +423,10 @@
               "name": "Liquidatore",
               "text": "Assegnato, documenti già letti"
             }
-          ]
+          ],
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
-      },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
-        "items": [
-          {
-            "title": "Tempo amministrativo eliminato",
-            "text": "I sinistri vengono acquisiti, letti e registrati appena arrivano, così il vostro team non reinserisce più i dati né sollecita i documenti."
-          },
-          {
-            "title": "Decisioni coerenti",
-            "text": "Gli stessi fatti portano alla stessa risposta, chiunque esamini il sinistro."
-          },
-          {
-            "title": "Un unico fascicolo per tutte le parti",
-            "text": "Il vostro cliente, l’assicuratore e il riparatore lavorano tutti sullo stesso fascicolo sinistro, così tutti vedono lo stesso stato."
-          }
-        ]
       },
       "faq": [
         {
@@ -278,22 +492,91 @@
           "showingLabel": "3 visualizzati"
         }
       },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
+      "gains": {
+        "heading": "Ogni mandato gestito\ncon la stessa precisione",
+        "paragraphs": [
+          "Siamo convinti che un gestore di sinistri per conto terzi conquisti la fiducia con la precisione su larga scala. True Aim applica a ogni sinistro le condizioni, i limiti e il mandato del relativo assicuratore e conserva il registro completo. Il vostro team gestisce più volume e risponde con facilità a ogni audit di un cliente."
+        ],
         "items": [
           {
-            "title": "Più sinistri per liquidatore",
-            "text": "Lettura, verifica e calcolo sono fatti prima che il sinistro venga aperto."
+            "title": "Più volume con lo stesso team",
+            "text": "Lettura, verifiche e calcoli sono completati prima che un liquidatore apra il sinistro."
           },
           {
-            "title": "Ogni mandato applicato alla lettera",
-            "text": "Ogni sinistro viene deciso entro le condizioni, i limiti e il mandato dell’assicuratore interessato."
+            "title": "Ogni mandato applicato con esattezza",
+            "text": "Ogni sinistro viene gestito entro le condizioni, i limiti e l’autonomia liquidativa del relativo assicuratore."
           },
           {
-            "title": "Risposte agli audit dal fascicolo",
-            "text": "La domanda di audit di un cliente richiede minuti, non un progetto."
+            "title": "Livelli di servizio rispettati e documentati",
+            "text": "Le scadenze sono seguite in tempo reale per tutti i clienti. Nulla sfugge e ogni passaggio resta a registro."
+          },
+          {
+            "title": "Audit dei clienti risolti in pochi minuti",
+            "text": "Ogni decisione conserva la sua clausola, le sue prove e il suo autore, e la revisione del sinistro si esporta in PDF."
           }
         ]
+      },
+      "solutions": {
+        "heading": "Una soluzione per ogni mandato che gestite",
+        "items": [
+          {
+            "title": "Data Extraction",
+            "text": "All’ingresso. Ogni documento diventa un dato strutturato, a qualunque assicuratore appartenga il sinistro.",
+            "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "Automated Coverage Check",
+            "text": "Per mandato. Ogni sinistro viene verificato rispetto alle condizioni e ai limiti dell’assicuratore a cui appartiene.",
+            "link": "Scopri Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Prima del pagamento. Ogni voce di fattura viene confrontata con prezzi di riferimento, a tutela del costo dei sinistri di ogni cliente.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Alla stima del danno. Le foto diventano un preventivo quantificato, e meno sinistri attendono un sopralluogo.",
+            "link": "Scopri AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "Per ogni liquidatore. Un riepilogo di ogni fascicolo e un piano per il carico di lavoro della giornata, per tutti i vostri clienti.",
+            "link": "Scopri Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Ogni sinistro assegnato entro il suo mandato",
+        "scene": {
+          "alt": "Un sinistro viene assegnato secondo il mandato di ciascun assicuratore: al liquidatore dell’assicuratore A, al liquidatore dell’assicuratore B, a un liquidatore senior oltre l’autonomia liquidativa, oppure di ritorno all’assicuratore quando il mandato gli riserva la decisione",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Regole di instradamento",
+          "items": [
+            {
+              "id": "desk",
+              "desk": "Liquidatore A",
+              "when": "Il sinistro rientra nel mandato dell’assicuratore A."
+            },
+            {
+              "id": "next",
+              "desk": "Liquidatore B",
+              "when": "Il sinistro rientra nel mandato dell’assicuratore B."
+            },
+            {
+              "id": "senior",
+              "desk": "Liquidatore senior",
+              "when": "L’importo supera l’autonomia liquidativa."
+            },
+            {
+              "id": "site",
+              "desk": "Ritorno all’assicuratore",
+              "when": "Il mandato riserva questa decisione all’assicuratore."
+            }
+          ],
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
       },
       "faq": [
         {
@@ -370,25 +653,178 @@
             }
           ],
           "payoutLabel": "Indennizzo",
-          "payout": "2.305,00"
+          "payout": "2.305,00",
+          "policyLabel": "Polizza",
+          "clauseWord": "Clausola",
+          "clauses": [
+            {
+              "ref": "2.1",
+              "text": "I componenti elencati sono coperti, ricambi e manodopera."
+            },
+            {
+              "ref": "2.4",
+              "text": "I materiali di consumo come olio e filtri sono esclusi."
+            },
+            {
+              "ref": "6.2",
+              "text": "Un veicolo sostitutivo è coperto per cinque giorni, in attesa di esame."
+            }
+          ],
+          "adjuster": {
+            "label": "Il vostro liquidatore",
+            "action": "Approva l’indennizzo"
+          },
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
       },
-      "benefits": {
-        "heading": "Cosa significa per il vostro team",
+      "gains": {
+        "heading": "Ogni fattura liquidata\nsecondo le condizioni,\nvoce per voce",
+        "paragraphs": [
+          "Siamo convinti che un sinistro in garanzia vada liquidato sui fatti, in modo rapido ed equo per il cliente e per l’officina. True Aim legge ogni fattura fino alla singola voce, la verifica rispetto alle vostre condizioni e ai prezzi di riferimento e prepara l’esito che il vostro liquidatore conferma."
+        ],
         "items": [
           {
-            "title": "Voce per voce, in due minuti",
-            "text": "Ricambi, manodopera e spese, ciascuno verificato rispetto alle condizioni."
+            "title": "Una risposta per l’officina in pochi minuti",
+            "text": "Ricambi, manodopera e spese vengono letti dal preventivo e verificati rispetto alle condizioni, in genere entro due minuti."
           },
           {
-            "title": "La riparazione giusta",
-            "text": "La riparazione proposta viene verificata rispetto al danno, non solo rispetto alla copertura."
+            "title": "Le condizioni applicate ogni volta allo stesso modo",
+            "text": "Componenti coperti, esclusioni e materiali di consumo seguono regole fisse, ciascuna con la sua clausola."
           },
           {
-            "title": "L’officina resta informata",
-            "text": "Le voci rifiutate vengono barrate e una richiesta di riemissione viene redatta."
+            "title": "Prezzi equi per ricambi e manodopera",
+            "text": "Ogni voce viene confrontata con prezzi di riferimento, e le voci sopra l’intervallo vengono individuate."
+          },
+          {
+            "title": "Risposte chiare per officina e cliente",
+            "text": "Le voci non coperte vengono barrate sul preventivo e viene preparata una richiesta di riemissione."
           }
         ]
+      },
+      "solutions": {
+        "heading": "Una soluzione per ogni voce della fattura",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "Rispetto alle vostre condizioni di garanzia. Ogni voce di ricambi, manodopera e spese viene verificata, con clausola e importo.",
+            "link": "Scopri Automated Coverage Check"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Rispetto al mercato. Ricambi e manodopera vengono confrontati con prezzi di riferimento per regione.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "Data Extraction",
+            "text": "Dai documenti dell’officina. Preventivi, fatture e libretto di manutenzione diventano dati strutturati, voce per voce.",
+            "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "Da foto e documenti. Un preventivo quantificato e un ambito dei lavori da confrontare con il preventivo dell’officina.",
+            "link": "Scopri AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "Per i vostri liquidatori. Chiedete perché una voce è stata esclusa, o una bozza di risposta all’officina.",
+            "link": "Scopri Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Ogni voce di fattura confrontata con il mercato",
+        "scene": {
+          "alt": "Tre voci di fattura confrontate una dopo l’altra con i prezzi comparabili per la loro categoria e la loro regione: due rientrano nell’intervallo atteso, una lo supera e la richiesta di riemissione è redatta",
+          "label": "Fattura INV-2204",
+          "rangeLabel": "Intervallo atteso",
+          "axis": {
+            "low": "Più basso",
+            "high": "Più alto"
+          },
+          "bars": [
+            10,
+            18,
+            30,
+            48,
+            68,
+            86,
+            96,
+            86,
+            68,
+            48,
+            30,
+            18,
+            10
+          ],
+          "lines": [
+            {
+              "kind": "approved",
+              "description": "Turbocompressore, ricambio",
+              "status": "Nella norma",
+              "amount": "1.260,00",
+              "range": "Atteso per questa categoria in questa regione: da 1.150,00 a 1.340,00",
+              "position": 52,
+              "marker": "+1%",
+              "foot": [
+                {
+                  "label": "Mediana",
+                  "value": "1.245,00"
+                },
+                {
+                  "label": "Scostamento",
+                  "value": "Entro l’intervallo atteso"
+                }
+              ]
+            },
+            {
+              "kind": "denied",
+              "description": "Manodopera, 6,5 ore",
+              "status": "39% sopra il valore atteso",
+              "amount": "640,00",
+              "range": "Atteso per questa categoria in questa regione: da 420,00 a 500,00",
+              "position": 80,
+              "marker": "+39%",
+              "foot": [
+                {
+                  "label": "Mediana",
+                  "value": "460,00"
+                },
+                {
+                  "label": "Richiesta di riemissione",
+                  "value": "Redatta",
+                  "ok": true
+                },
+                {
+                  "label": "Risparmio possibile",
+                  "value": "180,00",
+                  "ok": true
+                }
+              ]
+            },
+            {
+              "kind": "approved",
+              "description": "Diagnosi",
+              "status": "Nella norma",
+              "amount": "340,00",
+              "range": "Atteso per questa categoria in questa regione: da 310,00 a 390,00",
+              "position": 46,
+              "marker": "-3%",
+              "foot": [
+                {
+                  "label": "Mediana",
+                  "value": "350,00"
+                },
+                {
+                  "label": "Scostamento",
+                  "value": "Entro l’intervallo atteso"
+                }
+              ]
+            }
+          ],
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
+        }
       },
       "story": {
         "heading": "Come funziona nella pratica",
@@ -429,9 +865,107 @@
         "title": "Aggiungete la verifica della copertura al workflow che i vostri clienti già usano",
         "summary": "Il workflow è vostro, e True Aim si occupa di ogni decisione. Lavoriamo insieme al vostro team per rendere più semplice la gestione dei sinistri all’interno della vostra piattaforma, con un registro di come è stata presa ogni decisione che potete trasmettere ai vostri clienti.",
         "scene": {
+          "alt": "La vostra piattaforma invia un sinistro a True Aim e riceve la raccomandazione, la clausola su cui si fonda, l’importo calcolato e il registro",
+          "platform": "La vostra piattaforma",
+          "sent": "Sinistro inviato",
+          "fields": [
+            {
+              "label": "Sinistro",
+              "value": "62850"
+            },
+            {
+              "label": "Regole",
+              "value": "Condizioni del cliente, versione 4"
+            },
+            {
+              "label": "Documenti",
+              "value": "4 allegati"
+            }
+          ],
+          "out": "Sinistro",
+          "back": "Esito",
+          "engine": "True Aim",
+          "returned": "Esito fornito",
+          "rows": [
+            {
+              "label": "Raccomandazione",
+              "value": "Approvare"
+            },
+            {
+              "label": "Motivazione",
+              "value": "Clausola 3.1"
+            },
+            {
+              "label": "Importo",
+              "value": "3.936,33"
+            },
+            {
+              "label": "Registro",
+              "value": "6 azioni, ciascuna con il suo autore"
+            }
+          ]
+        }
+      },
+      "gains": {
+        "heading": "Decisioni sui sinistri\nspiegabili,\nnella vostra piattaforma",
+        "paragraphs": [
+          "Siamo convinti che la migliore tecnologia per i sinistri renda spiegabile ogni decisione. True Aim aggiunge la verifica della copertura al flusso di lavoro che vi appartiene e restituisce ogni raccomandazione con il suo ragionamento e il suo registro, pronti da trasmettere ai vostri clienti."
+        ],
+        "items": [
+          {
+            "title": "Un motore decisionale senza svilupparlo",
+            "text": "Aggiungete le decisioni di copertura alla vostra piattaforma senza costruire e mantenere un vostro motore di regole."
+          },
+          {
+            "title": "Nelle schermate che i vostri clienti conoscono",
+            "text": "La vostra piattaforma invia il sinistro e riceve la raccomandazione, il suo ragionamento e l’importo calcolato."
+          },
+          {
+            "title": "Le regole proprie di ogni cliente",
+            "text": "Condizioni di polizza, un catalogo di settore o le regole di un cliente, configurate per cliente e versionate."
+          },
+          {
+            "title": "Un registro da trasmettere",
+            "text": "Ogni decisione torna con i suoi dati di ingresso, le clausole applicate e il calcolo, pronta per gli audit dei vostri clienti."
+          }
+        ]
+      },
+      "solutions": {
+        "heading": "I componenti per la vostra piattaforma",
+        "items": [
+          {
+            "title": "Automated Coverage Check",
+            "text": "La decisione, di ritorno nel vostro flusso di lavoro. Ogni voce viene verificata rispetto alle condizioni del vostro cliente, con clausola, motivazione e importo.",
+            "link": "Scopri Automated Coverage Check"
+          },
+          {
+            "title": "Data Extraction",
+            "text": "I documenti, letti per voi. Ogni file diventa un dato strutturato che la vostra piattaforma può usare.",
+            "link": "Scopri Data Extraction"
+          },
+          {
+            "title": "Invoice Benchmarking",
+            "text": "Il controllo dei costi. Ogni voce di fattura viene confrontata con prezzi di riferimento per categoria di lavori e regione.",
+            "link": "Scopri Invoice Benchmarking"
+          },
+          {
+            "title": "AI Damage Assessment & Reporting",
+            "text": "La stima del danno. Foto e documenti diventano un preventivo quantificato e un ambito dei lavori, nel vostro flusso di lavoro.",
+            "link": "Scopri AI Damage Assessment & Reporting"
+          },
+          {
+            "title": "Otus",
+            "text": "Risposte per ogni membro dei team dei vostri clienti, all’interno dell’assistente IA che hanno già approvato.",
+            "link": "Scopri Otus"
+          }
+        ]
+      },
+      "example": {
+        "heading": "Un registro completo da trasmettere ai vostri clienti",
+        "scene": {
           "alt": "Il fascicolo sinistro: ogni azione in ordine con il suo attore e il suo hash, e una vista forense raggruppata per attore",
           "title": "Fascicolo del sinistro 62850",
-          "subtitle": "Danno da acqua",
+          "subtitle": "Ogni azione, in ordine",
           "tabs": {
             "timeline": "Cronologia",
             "forensic": "Vista forense"
@@ -453,17 +987,31 @@
               "hash": "a7f3"
             },
             {
+              "time": "09:14:19",
+              "actor": "agent",
+              "who": "Agente",
+              "text": "Controllo di integrità delle prove superato",
+              "hash": "4c19"
+            },
+            {
               "time": "09:14:31",
               "actor": "engine",
               "who": "Motore di regole",
-              "text": "Ogni voce verificata rispetto alle condizioni, clausola 4.2 applicata",
+              "text": "Ogni voce verificata rispetto alle condizioni",
               "hash": "b028"
+            },
+            {
+              "time": "09:14:33",
+              "actor": "engine",
+              "who": "Motore di regole",
+              "text": "Indennizzo calcolato: 3.936,33",
+              "hash": "3f6a"
             },
             {
               "time": "09:21:40",
               "actor": "human",
               "who": "Liquidatore",
-              "text": "Voce 5 confermata, due notti oltre il massimale messe in attesa",
+              "text": "Raccomandazione esaminata, indennizzo approvato",
               "hash": "e5d1"
             },
             {
@@ -483,27 +1031,11 @@
             "one": "azione",
             "many": "azioni"
           },
-          "exportLabel": "Esporta PDF"
+          "verified": "6 azioni, ciascuna con autore e orario",
+          "exportLabel": "Esporta PDF",
+          "pause": "Metti in pausa l’animazione",
+          "play": "Avvia l’animazione"
         }
-      },
-      "team": {
-        "heading": "Cosa significa per il vostro team",
-        "paragraphs": [],
-        "items": [
-          {
-            "title": "Si affianca al vostro prodotto",
-            "text": "Si collega tramite API, così i vostri clienti mantengono il sistema che conoscono."
-          },
-          {
-            "title": "Qualsiasi insieme di regole",
-            "text": "Condizioni di polizza, un catalogo di settore o le regole proprie di un cliente."
-          },
-          {
-            "title": "Un registro completo di ogni decisione",
-            "text": "Ogni decisione porta la versione della regola, il suo ragionamento e il suo autore."
-          }
-        ],
-        "imageAlt": "Anelli di metallo intrecciati"
       },
       "faq": [
         {

@@ -11,8 +11,8 @@
     },
     "mission": {
       "label": "Mission",
-      "text": "Apporter la confiance à grande échelle aux décisions sur les sinistres. Chaque décision assez rapide pour compter, assez exacte pour s’y fier et prouvée dès qu’elle est remise en question.",
-      "attribution": "Reuben John, CEO de True Aim"
+      "text": "Notre ambition est simple : rendre de meilleures décisions possibles pour tous, à grande échelle, sans compromettre la confiance sur laquelle repose l’assurance.",
+      "attribution": "Reuben John et Frédéric Brunner, cofondateurs de True Aim"
     },
     "team": {
       "heading": "Notre équipe",
@@ -27,6 +27,11 @@
           "name": "Frédéric Brunner",
           "title": "Cofondateur et CTO",
           "bio": "Ingénieur logiciel depuis plus de 25 ans, Fred a commencé sa carrière dans l’industrie aérospatiale, où il s’est consacré à la science des données. Il a passé les 15 dernières années à construire des systèmes de gestion des sinistres pour grandes entreprises comme architecte d’entreprise chez Zurich Insurance et chez Guidewire."
+        },
+        "rolf": {
+          "name": "Rolf Schafroth",
+          "title": "Membre du conseil d’administration",
+          "bio": "Rolf est membre du conseil d’administration de True Aim et préside celui de Yarowa, notre actionnaire stratégique. En tant que CEO de Kuoni Global Travel Services, il a fait passer le chiffre d’affaires de 800 millions € à plus de 3 milliards € et a mené l’acquisition, pour 513 millions €, de GTA, alors principal concurrent de Kuoni."
         },
         "arnaud": {
           "name": "Arnaud Terville",
@@ -61,7 +66,7 @@
         "kevin": {
           "name": "Kevin Sartori",
           "title": "Création et croissance d’entreprises",
-          "bio": "Cofondateur et ancien co-CEO d’Auterion, la spin-off de l’ETH Zurich aujourd’hui valorisée à plus de 1,2 milliard USD. Actuellement membre du conseil d’administration de Pionix et mentor chez Project Switzerland. Master en robotique de l’ETH Zurich, MBA de l’UC Berkeley et ancien du BCG."
+          "bio": "Cofondateur et ancien co-CEO d’Auterion, la spin-off de l’ETH Zurich aujourd’hui valorisée à plus de 1,2 milliard $. Actuellement membre du conseil d’administration de Pionix et mentor chez Project Switzerland. Master en robotique de l’ETH Zurich, MBA de l’UC Berkeley et ancien du BCG."
         },
         "dave": {
           "name": "Dave Stoll",
@@ -71,7 +76,7 @@
         "lukas": {
           "name": "Dr Lukas Lichtensteiger",
           "title": "Architecture technologique et IA",
-          "bio": "Diplômé de Harvard avec un MSc en physique théorique et un doctorat en IA et robotique. Actuellement enseignant à la ZHAW, où il dirige le Medical Complex Systems Group. Entrepreneur en série : sa start-up Siltectra a été vendue à Infineon pour 124 millions d’euros."
+          "bio": "Diplômé de Harvard avec un MSc en physique théorique et un doctorat en IA et robotique. Actuellement enseignant à la ZHAW, où il dirige le Medical Complex Systems Group. Entrepreneur en série : sa start-up Siltectra a été vendue à Infineon pour 124 millions €."
         },
         "eric": {
           "name": "Eric Zielinski",
@@ -92,6 +97,11 @@
           "name": "Dr Christoph Nabholz",
           "title": "Recherche en IA et assurance",
           "bio": "A passé 23 ans chez Swiss Re, en dernier lieu comme Managing Director du Swiss Re Institute, où il dirigeait 80 experts dans le monde entier sur les risques émergents, l’IA, la confiance numérique et l’adoption de la GenAI. Ancien chercheur associé à Harvard, il conseille aujourd’hui en stratégie d’IA, gouvernance et risques émergents."
+        },
+        "maxence": {
+          "name": "Maxence Bizien",
+          "title": "Risques opérationnels dans l’assurance",
+          "bio": "Directeur l’Agence de lutte contre la fraude à l’assurance (ALFA) et directeur de la communication du Global Insurance Fraud Summit (GIFS), il aide les assureurs à renforcer la détection des fraudes, à resserrer les contrôles et à réduire l’exposition aux risques grâce à des solutions basées sur le renseignement et les données."
         }
       },
       "groups": {

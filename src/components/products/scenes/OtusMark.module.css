@@ -1,0 +1,80 @@
+/* Otus's mark: the brand symbol, with a slow loop of small movements. */
+
+.mark {
+  overflow: visible;
+  fill: #5151db;
+}
+.whole {
+  transform-box: view-box;
+  transform-origin: 50% 80%;
+  animation: alive 9s ease-in-out infinite;
+}
+/* the slanted pieces of the face crimp in towards the seam, where they join the body */
+.face {
+  transform-box: view-box;
+  transform-origin: 50% 47.17%;
+  animation: blink 9s ease-in-out infinite;
+}
+
+/* looks left, looks right, settles, then ruffles near the end of the loop */
+@keyframes alive {
+  0%,
+  8% {
+    transform: none;
+  }
+  14%,
+  24% {
+    transform: translateX(-5%) rotate(-9deg);
+  }
+  32%,
+  42% {
+    transform: translateX(5%) rotate(9deg);
+  }
+  50%,
+  78% {
+    transform: none;
+  }
+  81% {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  84% {
+    transform: rotate(6deg) scale(1.08);
+  }
+  87% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  90% {
+    transform: rotate(2deg) scale(1.02);
+  }
+  94%,
+  100% {
+    transform: none;
+  }
+}
+/* two quick blinks in the loop: the face crimps in a little and springs back */
+@keyframes blink {
+  0%,
+  54%,
+  58.5%,
+  68%,
+  72.5%,
+  100% {
+    transform: none;
+  }
+  56%,
+  70% {
+    transform: scaleY(0.74);
+  }
+}
+
+/* still while its scene is paused, and under reduced motion */
+[data-paused] .whole,
+[data-paused] .face {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .whole,
+  .face {
+    animation: none;
+  }
+}

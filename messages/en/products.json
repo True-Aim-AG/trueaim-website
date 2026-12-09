@@ -35,6 +35,39 @@
           "mismatch": "Flagged for review: same amount and date as {other}",
           "pause": "Pause animation",
           "play": "Play animation"
+        },
+        "record": {
+          "alt": "A claim record at the centre, with the policyholder, the exposure, the policy snapshot, the loss event, the broker and the insurer read into it",
+          "claim": {
+            "label": "Claim",
+            "value": "CL-04812"
+          },
+          "nodes": [
+            {
+              "label": "Policyholder",
+              "value": "Lea Gerber"
+            },
+            {
+              "label": "Exposure",
+              "value": "Building"
+            },
+            {
+              "label": "Policy snapshot",
+              "value": "HB-418203"
+            },
+            {
+              "label": "Loss event",
+              "value": "Storm"
+            },
+            {
+              "label": "Broker",
+              "value": "Reto Ammann"
+            },
+            {
+              "label": "Insurer",
+              "value": "Bergwald Insurance"
+            }
+          ]
         }
       },
       "keys": {
@@ -157,7 +190,7 @@
         "title": "Automated Coverage Check: claims settled in minutes, not weeks",
         "summary": "We check the policy terms against the facts of the case and recommend whether the claim should be approved or denied. Where it is approved, the amount owed is calculated line by line, and your adjuster makes the final call.",
         "scene": {
-          "alt": "A claim as the adjuster sees it: the lines grouped by outcome, each with its covered amount, and the payout",
+          "alt": "A water damage claim checked line by line: each line is linked to the policy clause it rests on, the payout is calculated, and the adjuster makes the final decision",
           "title": "Water damage claim",
           "reference": "Claim 62850",
           "columns": {
@@ -222,7 +255,29 @@
           "deductibleLabel": "Deductible",
           "deductible": "150.00",
           "payoutLabel": "Payout",
-          "payout": "3'936.33"
+          "payout": "3'936.33",
+          "policyLabel": "Policy",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Sudden water damage to the building is covered."
+            },
+            {
+              "ref": "4.2",
+              "text": "Household appliances are excluded."
+            },
+            {
+              "ref": "5.4",
+              "text": "Hotel costs are capped at half, pending review."
+            }
+          ],
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Approve payout"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
       "keys": {
@@ -331,7 +386,9 @@
               "name": "Adjuster",
               "text": "Assigned, documents already read"
             }
-          ]
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
       "routing": {
@@ -427,7 +484,9 @@
             "many": "actions"
           },
           "verified": "6 actions, each with its author and time",
-          "exportLabel": "Export PDF"
+          "exportLabel": "Export PDF",
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
       "otus": {
@@ -488,63 +547,79 @@
         "title": "Invoice Benchmarking: never overpay on an invoice again",
         "summary": "Every invoice, quote and estimate is checked against the benchmark, by business line and by region. Your team sees which lines are too high, by how much and why, with the reissue request already drafted. Lower-value invoices no longer go unchecked, and every saving is recorded line by line.",
         "scene": {
-          "alt": "An invoice with every line coloured against the benchmark, and a reissue request drafted for the line that is too high",
+          "alt": "An invoice checked line by line against the benchmark: one line is above the expected range, a reissue request is drafted for it, and the adjuster sends it",
           "title": "Invoice INV-2204",
-          "subtitle": "Carrosserie Nord, Lausanne",
-          "count": "5 lines",
+          "supplier": "Rénovations du Lac, Lausanne",
+          "columns": {
+            "line": "Line",
+            "benchmark": "Benchmark",
+            "amount": "Amount"
+          },
           "lines": [
             {
-              "kind": "denied",
-              "description": "Paint, full respray",
-              "amount": "1'840.00"
+              "kind": "approved",
+              "description": "Flooring, laminate",
+              "amount": "1'260.00",
+              "position": 52
             },
             {
               "kind": "referred",
-              "description": "Panel, rear door",
-              "amount": "620.00"
+              "description": "Plaster repair",
+              "amount": "285.00",
+              "position": 66
             },
             {
               "kind": "approved",
-              "description": "Labour, 6.5 h",
-              "amount": "715.00"
+              "description": "Wall, repaint",
+              "amount": "340.00",
+              "position": 46
+            },
+            {
+              "kind": "denied",
+              "description": "Drying equipment",
+              "amount": "640.00",
+              "position": 88
             },
             {
               "kind": "approved",
-              "description": "Parts, bumper clips",
-              "amount": "48.00"
-            },
-            {
-              "kind": "approved",
-              "description": "Paint materials",
-              "amount": "210.00"
+              "description": "Skirting boards",
+              "amount": "210.00",
+              "position": 50
             }
           ],
           "totalLabel": "Invoice total",
-          "total": "3'433.00",
+          "total": "2'735.00",
           "summaryLabel": "Against the benchmark",
-          "action": {
-            "title": "Reissue request drafted",
-            "text": "Paint, full respray: 1'840.00 against 1'440.00 expected",
-            "saveLabel": "Save",
-            "save": "400"
-          },
-          "rows": [
+          "tally": [
             {
               "kind": "approved",
-              "label": "In range",
-              "count": "3 lines"
+              "label": "In range"
             },
             {
               "kind": "referred",
-              "label": "Check",
-              "count": "1 line"
+              "label": "Check"
             },
             {
               "kind": "denied",
-              "label": "Over benchmark",
-              "count": "1 line"
+              "label": "Over benchmark"
             }
-          ]
+          ],
+          "reissue": {
+            "title": "Reissue request drafted",
+            "line": "Drying equipment",
+            "invoicedLabel": "Invoiced",
+            "invoiced": "640.00",
+            "expectedLabel": "Expected",
+            "expected": "460.00",
+            "saveLabel": "Potential saving",
+            "save": "180.00"
+          },
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Send request"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
       "keys": {
@@ -587,9 +662,9 @@
         "imageAlt": "An arrow in the centre of a metal target"
       },
       "lineBench": {
-        "heading": "How True Aim benchmarks line by line",
+        "heading": "How we benchmark line by line",
         "scene": {
-          "alt": "Three invoice lines, one expanded to show how far it sits above the expected range for its trade and region",
+          "alt": "Three invoice lines shown in turn against comparable prices for their trade and region: two sit inside the expected range, one sits above it and has a reissue request drafted",
           "label": "Invoice INV-2204",
           "rangeLabel": "Expected range",
           "axis": {
@@ -614,16 +689,16 @@
           "lines": [
             {
               "kind": "approved",
-              "description": "Labour, 6.5 h",
+              "description": "Flooring, laminate",
               "status": "In range",
-              "amount": "715.00",
-              "range": "Expected for this trade in this region: 650.00 to 780.00",
-              "position": 51,
+              "amount": "1'260.00",
+              "range": "Expected for this trade in this region: 1'150.00 to 1'340.00",
+              "position": 52,
               "marker": "+1%",
               "foot": [
                 {
                   "label": "Median",
-                  "value": "708.00"
+                  "value": "1'245.00"
                 },
                 {
                   "label": "Deviation",
@@ -633,16 +708,16 @@
             },
             {
               "kind": "denied",
-              "description": "Paint, full respray",
-              "status": "28% above expected",
-              "amount": "1'840.00",
-              "range": "Expected for this trade in this region: 1'320.00 to 1'560.00",
-              "position": 76,
-              "marker": "+28%",
+              "description": "Drying equipment",
+              "status": "39% above expected",
+              "amount": "640.00",
+              "range": "Expected for this trade in this region: 420.00 to 500.00",
+              "position": 80,
+              "marker": "+39%",
               "foot": [
                 {
                   "label": "Median",
-                  "value": "1'440.00"
+                  "value": "460.00"
                 },
                 {
                   "label": "Reissue request",
@@ -650,24 +725,24 @@
                   "ok": true
                 },
                 {
-                  "label": "Saved",
-                  "value": "400.00",
+                  "label": "Potential saving",
+                  "value": "180.00",
                   "ok": true
                 }
               ]
             },
             {
               "kind": "approved",
-              "description": "Paint materials",
+              "description": "Wall, repaint",
               "status": "In range",
-              "amount": "210.00",
-              "range": "Expected for this trade in this region: 190.00 to 230.00",
+              "amount": "340.00",
+              "range": "Expected for this trade in this region: 310.00 to 390.00",
               "position": 46,
               "marker": "-3%",
               "foot": [
                 {
                   "label": "Median",
-                  "value": "216.00"
+                  "value": "350.00"
                 },
                 {
                   "label": "Deviation",
@@ -675,7 +750,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
       "features": {
@@ -735,59 +812,75 @@
       "name": "AI Damage Assessment & Reporting",
       "tagline": "From photos to complete damage reports in minutes.",
       "hero": {
-        "title": "AI Damage Assessment & Reporting: from photos to complete damage reports in minutes",
-        "summary": "Automatically analyse photos, videos and supporting documents to identify damage, assess its severity and generate detailed damage reports at first notification of loss. Produce region-specific repair cost estimates and a complete scope of work, including the required trades, tasks and repair sequence. Reduce on-site inspections by sending assessors only where human expertise is needed.",
+        "title": "AI Damage Assessment\n& Reporting",
+        "summary": "Automatically analyse photos, videos and supporting documents in minutes to identify damage, assess its severity and generate detailed damage reports at first notification of loss. Produce region-specific repair cost estimates and a complete scope of work, including the required trades, tasks and repair sequence. Reduce on-site inspections by sending assessors only where human expertise is needed.",
         "scene": {
-          "alt": "Four photographs become a priced damage report and scope of work on day one",
-          "photosLabel": "4 photographs received",
+          "alt": "Three photographs and a video are read one after the other: each finding is written into the damage report, the scope of work is priced, and the adjuster reviews the report",
+          "photosLabel": "3 photographs and 1 video received",
           "files": [
             {
               "name": "kitchen_01.jpg",
-              "meta": "2.4 MB, read"
+              "size": "2.4 MB"
             },
             {
               "name": "kitchen_02.jpg",
-              "meta": "2.1 MB, read"
+              "size": "2.1 MB"
             },
             {
               "name": "floor_03.jpg",
-              "meta": "1.8 MB, read"
+              "size": "1.8 MB"
             },
             {
-              "name": "wall_04.jpg",
-              "meta": "2.6 MB, read"
+              "name": "wall_04.mp4",
+              "size": "18.4 MB",
+              "kind": "video"
             }
           ],
           "title": "Damage report",
           "subtitle": "Water damage, kitchen. Scope of work",
+          "columns": {
+            "item": "Line",
+            "quantity": "Qty",
+            "amount": "Amount"
+          },
           "lines": [
             {
               "item": "Flooring, laminate",
+              "finding": "Water ingress, swelling",
               "quantity": "14 m²",
               "amount": "1'260"
             },
             {
               "item": "Skirting boards",
+              "finding": "Swollen, detached",
               "quantity": "9 m",
               "amount": "210"
             },
             {
               "item": "Drying equipment",
+              "finding": "Standing water",
               "quantity": "5 days",
               "amount": "640"
             },
             {
               "item": "Wall, repaint",
+              "finding": "Damp patch, 2 m²",
               "quantity": "12 m²",
               "amount": "340"
             }
           ],
           "estimateLabel": "Estimate",
-          "estimate": "2'450"
+          "estimate": "2'450",
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Review report"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
         }
       },
       "steps": {
-        "heading": "From the first photo\nto a full report",
+        "heading": "From FNOL to a full report",
         "items": [
           {
             "title": "The claim comes in",
@@ -804,6 +897,116 @@
           {
             "title": "Trades are co‑ordinated",
             "text": "Scoped requests go to the trades you choose. The quotes that come back are checked against the benchmark."
+          }
+        ]
+      },
+      "scope": {
+        "heading": "The scope of work, trade by trade",
+        "scene": {
+          "alt": "The scope of work as a schedule: drying runs first, then painting, flooring and carpentry, each starting when the one before it ends, with the amount per trade and the total estimate",
+          "title": "Scope of work",
+          "dayLabel": "Working day",
+          "days": 11,
+          "trades": [
+            {
+              "name": "Drying",
+              "task": "Drying equipment, 5 days",
+              "start": 1,
+              "length": 5,
+              "amount": "640"
+            },
+            {
+              "name": "Painting",
+              "task": "Wall, repaint, 12 m²",
+              "start": 6,
+              "length": 2,
+              "amount": "340"
+            },
+            {
+              "name": "Flooring",
+              "task": "Flooring, laminate, 14 m²",
+              "start": 8,
+              "length": 3,
+              "amount": "1'260"
+            },
+            {
+              "name": "Carpentry",
+              "task": "Skirting boards, 9 m",
+              "start": 11,
+              "length": 1,
+              "amount": "210"
+            }
+          ],
+          "durationLabel": "Duration",
+          "duration": "11 working days",
+          "totalLabel": "Estimate",
+          "total": "2'450",
+          "adjuster": {
+            "label": "Your adjuster",
+            "action": "Release to trades"
+          },
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
+      },
+      "routing": {
+        "heading": "Every claim to the right desk",
+        "scene": {
+          "alt": "A claim is routed by the insurer's own rules: to adjuster 1, to adjuster 2 when the first desk is at capacity, to a senior adjuster when judgement is needed, or to an assessor on site when an inspection is required",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Your routing rules",
+          "items": [
+            {
+              "id": "desk",
+              "desk": "Adjuster 1",
+              "when": "The report is complete from the photographs."
+            },
+            {
+              "id": "next",
+              "desk": "Adjuster 2",
+              "when": "The first desk is at capacity."
+            },
+            {
+              "id": "senior",
+              "desk": "Senior adjuster",
+              "when": "Judgement is needed or the information conflicts."
+            },
+            {
+              "id": "site",
+              "desk": "Assessor on site",
+              "when": "A site inspection is required."
+            }
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
+      },
+      "features": {
+        "heading": "What this means for your team",
+        "items": [
+          {
+            "title": "An estimate on day one",
+            "text": "Your assessors get an estimate and a scope of work at first notification of loss."
+          },
+          {
+            "title": "Site visits where they count",
+            "text": "Each report notes what still needs checking in person."
+          },
+          {
+            "title": "Priced by region",
+            "text": "Every line is priced against what each trade charges in that region."
+          },
+          {
+            "title": "The repair sequence set out",
+            "text": "Every trade needed, in the order the work must run."
+          },
+          {
+            "title": "Starts from what you have",
+            "text": "Photographs, documents, or a third-party report, cost estimate or appraisal."
+          },
+          {
+            "title": "Routed by your rules",
+            "text": "Each claim goes to the desk your business rules name, with referral to a senior adjuster where judgement is needed."
           }
         ]
       },
@@ -836,53 +1039,60 @@
       "tagline": "An AI-powered expert for every team member.",
       "hero": {
         "title": "Otus, True Aim's claims specialist",
-        "summary": "Otus is an AI-powered expert for every team member, in every True Aim solution. Ask Otus anything about a claim, by voice or text, and the answer comes from the claim, the policy and the record. Otus drafts, explains and plans, and has no decision rights: your team decides."
-      },
-      "prompts": {
-        "label": "Otus: pick a scenario and see the answer",
-        "youLabel": "You",
-        "otusLabel": "Otus",
-        "items": [
-          {
-            "id": "plan",
-            "tab": "Help plan my day",
-            "prompt": "Otus, I need to clear my backlog today. Where do I start?",
-            "answer": [
-              "You have 14 open claims. Six are ready to confirm: the recommendation is complete and nothing is missing, about 20 minutes in total. Three are waiting on repairers, reminders went out at 08:30. Two need documents from the customer, chased this morning.",
-              "That leaves three for your judgement: 62850 (hotel nights above the cap), 64812 (disputed cause) and 64799 (two estimates far apart). Start with those three while you are fresh, then confirm the six."
-            ],
-            "actions": [
-              "Open 62850",
-              "Show the six"
-            ]
-          },
-          {
-            "id": "handover",
-            "tab": "Hand over a claim",
-            "prompt": "Draft a handover email for claim 5964 to my colleague in property.",
-            "answer": [
-              "Draft ready. Subject: Handover, claim 5964, motor warranty, J. Odermatt. What has happened: reported 3 October, five documents read, turbocharger and labour approved, oil and filter excluded under clause 2.4, courtesy vehicle set aside at the five-day cap.",
-              "What is open: the garage's revised invoice is due Friday. Next step: confirm the courtesy days once it is in. The full record is linked."
-            ],
-            "actions": [
-              "Send from Gmail",
-              "Copy"
-            ]
-          },
-          {
-            "id": "explain",
-            "tab": "Explain a decision",
-            "prompt": "Why was line 4 on claim 62850 excluded? The customer is asking.",
-            "answer": [
-              "Line 4 is the dishwasher replacement, 1'126.30. The policy covers the damage the water caused, not the appliance that caused it: clause 4.2, excluded causes. The invoice and the plumber's report both name the dishwasher as the source of the leak.",
-              "Here is a reply to the customer in plain language, quoting the clause. Nothing is sent until you send it."
-            ],
-            "actions": [
-              "Open the draft",
-              "Show clause 4.2"
-            ]
-          }
-        ]
+        "summary": "Otus is an AI-powered expert for every team member, in every True Aim solution. Ask Otus anything about a claim, by voice or text, and the evidence comes from the claim, the policy and the record, with links to each. Otus drafts, explains and plans, and has no decision rights: your team decides.",
+        "scene": {
+          "alt": "Otus answers three questions from an adjuster in turn: where to start the day, a handover email for a claim, and why a line was excluded. Each answer is written out line by line with the actions Otus offers. Otus has no decision rights.",
+          "otusLabel": "Otus",
+          "placeholder": "Ask Otus anything about a claim",
+          "items": [
+            {
+              "id": "plan",
+              "prompt": "Otus, I need to clear my backlog today. Where do I start?",
+              "lines": [
+                "You have 14 open claims.",
+                "Six are ready to confirm, about 20 minutes in total.",
+                "Five are waiting on repairers or customer documents. Reminders are out.",
+                "Three need your judgement: 62850, 64812 and 64799. Start there."
+              ],
+              "actions": [
+                "Open 62850",
+                "Show the six"
+              ]
+            },
+            {
+              "id": "handover",
+              "prompt": "Draft a handover email for claim 5964 to my colleague in property.",
+              "lines": [
+                "Draft ready: handover of claim 5964, motor warranty.",
+                "Approved: turbocharger and labour.",
+                "Excluded under clause 2.4: oil and filter.",
+                "Open: the garage's revised invoice. The full record is linked."
+              ],
+              "actions": [
+                "Send email",
+                "Copy"
+              ]
+            },
+            {
+              "id": "explain",
+              "prompt": "Why was line 4 on claim 62850 excluded? The customer is asking.",
+              "lines": [
+                "Line 4 is the dishwasher replacement, 1'126.30.",
+                "Clause 4.2 excludes the appliance that caused the leak.",
+                "The plumber's report names the dishwasher as the source.",
+                "A reply to the customer is drafted. Nothing is sent until you send it."
+              ],
+              "actions": [
+                "Open the draft",
+                "Show clause 4.2",
+                "Show report",
+                "Show claim 62850"
+              ]
+            }
+          ],
+          "pause": "Pause animation",
+          "play": "Play animation"
+        }
       },
       "keys": {
         "heading": "A teammate for everyone",
@@ -929,7 +1139,7 @@
             "text": "Which lines sit above the benchmark and what the reissue request says."
           },
           {
-            "title": "Reading a damage report",
+            "title": "Reading damage reports",
             "text": "What the photographs show, what is priced and what still needs a visit."
           },
           {

@@ -116,7 +116,6 @@
     "caseStudies": "Fallstudien",
     "impactEstimator": "Potenzialrechner",
     "blog": "Blog",
-    "platformOverview": "Plattformübersicht",
     "dataExtraction": "Data Extraction",
     "invoiceBenchmarking": "Invoice Benchmarking",
     "claimsDecisioning": "Automated Coverage Check",
@@ -144,7 +143,7 @@
   },
   "cookie": {
     "title": "Cookie-Einstellungen",
-    "description": "Wir verwenden Cookies, um Ihre Nutzung der Website zu verbessern. Notwendige Cookies sind immer aktiv. Analyse-Cookies können Sie aktivieren, um uns bei der Verbesserung unserer Website zu helfen.",
+    "description": "Wir verwenden Cookies, um Ihre Nutzung der Website zu verbessern. Notwendige Cookies sind immer aktiv. Sie können Analyse-Cookies erlauben, die uns zusammengefasste Statistiken liefern, und HubSpot-Tracking, das Ihre wiederholten Besuche erkennt.",
     "learnMore": "Mehr erfahren",
     "acceptAll": "Alle akzeptieren",
     "decline": "Ablehnen",
@@ -153,7 +152,9 @@
     "essential": "Notwendig",
     "essentialDesc": "Erforderlich, damit die Website funktioniert",
     "analytics": "Analyse",
-    "analyticsDesc": "Helfen uns zu verstehen, wie Besucher unsere Website nutzen"
+    "analyticsDesc": "Google Analytics 4: zusammengefasste Statistiken darüber, wie Besucher unsere Website nutzen",
+    "hubspot": "HubSpot-Tracking",
+    "hubspotDesc": "Erkennt Ihre wiederholten Besuche und verknüpft sie mit einer Demo-Anfrage, die Sie uns senden"
   },
   "skipToContent": "Zum Hauptinhalt springen"
 }

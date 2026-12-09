@@ -37,8 +37,8 @@ export default async function SecurityPage({ params }: { params: Promise<{ local
             <section>
               <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">Compliance frameworks</h2>
               <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
-                <li><strong className="text-strong">ISO/IEC 27001:2022</strong>: certified by A-LIGN, certificate ISMS-TR-090426, issued 4 September 2026, valid until 4 September 2029.</li>
-                <li><strong className="text-strong">SOC 2 Type II</strong>: our report (Security, 1 May to 31 July 2026) is available under NDA.</li>
+                <li><strong className="text-strong">ISO/IEC 27001:2022</strong>: certified by A-LIGN, certificate ISMS-TR-090426.</li>
+                <li><strong className="text-strong">SOC 2 Type II</strong>: audited.</li>
                 <li><strong className="text-strong">Swiss FADP</strong> and <strong className="text-strong">GDPR</strong>: aligned as data processor for customer data.</li>
                 <li><strong className="text-strong">EU AI Act</strong>: AI Technical File maintained for Automated Coverage Check; current readiness is documented and tracked.</li>
               </ul>

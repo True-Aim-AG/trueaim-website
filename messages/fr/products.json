@@ -35,6 +35,39 @@
           "mismatch": "Signalé pour examen : même montant et même date que {other}",
           "pause": "Mettre l’animation en pause",
           "play": "Lancer l’animation"
+        },
+        "record": {
+          "alt": "Un dossier de sinistre au centre, dans lequel sont lus le preneur d’assurance, le risque, l’état de la police, l’événement, le courtier et l’assureur",
+          "claim": {
+            "label": "Sinistre",
+            "value": "CL-04812"
+          },
+          "nodes": [
+            {
+              "label": "Preneur d’assurance",
+              "value": "Lea Gerber"
+            },
+            {
+              "label": "Risque assuré",
+              "value": "Bâtiment"
+            },
+            {
+              "label": "Instantané de la police",
+              "value": "HB-418203"
+            },
+            {
+              "label": "Événement",
+              "value": "Tempête"
+            },
+            {
+              "label": "Courtier",
+              "value": "Reto Ammann"
+            },
+            {
+              "label": "Assureur",
+              "value": "Bergwald Insurance"
+            }
+          ]
         }
       },
       "keys": {
@@ -157,7 +190,7 @@
         "title": "Automated Coverage Check : des sinistres réglés en minutes, pas en semaines",
         "summary": "Nous confrontons les conditions de la police aux faits du dossier et recommandons d’accepter ou de refuser le sinistre. S’il est accepté, le montant dû est calculé ligne par ligne, et votre gestionnaire prend la décision finale.",
         "scene": {
-          "alt": "Un sinistre tel que le gestionnaire le voit : les lignes groupées par résultat, chacune avec son montant couvert, et l’indemnisation",
+          "alt": "Un sinistre dégât des eaux vérifié ligne par ligne : chaque ligne est reliée à la clause de la police sur laquelle elle repose, l’indemnisation est calculée et le gestionnaire prend la décision finale",
           "title": "Sinistre dégât des eaux",
           "reference": "Sinistre 62850",
           "columns": {
@@ -222,7 +255,29 @@
           "deductibleLabel": "Franchise",
           "deductible": "150,00",
           "payoutLabel": "Indemnisation",
-          "payout": "3 936,33"
+          "payout": "3 936,33",
+          "policyLabel": "Police",
+          "clauseWord": "Clause",
+          "clauses": [
+            {
+              "ref": "3.1",
+              "text": "Les dégâts d’eau soudains au bâtiment sont couverts."
+            },
+            {
+              "ref": "4.2",
+              "text": "Les appareils ménagers sont exclus."
+            },
+            {
+              "ref": "5.4",
+              "text": "Les frais d’hôtel sont plafonnés à la moitié, en attente d’examen."
+            }
+          ],
+          "adjuster": {
+            "label": "Votre gestionnaire",
+            "action": "Valider l’indemnisation"
+          },
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
       "keys": {
@@ -331,7 +386,9 @@
               "name": "Gestionnaire",
               "text": "Affecté, documents déjà lus"
             }
-          ]
+          ],
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
       "routing": {
@@ -427,7 +484,9 @@
             "many": "actions"
           },
           "verified": "6 actions, chacune avec son auteur et son heure",
-          "exportLabel": "Exporter en PDF"
+          "exportLabel": "Exporter en PDF",
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
       "otus": {
@@ -488,63 +547,79 @@
         "title": "Invoice Benchmarking : ne plus jamais surpayer une facture",
         "summary": "Chaque facture, devis et chiffrage est comparé aux prix de référence, par branche et par région. Votre équipe voit quelles lignes sont trop élevées, de combien et pourquoi, avec la demande de facture rectificative déjà rédigée. Les factures de faible montant ne passent plus sans contrôle, et chaque économie est consignée ligne par ligne.",
         "scene": {
-          "alt": "Une facture dont chaque ligne est colorée selon le prix de référence, et une demande de facture rectificative rédigée pour la ligne trop élevée",
+          "alt": "Une facture comparée ligne par ligne au prix de référence : une ligne dépasse la fourchette attendue, une demande de facture rectificative est rédigée et le gestionnaire l’envoie",
           "title": "Facture INV-2204",
-          "subtitle": "Carrosserie Nord, Lausanne",
-          "count": "5 lignes",
+          "supplier": "Rénovations du Lac, Lausanne",
+          "columns": {
+            "line": "Ligne",
+            "benchmark": "Référence",
+            "amount": "Montant"
+          },
           "lines": [
             {
-              "kind": "denied",
-              "description": "Remise en peinture complète",
-              "amount": "1 840,00"
+              "kind": "approved",
+              "description": "Sol stratifié",
+              "amount": "1 260,00",
+              "position": 52
             },
             {
               "kind": "referred",
-              "description": "Tôle, porte arrière",
-              "amount": "620,00"
+              "description": "Reprise d’enduit",
+              "amount": "285,00",
+              "position": 66
             },
             {
               "kind": "approved",
-              "description": "Main-d’œuvre, 6,5 h",
-              "amount": "715,00"
+              "description": "Peinture murale",
+              "amount": "340,00",
+              "position": 46
+            },
+            {
+              "kind": "denied",
+              "description": "Appareils de séchage",
+              "amount": "640,00",
+              "position": 88
             },
             {
               "kind": "approved",
-              "description": "Pièces, clips de pare-chocs",
-              "amount": "48,00"
-            },
-            {
-              "kind": "approved",
-              "description": "Produits de peinture",
-              "amount": "210,00"
+              "description": "Plinthes",
+              "amount": "210,00",
+              "position": 50
             }
           ],
           "totalLabel": "Total de la facture",
-          "total": "3 433,00",
+          "total": "2 735,00",
           "summaryLabel": "Par rapport au prix de référence",
-          "action": {
-            "title": "Demande de facture rectificative rédigée",
-            "text": "Remise en peinture complète : 1 840,00 contre 1 440,00 attendus",
-            "saveLabel": "Économie",
-            "save": "400"
-          },
-          "rows": [
+          "tally": [
             {
               "kind": "approved",
-              "label": "Dans la fourchette",
-              "count": "3 lignes"
+              "label": "Dans la fourchette"
             },
             {
               "kind": "referred",
-              "label": "À vérifier",
-              "count": "1 ligne"
+              "label": "À vérifier"
             },
             {
               "kind": "denied",
-              "label": "Au-dessus de la référence",
-              "count": "1 ligne"
+              "label": "Au-dessus de la référence"
             }
-          ]
+          ],
+          "reissue": {
+            "title": "Demande de facture rectificative rédigée",
+            "line": "Appareils de séchage",
+            "invoicedLabel": "Facturé",
+            "invoiced": "640,00",
+            "expectedLabel": "Attendu",
+            "expected": "460,00",
+            "saveLabel": "Économie possible",
+            "save": "180,00"
+          },
+          "adjuster": {
+            "label": "Votre gestionnaire",
+            "action": "Envoyer la demande"
+          },
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
       "keys": {
@@ -587,9 +662,9 @@
         "imageAlt": "Une flèche au centre d’une cible en métal"
       },
       "lineBench": {
-        "heading": "Comment True Aim compare chaque ligne aux prix de référence",
+        "heading": "Comment nous comparons chaque ligne aux prix de référence",
         "scene": {
-          "alt": "Trois lignes de facture, dont une déployée pour montrer à quelle hauteur elle se situe au-dessus de la fourchette attendue pour son corps de métier et sa région",
+          "alt": "Trois lignes de facture comparées tour à tour aux prix comparables pour leur corps de métier et leur région : deux se situent dans la fourchette attendue, une la dépasse et une demande de facture rectificative est rédigée",
           "label": "Facture INV-2204",
           "rangeLabel": "Fourchette attendue",
           "axis": {
@@ -614,16 +689,16 @@
           "lines": [
             {
               "kind": "approved",
-              "description": "Main-d’œuvre, 6,5 h",
+              "description": "Sol stratifié",
               "status": "Dans la fourchette",
-              "amount": "715,00",
-              "range": "Attendu pour ce corps de métier dans cette région : de 650,00 à 780,00",
-              "position": 51,
+              "amount": "1 260,00",
+              "range": "Attendu pour ce corps de métier dans cette région : de 1 150,00 à 1 340,00",
+              "position": 52,
               "marker": "+1 %",
               "foot": [
                 {
                   "label": "Médiane",
-                  "value": "708,00"
+                  "value": "1 245,00"
                 },
                 {
                   "label": "Écart",
@@ -633,16 +708,16 @@
             },
             {
               "kind": "denied",
-              "description": "Remise en peinture complète",
-              "status": "28 % au-dessus du prix attendu",
-              "amount": "1 840,00",
-              "range": "Attendu pour ce corps de métier dans cette région : de 1 320,00 à 1 560,00",
-              "position": 76,
-              "marker": "+28 %",
+              "description": "Appareils de séchage",
+              "status": "39 % au-dessus du prix attendu",
+              "amount": "640,00",
+              "range": "Attendu pour ce corps de métier dans cette région : de 420,00 à 500,00",
+              "position": 80,
+              "marker": "+39 %",
               "foot": [
                 {
                   "label": "Médiane",
-                  "value": "1 440,00"
+                  "value": "460,00"
                 },
                 {
                   "label": "Facture rectificative",
@@ -650,24 +725,24 @@
                   "ok": true
                 },
                 {
-                  "label": "Économisé",
-                  "value": "400,00",
+                  "label": "Économie possible",
+                  "value": "180,00",
                   "ok": true
                 }
               ]
             },
             {
               "kind": "approved",
-              "description": "Produits de peinture",
+              "description": "Peinture murale",
               "status": "Dans la fourchette",
-              "amount": "210,00",
-              "range": "Attendu pour ce corps de métier dans cette région : de 190,00 à 230,00",
+              "amount": "340,00",
+              "range": "Attendu pour ce corps de métier dans cette région : de 310,00 à 390,00",
               "position": 46,
               "marker": "-3 %",
               "foot": [
                 {
                   "label": "Médiane",
-                  "value": "216,00"
+                  "value": "350,00"
                 },
                 {
                   "label": "Écart",
@@ -675,7 +750,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
       "features": {
@@ -735,59 +812,75 @@
       "name": "AI Damage Assessment & Reporting",
       "tagline": "Des photos aux rapports de dommages complets en quelques minutes.",
       "hero": {
-        "title": "AI Damage Assessment & Reporting : des photos aux rapports de dommages complets en quelques minutes",
-        "summary": "Analysez automatiquement photos, vidéos et pièces justificatives pour identifier les dommages, évaluer leur gravité et produire des rapports de dommages détaillés dès la déclaration de sinistre. Obtenez des estimations de coûts de réparation propres à chaque région et une étendue des travaux complète, avec les corps de métier, les tâches et l’ordre des réparations. Réduisez les visites sur site en n’envoyant des experts que là où l’expertise humaine est nécessaire.",
+        "title": "AI Damage Assessment\n& Reporting",
+        "summary": "Analysez automatiquement en quelques minutes photos, vidéos et pièces justificatives pour identifier les dommages, évaluer leur gravité et produire des rapports de dommages détaillés dès la déclaration de sinistre. Obtenez des estimations de coûts de réparation propres à chaque région et une étendue des travaux complète, avec les corps de métier, les tâches et l’ordre des réparations. Réduisez les visites sur site en n’envoyant des experts que là où l’expertise humaine est nécessaire.",
         "scene": {
-          "alt": "Quatre photos deviennent un rapport de dommages chiffré et une étendue des travaux dès le premier jour",
-          "photosLabel": "4 photos reçues",
+          "alt": "Trois photos et une vidéo sont lues l’une après l’autre : chaque constat est inscrit dans le rapport de dommages, les travaux sont chiffrés et le gestionnaire vérifie le rapport",
+          "photosLabel": "3 photos et 1 vidéo reçues",
           "files": [
             {
               "name": "kitchen_01.jpg",
-              "meta": "2,4 Mo, lue"
+              "size": "2,4 Mo"
             },
             {
               "name": "kitchen_02.jpg",
-              "meta": "2,1 Mo, lue"
+              "size": "2,1 Mo"
             },
             {
               "name": "floor_03.jpg",
-              "meta": "1,8 Mo, lue"
+              "size": "1,8 Mo"
             },
             {
-              "name": "wall_04.jpg",
-              "meta": "2,6 Mo, lue"
+              "name": "wall_04.mp4",
+              "size": "18,4 Mo",
+              "kind": "video"
             }
           ],
           "title": "Rapport de dommages",
           "subtitle": "Dégât des eaux, cuisine. Étendue des travaux",
+          "columns": {
+            "item": "Ligne",
+            "quantity": "Qté",
+            "amount": "Montant"
+          },
           "lines": [
             {
               "item": "Revêtement de sol, stratifié",
+              "finding": "Infiltration d’eau, gonflement",
               "quantity": "14 m²",
               "amount": "1 260"
             },
             {
               "item": "Plinthes",
+              "finding": "Gonflées, décollées",
               "quantity": "9 m",
               "amount": "210"
             },
             {
               "item": "Matériel de séchage",
+              "finding": "Eau stagnante",
               "quantity": "5 jours",
               "amount": "640"
             },
             {
               "item": "Mur, remise en peinture",
+              "finding": "Tache d’humidité, 2 m²",
               "quantity": "12 m²",
               "amount": "340"
             }
           ],
           "estimateLabel": "Devis",
-          "estimate": "2 450"
+          "estimate": "2 450",
+          "adjuster": {
+            "label": "Votre gestionnaire",
+            "action": "Vérifier le rapport"
+          },
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
         }
       },
       "steps": {
-        "heading": "De la première photo\nau rapport complet",
+        "heading": "De la déclaration au rapport complet",
         "items": [
           {
             "title": "Le sinistre arrive",
@@ -804,6 +897,116 @@
           {
             "title": "Les corps de métier sont coordonnés",
             "text": "Des demandes précises partent vers les artisans que vous choisissez. Les devis qui reviennent sont comparés aux prix de référence."
+          }
+        ]
+      },
+      "scope": {
+        "heading": "L’étendue des travaux, corps de métier par corps de métier",
+        "scene": {
+          "alt": "L’étendue des travaux sous forme de planning : l’assèchement d’abord, puis la peinture, la pose du sol et la menuiserie, chaque corps de métier commençant quand le précédent se termine, avec le montant par corps de métier et le devis total",
+          "title": "Étendue des travaux",
+          "dayLabel": "Jour ouvré",
+          "days": 11,
+          "trades": [
+            {
+              "name": "Assèchement",
+              "task": "Matériel de séchage, 5 jours",
+              "start": 1,
+              "length": 5,
+              "amount": "640"
+            },
+            {
+              "name": "Peinture",
+              "task": "Mur, remise en peinture, 12 m²",
+              "start": 6,
+              "length": 2,
+              "amount": "340"
+            },
+            {
+              "name": "Pose de sol",
+              "task": "Revêtement de sol, stratifié, 14 m²",
+              "start": 8,
+              "length": 3,
+              "amount": "1 260"
+            },
+            {
+              "name": "Menuiserie",
+              "task": "Plinthes, 9 m",
+              "start": 11,
+              "length": 1,
+              "amount": "210"
+            }
+          ],
+          "durationLabel": "Durée",
+          "duration": "11 jours ouvrés",
+          "totalLabel": "Devis",
+          "total": "2 450",
+          "adjuster": {
+            "label": "Votre gestionnaire",
+            "action": "Transmettre aux artisans"
+          },
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
+        }
+      },
+      "routing": {
+        "heading": "Chaque sinistre au bon endroit",
+        "scene": {
+          "alt": "Un sinistre est affecté selon les règles propres à l’assureur : au gestionnaire 1, au gestionnaire 2 si le premier est à pleine charge, à un gestionnaire senior si une appréciation est nécessaire, ou à un expert sur place si une visite est nécessaire",
+          "claimLabel": "CLM-48213",
+          "rulesLabel": "Vos règles d’affectation",
+          "items": [
+            {
+              "id": "desk",
+              "desk": "Gestionnaire 1",
+              "when": "Le rapport est complet à partir des photos."
+            },
+            {
+              "id": "next",
+              "desk": "Gestionnaire 2",
+              "when": "Le premier gestionnaire est à pleine charge."
+            },
+            {
+              "id": "senior",
+              "desk": "Gestionnaire senior",
+              "when": "Une appréciation est nécessaire ou les informations se contredisent."
+            },
+            {
+              "id": "site",
+              "desk": "Expert sur place",
+              "when": "Une visite sur site est nécessaire."
+            }
+          ],
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
+        }
+      },
+      "features": {
+        "heading": "Ce que cela change pour votre équipe",
+        "items": [
+          {
+            "title": "Un devis dès le premier jour",
+            "text": "Vos experts reçoivent un devis et une étendue des travaux dès la déclaration de sinistre."
+          },
+          {
+            "title": "Des visites là où elles comptent",
+            "text": "Chaque rapport indique ce qui reste à vérifier sur place."
+          },
+          {
+            "title": "Chiffré par région",
+            "text": "Chaque ligne est chiffrée selon ce que chaque corps de métier facture dans cette région."
+          },
+          {
+            "title": "L’ordre des réparations établi",
+            "text": "Chaque corps de métier nécessaire, dans l’ordre où les travaux doivent s’enchaîner."
+          },
+          {
+            "title": "Part de ce que vous avez",
+            "text": "Des photos, des documents, ou un rapport tiers, un devis ou une expertise."
+          },
+          {
+            "title": "Affecté selon vos règles",
+            "text": "Chaque sinistre va au gestionnaire prévu par vos règles métier, et à un gestionnaire senior lorsqu’une appréciation est nécessaire."
           }
         ]
       },
@@ -836,53 +1039,60 @@
       "tagline": "Un expert IA pour chaque membre de l’équipe.",
       "hero": {
         "title": "Otus, le spécialiste sinistres de True Aim",
-        "summary": "Otus est un expert IA pour chaque membre de l’équipe, dans chaque solution True Aim. Posez à Otus n’importe quelle question sur un sinistre, à la voix ou au clavier, et la réponse vient du sinistre, de la police et du dossier. Otus rédige, explique et planifie, et n’a aucun pouvoir de décision : c’est votre équipe qui décide."
-      },
-      "prompts": {
-        "label": "Otus : choisissez un scénario et voyez la réponse",
-        "youLabel": "Vous",
-        "otusLabel": "Otus",
-        "items": [
-          {
-            "id": "plan",
-            "tab": "Planifier ma journée",
-            "prompt": "Otus, je dois résorber mon retard aujourd’hui. Par où commencer ?",
-            "answer": [
-              "Vous avez 14 sinistres ouverts. Six sont prêts à confirmer : la recommandation est complète et rien ne manque, environ 20 minutes au total. Trois attendent des réparateurs, les rappels sont partis à 8 h 30. Deux ont besoin de documents du client, relancés ce matin.",
-              "Il en reste trois pour votre jugement : 62850 (nuits d’hôtel au-dessus du plafond), 64812 (cause contestée) et 64799 (deux devis très éloignés). Commencez par ces trois tant que vous avez l’esprit clair, puis confirmez les six."
-            ],
-            "actions": [
-              "Ouvrir 62850",
-              "Afficher les six"
-            ]
-          },
-          {
-            "id": "handover",
-            "tab": "Transmettre un sinistre",
-            "prompt": "Rédige un e-mail de passation pour le sinistre 5964 à mon collègue du service dommages aux biens.",
-            "answer": [
-              "Brouillon prêt. Objet : Passation, sinistre 5964, garantie auto, J. Odermatt. Ce qui s’est passé : déclaré le 3 octobre, cinq documents lus, turbocompresseur et main-d’œuvre acceptés, huile et filtre exclus au titre de la clause 2.4, véhicule de courtoisie mis de côté au plafond de cinq jours.",
-              "Ce qui reste ouvert : la facture révisée du garage est attendue vendredi. Prochaine étape : confirmer les jours de courtoisie dès qu’elle arrive. Le dossier complet est lié."
-            ],
-            "actions": [
-              "Envoyer depuis Gmail",
-              "Copier"
-            ]
-          },
-          {
-            "id": "explain",
-            "tab": "Expliquer une décision",
-            "prompt": "Pourquoi la ligne 4 du sinistre 62850 a-t-elle été exclue ? Le client pose la question.",
-            "answer": [
-              "La ligne 4 est le remplacement du lave-vaisselle, 1 126,30. La police couvre les dommages causés par l’eau, pas l’appareil qui les a causés : clause 4.2, causes exclues. La facture et le rapport du plombier désignent tous deux le lave-vaisselle comme origine de la fuite.",
-              "Voici une réponse au client en langage courant, citant la clause. Rien n’est envoyé tant que vous ne l’envoyez pas."
-            ],
-            "actions": [
-              "Ouvrir le brouillon",
-              "Afficher la clause 4.2"
-            ]
-          }
-        ]
+        "summary": "Otus est un expert IA pour chaque membre de l’équipe, dans chaque solution True Aim. Posez à Otus n’importe quelle question sur un sinistre, à la voix ou au clavier, et les preuves viennent du sinistre, de la police et du dossier, avec un lien vers chacun. Otus rédige, explique et planifie, et n’a aucun pouvoir de décision : c’est votre équipe qui décide.",
+        "scene": {
+          "alt": "Otus répond tour à tour à trois questions d’un gestionnaire : par où commencer la journée, un e-mail de passation pour un sinistre et pourquoi une ligne a été exclue. Chaque réponse s’écrit ligne par ligne, avec les actions qu’Otus propose. Otus n’a aucun pouvoir de décision.",
+          "otusLabel": "Otus",
+          "placeholder": "Posez à Otus n’importe quelle question sur un sinistre",
+          "items": [
+            {
+              "id": "plan",
+              "prompt": "Otus, je dois résorber mon retard aujourd’hui. Par où commencer ?",
+              "lines": [
+                "Vous avez 14 sinistres ouverts.",
+                "Six sont prêts à être confirmés, environ 20 minutes au total.",
+                "Cinq attendent des réparateurs ou des documents du client. Les relances sont parties.",
+                "Trois demandent votre appréciation : 62850, 64812 et 64799. Commencez par ceux-là."
+              ],
+              "actions": [
+                "Ouvrir 62850",
+                "Afficher les six"
+              ]
+            },
+            {
+              "id": "handover",
+              "prompt": "Rédige un e-mail de passation pour le sinistre 5964 à mon collègue du service dommages aux biens.",
+              "lines": [
+                "Brouillon prêt : passation du sinistre 5964, garantie automobile.",
+                "Accepté : turbocompresseur et main-d’œuvre.",
+                "Exclu selon la clause 2.4 : huile et filtre.",
+                "En attente : la facture rectifiée du garage. Le dossier complet est en lien."
+              ],
+              "actions": [
+                "Envoyer l’e-mail",
+                "Copier"
+              ]
+            },
+            {
+              "id": "explain",
+              "prompt": "Pourquoi la ligne 4 du sinistre 62850 a-t-elle été exclue ? Le client pose la question.",
+              "lines": [
+                "La ligne 4 est le remplacement du lave-vaisselle, 1 126,30.",
+                "La clause 4.2 exclut l’appareil à l’origine de la fuite.",
+                "Le rapport du plombier désigne le lave-vaisselle comme origine.",
+                "Une réponse au client est rédigée. Rien n’est envoyé tant que vous ne l’envoyez pas."
+              ],
+              "actions": [
+                "Ouvrir le brouillon",
+                "Afficher la clause 4.2",
+                "Afficher le rapport",
+                "Afficher le sinistre 62850"
+              ]
+            }
+          ],
+          "pause": "Mettre l’animation en pause",
+          "play": "Lancer l’animation"
+        }
       },
       "keys": {
         "heading": "Un coéquipier pour tous",

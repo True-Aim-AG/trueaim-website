@@ -37,8 +37,8 @@ export default async function SecurityPage({ params }: { params: Promise<{ local
             <section>
               <h2 className="font-display text-[28px] font-bold text-strong mt-14 mb-4">Compliance-Rahmenwerke</h2>
               <ul className="list-disc pl-6 marker:text-accent text-body leading-[1.6] space-y-2">
-                <li><strong className="text-strong">ISO/IEC 27001:2022</strong>: zertifiziert durch A-LIGN, Zertifikat ISMS-TR-090426, ausgestellt am 4. September 2026, gültig bis 4. September 2029.</li>
-                <li><strong className="text-strong">SOC 2 Type II</strong>: unser Bericht (Security, 1. Mai bis 31. Juli 2026) ist unter NDA erhältlich.</li>
+                <li><strong className="text-strong">ISO/IEC 27001:2022</strong>: zertifiziert durch A-LIGN, Zertifikat ISMS-TR-090426.</li>
+                <li><strong className="text-strong">SOC 2 Type II</strong>: geprüft.</li>
                 <li><strong className="text-strong">Schweizer DSG</strong> und <strong className="text-strong">DSGVO</strong>: als Auftragsverarbeiter für Kundendaten daran ausgerichtet.</li>
                 <li><strong className="text-strong">EU AI Act</strong>: technische Dokumentation (AI Technical File) für den Automated Coverage Check wird geführt; der aktuelle Stand der Vorbereitung ist dokumentiert und wird nachverfolgt.</li>
               </ul>

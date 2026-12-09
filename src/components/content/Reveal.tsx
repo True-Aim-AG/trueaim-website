@@ -19,10 +19,9 @@ export function Reveal({
   className?: string;
   as?: "div" | "li";
 }) {
+  // The exported page already carries the hidden start state, so under reduced motion the block
+  // must still be shown: it appears at once, without the rise and the fade.
   const reduced = useReducedMotion();
-  if (reduced) {
-    return as === "li" ? <li className={className}>{children}</li> : <div className={className}>{children}</div>;
-  }
   const Tag = as === "li" ? motion.li : motion.div;
   return (
     <Tag
@@ -30,7 +29,7 @@ export function Reveal({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.6, delay, ease: [0.4, 0, 0.2, 1] }}
+      transition={reduced ? { duration: 0 } : { duration: 0.6, delay, ease: [0.4, 0, 0.2, 1] }}
     >
       {children}
     </Tag>

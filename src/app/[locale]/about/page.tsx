@@ -5,27 +5,28 @@ import { Link } from "@/i18n/navigation";
 import { BadgeRow, CARD, CARD_HOVER, CtaBand, ExperienceMarquee, type ExperienceLogo, PageHero, SECTION, SECTION_LILAC, SectionHead } from "@/components/content";
 import { cn } from "@/lib/utils";
 
-const team = ["reuben", "frederic", "arnaud", "alin", "kai", "henrique"] as const;
+const team = ["reuben", "frederic", "rolf", "arnaud", "alin", "kai", "henrique"] as const;
 
 // Photo and LinkedIn profile where True Aim has them; the card shows initials otherwise.
 const teamMeta: Record<(typeof team)[number], { image?: string; linkedin?: string }> = {
   reuben: { image: "/team/reuben-john.webp", linkedin: "https://www.linkedin.com/in/reubenj/" },
   frederic: { image: "/team/frederic-brunner.webp", linkedin: "https://www.linkedin.com/in/frdbrunner/" },
+  rolf: { image: "/team/rolf-schafroth.webp", linkedin: "https://www.linkedin.com/in/rolfschafroth/" },
   alin: { image: "/team/alin-koppandi.webp", linkedin: "https://www.linkedin.com/in/alinkoppandi/" },
   kai: { image: "/team/kai-praschma.webp", linkedin: "https://www.linkedin.com/in/kai-praschma/" },
   henrique: { image: "/team/henrique-ferreira.webp", linkedin: "https://www.linkedin.com/in/henriquemf213" },
   arnaud: { image: "/team/arnaud-terville.webp", linkedin: "https://www.linkedin.com/in/arnaudterville/" },
 };
 
-type Adviser = "claudio" | "ivo" | "christoph" | "dave" | "kevin" | "eric" | "dandolo" | "lukas";
+type Adviser = "claudio" | "ivo" | "christoph" | "maxence" | "dave" | "kevin" | "eric" | "dandolo" | "lukas";
 
-// Two subsections of four, so each fills one row of the four-column grid.
-const adviserGroups: { key: "insurance" | "techGrowth"; members: Adviser[] }[] = [
-  { key: "insurance", members: ["claudio", "ivo", "christoph", "dave"] },
-  { key: "techGrowth", members: ["kevin", "eric", "dandolo", "lukas"] },
+// Two subsections, each in rows: Insurance is three over two with the lower two centred, Technology and Growth is one row of four.
+const adviserGroups: { key: "insurance" | "techGrowth"; rows: Adviser[][] }[] = [
+  { key: "insurance", rows: [["claudio", "ivo", "christoph"], ["maxence", "dave"]] },
+  { key: "techGrowth", rows: [["kevin", "eric", "dandolo", "lukas"]] },
 ];
 
-const adviserMeta: Record<Adviser, { image?: string; linkedin: string }> = {
+const adviserMeta: Record<Adviser, { image?: string; linkedin?: string }> = {
   claudio: { image: "/team/claudio.png", linkedin: "https://www.linkedin.com/in/claudio-g-48073a/" },
   kevin: { image: "/team/kevin-sartori.webp", linkedin: "https://www.linkedin.com/in/sartorikevin/" },
   dave: { image: "/team/dave.png", linkedin: "https://www.linkedin.com/in/dave-stoll-07905967/" },
@@ -34,6 +35,7 @@ const adviserMeta: Record<Adviser, { image?: string; linkedin: string }> = {
   dandolo: { image: "/team/dandolo-flumini.jpg", linkedin: "https://www.linkedin.com/in/dandolo-flumini-a7971157/" },
   ivo: { image: "/team/ivo-furrer.webp", linkedin: "https://www.linkedin.com/in/ivo-furrer-41511242/" },
   christoph: { image: "/team/christoph-nabholz.webp", linkedin: "https://www.linkedin.com/in/christophnabholz/" },
+  maxence: { image: "/team/maxence-bizien.webp", linkedin: "https://www.linkedin.com/in/maxence-bizien-a53b177/" },
 };
 
 // Where the team and the advisers have worked and studied. Each logo is one
@@ -46,7 +48,7 @@ const experience = (name: string, alt: string, width: number, renderHeight: numb
   renderHeight,
 });
 
-// Three rows that run in alternating directions: seven logos, then six, then six.
+// Three rows that run in alternating directions: seven logos, then six, then seven.
 const experienceRows: { direction: "left" | "right"; logos: ExperienceLogo[] }[] = [
   {
     direction: "right",
@@ -80,6 +82,7 @@ const experienceRows: { direction: "left" | "right"; logos: ExperienceLogo[] }[]
       experience("solera", "Solera", 1639, 22),
       experience("quantexa", "Quantexa", 1285, 26),
       experience("tractable", "Tractable", 1178, 26),
+      experience("groupon", "Groupon", 1269, 22),
     ],
   },
 ];
@@ -104,10 +107,48 @@ const awardMeta: Record<(typeof awards)[number], { image: string; width: number;
   ikn: { image: "/awards/ikn-italy.png", width: 167, height: 151, renderHeight: 72 },
 };
 
+/**
+ * How each photo sits in its round frame, in percent of the frame: the photo's
+ * width and the offset of its top left corner. The values come from the place
+ * and size of the face in each photo, so every face is about the same size
+ * and in the middle of its circle. A photo is never shown smaller than the
+ * frame, so a face that fills its photo stays as large as it is.
+ */
+const FRAMES: Record<string, { width: number; left: number; top: number }> = {
+  "/team/alin-koppandi.webp": { width: 178.7, left: -40.6, top: -18.5 },
+  "/team/arnaud-terville.webp": { width: 108.2, left: -2.7, top: 0.0 },
+  "/team/christoph-nabholz.webp": { width: 100.0, left: 0.0, top: 0.0 },
+  "/team/claudio.png": { width: 140.1, left: -5.8, top: -3.7 },
+  "/team/dandolo-flumini.jpg": { width: 100.0, left: 0.0, top: 0.0 },
+  "/team/dave.png": { width: 100.0, left: 0.0, top: -0.8 },
+  "/team/eric.png": { width: 100.0, left: 0.0, top: -5.3 },
+  "/team/frederic-brunner.webp": { width: 120.4, left: -9.2, top: -29.5 },
+  "/team/henrique-ferreira.webp": { width: 161.5, left: -34.0, top: -26.2 },
+  "/team/ivo-furrer.webp": { width: 100.0, left: 0.0, top: 0.0 },
+  "/team/kai-praschma.webp": { width: 157.7, left: -26.4, top: -13.4 },
+  "/team/kevin-sartori.webp": { width: 140.0, left: -16.0, top: -4.2 },
+  "/team/lukas-lichtensteiger.webp": { width: 150.1, left: -22.9, top: -0.9 },
+  "/team/maxence-bizien.webp": { width: 120.0, left: -11.2, top: -8.8 },
+  "/team/reuben-john.webp": { width: 185.2, left: -42.1, top: -11.4 },
+  "/team/rolf-schafroth.webp": { width: 100.0, left: 0.0, top: 0.0 },
+};
+
 /** A photo, or the initials on a lilac disc where there is no photo yet. */
 function Portrait({ src, name }: { src?: string; name: string }) {
   if (src) {
-    return <Image src={src} alt={name} width={96} height={96} className="h-24 w-24 rounded-full bg-lilac object-cover grayscale" />;
+    const frame = FRAMES[src] ?? { width: 100, left: 0, top: 0 };
+    return (
+      <div className="relative h-24 w-24 overflow-hidden rounded-full bg-lilac">
+        <Image
+          src={src}
+          alt={name}
+          width={192}
+          height={192}
+          className="absolute h-auto max-w-none grayscale"
+          style={{ width: `${frame.width}%`, left: `${frame.left}%`, top: `${frame.top}%` }}
+        />
+      </div>
+    );
   }
   const initials = name
     .split(" ")
@@ -125,8 +166,11 @@ const PERSON = cn(CARD, "flex h-full flex-col gap-2.5 p-7");
 // A line break in the copy is kept, so a row of titles can break the same way.
 const ROLE = "whitespace-pre-line text-[12px] font-medium uppercase tracking-[0.1em] text-accent";
 const NAME = "font-display text-[20px] font-semibold leading-[1.3] text-strong";
-const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-3";
-const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-4";
+// Seven people: four over three, the lower three centred under the four.
+const GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2 lg:grid-cols-8";
+const ADVISER_GRID = "grid auto-rows-fr grid-cols-1 gap-[29px] md:grid-cols-2";
+// A row of advisers by its length; a row of two stands centred under a row of three.
+const ADVISER_ROW: Record<number, string> = { 4: "lg:grid-cols-4", 3: "lg:grid-cols-3", 2: "lg:mx-auto lg:w-[calc((200%-29px)/3)]" };
 const GROUP_HEADING = "mb-6 font-display text-[22px] font-semibold leading-[1.3] text-strong";
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -162,7 +206,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* Sections alternate: white, lilac, white, lilac. */}
 
-      {/* Mission */}
+      {/* Mission. Every heading on this page has the site's section gap above it, also the headings inside the team section. */}
       <section className={SECTION}>
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-[70ch] text-center">
@@ -184,11 +228,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="mx-auto max-w-7xl">
           <SectionHead heading={t("team.heading")} className="mb-10" />
           <ul className={GRID}>
-            {team.map((key) => {
+            {team.map((key, index) => {
               const name = t(`team.members.${key}.name`);
               const meta = teamMeta[key];
               return (
-                <li key={key} className={PERSON}>
+                <li key={key} className={cn(PERSON, "lg:col-span-2", index === 4 && "lg:col-start-2")}>
                   <Portrait src={meta.image} name={name} />
                   <h3 className={cn(NAME, "mt-2")}>{name}</h3>
                   <p className={ROLE}>{t(`team.members.${key}.title`)}</p>
@@ -209,12 +253,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             })}
           </ul>
 
-          <SectionHead heading={t("advisers.heading")} className="mb-10 mt-20" />
+          <SectionHead heading={t("advisers.heading")} className="mb-10 mt-24 md:mt-[160px]" />
           {adviserGroups.map((group, index) => (
             <div key={group.key} className={cn(index > 0 && "mt-14")}>
               <h3 className={GROUP_HEADING}>{t(`advisers.groups.${group.key}`)}</h3>
-              <ul className={ADVISER_GRID}>
-                {group.members.map((key) => {
+              {group.rows.map((row, rowIndex) => (
+              <ul key={row[0]} className={cn(ADVISER_GRID, ADVISER_ROW[row.length], rowIndex > 0 && "mt-[29px]")}>
+                {row.map((key) => {
                   const name = t(`advisers.members.${key}.name`);
                   const meta = adviserMeta[key];
                   return (
@@ -223,23 +268,27 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                       <h4 className={cn(NAME, "mt-2")}>{name}</h4>
                       <p className={ROLE}>{t(`advisers.members.${key}.title`)}</p>
                       <p className="text-[15px] leading-[1.55] text-muted">{t(`advisers.members.${key}.bio`)}</p>
-                      <a
-                        href={meta.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-accent hover:underline"
-                      >
-                        <Linkedin strokeWidth={1.5} className="h-4 w-4" />
-                        {t("team.linkedin")}
-                      </a>
+                      {meta.linkedin && (
+                        <a
+                          href={meta.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-accent hover:underline"
+                        >
+                          <Linkedin strokeWidth={1.5} className="h-4 w-4" />
+                          {t("team.linkedin")}
+                        </a>
+                      )}
                     </li>
                   );
                 })}
               </ul>
+              ))}
             </div>
           ))}
 
-          <SectionHead heading={t("experience.heading")} className="mb-10 mt-20" />
+          {/* The logo rows sit midway between their heading and the Partners heading (measured on the visible text and logos, not the boxes). */}
+          <SectionHead heading={t("experience.heading")} className="mt-24 mb-[77px] md:mt-[160px] md:mb-[102px]" />
           <ExperienceMarquee rows={experienceRows} labels={{ pause: t("experience.pause"), play: t("experience.play") }} />
         </div>
       </section>

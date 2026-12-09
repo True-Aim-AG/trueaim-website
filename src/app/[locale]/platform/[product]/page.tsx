@@ -15,25 +15,33 @@ import {
   type HeroTexture,
   type KeyFact,
   type Tone,
+  type HeroButton,
 } from "@/components/content";
+import { ButtonLink } from "@/components/brand/Button";
+import { CARD, section } from "@/components/content/surface";
+import { cn } from "@/lib/utils";
 import {
-  ClaimScene,
-  FlowScene,
+  CoverageGlassScene,
+  DamageGlassScene,
+  MandateGlassScene,
+  PartiesGlassScene,
   HeroLoop,
-  InvoiceScene,
-  LineBenchScene,
-  OtusPrompts,
-  RecordScene,
-  ReportScene,
+  InvoiceGlassScene,
+  LineBenchGlassScene,
+  OtusGlassScene,
+  RecordGlassScene,
+  ScopeGlassScene,
   productIcons,
-  type ClaimSceneData,
-  type FlowSceneData,
+  type CoverageGlassData,
+  type DamageGlassData,
+  type FlowGlassData,
   type HeroLoopData,
-  type InvoiceSceneData,
-  type LineBenchSceneData,
-  type OtusPrompt,
-  type RecordSceneData,
-  type ReportSceneData,
+  type InvoiceGlassData,
+  type LineBenchGlassData,
+  type OtusGlassData,
+  type RecordGlassData,
+  type RoutingGlassData,
+  type ScopeGlassData,
 } from "@/components/products";
 import type { BrandIconName } from "@/components/brand/BrandIcon";
 import { PageSeo } from "@/components/seo/PageSeo";
@@ -65,6 +73,7 @@ const icons: Record<string, BrandIconName[]> = {
   invoiceFeatures: ["data", "structured-data", "match", "document", "control", "learning-loop"],
   otusFeatures: ["workflow", "process", "document", "decision", "learning-loop", "match", "extraction", "structure"],
   damageSteps: ["ingestion", "extraction", "process", "match"],
+  damageFeatures: ["document", "human-review", "data", "workflow", "upload", "rules"],
 };
 
 /** The brand texture and crop behind each hero, as the prototype assigns them. */
@@ -81,7 +90,7 @@ const nextTone: Record<Product["key"], Tone> = {
   dataExtraction: "white",
   claimsDecisioning: "tint",
   invoiceBenchmarking: "tint",
-  damageReporting: "tint",
+  damageReporting: "white",
   otus: "white",
 };
 
@@ -112,25 +121,18 @@ function visual(product: Product, t: Translate) {
         />
       );
     case "claimsDecisioning":
-      return <ClaimScene data={t.raw(`${key}.hero.scene`) as ClaimSceneData} hero />;
+      return <CoverageGlassScene data={t.raw(`${key}.hero.scene`) as CoverageGlassData} />;
     case "invoiceBenchmarking":
-      return <InvoiceScene data={t.raw(`${key}.hero.scene`) as InvoiceSceneData} hero />;
+      return <InvoiceGlassScene data={t.raw(`${key}.hero.scene`) as InvoiceGlassData} />;
     case "damageReporting":
-      return <ReportScene data={t.raw(`${key}.hero.scene`) as ReportSceneData} hero />;
+      return <DamageGlassScene data={t.raw(`${key}.hero.scene`) as DamageGlassData} />;
     case "otus":
-      return (
-        <OtusPrompts
-          label={t("otus.prompts.label")}
-          youLabel={t("otus.prompts.youLabel")}
-          otusLabel={t("otus.prompts.otusLabel")}
-          prompts={t.raw("otus.prompts.items") as OtusPrompt[]}
-          hero
-        />
-      );
+      // Otus has no side-by-side hero: its scene runs across the page (see the default export).
+      return null;
   }
 }
 
-function sections(product: Product, t: Translate) {
+function sections(product: Product, t: Translate, buttons: HeroButton[]) {
   const key = product.key;
   switch (key) {
     case "dataExtraction":
@@ -185,14 +187,14 @@ function sections(product: Product, t: Translate) {
             align="right"
             tone="white"
           />
-          <FigureSection heading={t(`${key}.flow.heading`)} tone="tint">
-            <FlowScene data={t.raw(`${key}.flow.scene`) as FlowSceneData} />
+          <FigureSection heading={t(`${key}.flow.heading`)} tone="tint" wide>
+            <PartiesGlassScene data={t.raw(`${key}.flow.scene`) as FlowGlassData} />
           </FigureSection>
           <SplitText heading={t(`${key}.routing.heading`)} paragraphs={[]} image={{ src: "/brand/3d/shield.webp", alt: t(`${key}.routing.heading`), width: 600, height: 600 }} imageSide="right" align="left" tone="white">
             <Points items={(t.raw(`${key}.routing.items`) as KeyFact[]).map((item) => ({ title: item.label, text: item.text }))} align="left" />
           </SplitText>
           <FigureSection id="decision-dossier" heading={t(`${key}.record.heading`)} tone="tint">
-            <RecordScene data={t.raw(`${key}.record.scene`) as RecordSceneData} />
+            <RecordGlassScene data={t.raw(`${key}.record.scene`) as RecordGlassData} />
           </FigureSection>
           <SplitText
             cap={t(`${key}.otus.cap`)}
@@ -219,7 +221,7 @@ function sections(product: Product, t: Translate) {
             tone="tint"
           />
           <FigureSection heading={t(`${key}.lineBench.heading`)} tone="white">
-            <LineBenchScene data={t.raw(`${key}.lineBench.scene`) as LineBenchSceneData} />
+            <LineBenchGlassScene data={t.raw(`${key}.lineBench.scene`) as LineBenchGlassData} />
           </FigureSection>
           <SplitText
             cap={t(`${key}.benchmark.cap`)}
@@ -237,19 +239,53 @@ function sections(product: Product, t: Translate) {
       );
     case "damageReporting":
       return (
-        <FeatureCards
-          heading={t(`${key}.steps.heading`)}
-          columns={4}
-          items={withIcons(t.raw(`${key}.steps.items`) as FeatureCard[], icons.damageSteps)}
-          tone="white"
-        />
+        <>
+          <FeatureCards
+            heading={t(`${key}.steps.heading`)}
+            oneLine
+            columns={4}
+            items={withIcons(t.raw(`${key}.steps.items`) as FeatureCard[], icons.damageSteps)}
+            tone="white"
+          />
+          <FigureSection heading={t(`${key}.scope.heading`)} tone="tint" oneLine>
+            <ScopeGlassScene data={t.raw(`${key}.scope.scene`) as ScopeGlassData} />
+          </FigureSection>
+          <FigureSection heading={t(`${key}.routing.heading`)} tone="white" wide>
+            <MandateGlassScene data={t.raw(`${key}.routing.scene`) as RoutingGlassData} />
+          </FigureSection>
+          <FeatureCards
+            heading={t(`${key}.features.heading`)}
+            items={withIcons(t.raw(`${key}.features.items`) as FeatureCard[], icons.damageFeatures)}
+            tone="tint"
+          />
+        </>
       );
     case "otus":
       return (
         <>
-          <SplitText heading={t(`${key}.keys.heading`)} paragraphs={[]} image={{ src: "/brand/3d/symbol.webp", alt: t(`${key}.features.imageAlt`), width: 420, height: 236 }} imageSide="right" align="left" tone="white">
-            <Points items={(t.raw(`${key}.keys.items`) as KeyFact[]).map((item) => ({ title: item.label, text: item.text }))} align="left" />
-          </SplitText>
+          <section className={section("white")}>
+            <div className="mx-auto max-w-7xl">
+              <div className="text-center">
+                <h1 className="font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:whitespace-nowrap md:text-[40px]">{t(`${key}.hero.title`)}</h1>
+                <p className="mx-auto mt-6 max-w-[70ch] text-[18px] leading-[30px] text-body">{t(`${key}.hero.summary`)}</p>
+              </div>
+              <ul className="mx-auto mt-14 grid max-w-5xl gap-[29px] md:grid-cols-3">
+                {(t.raw(`${key}.keys.items`) as KeyFact[]).map((item) => (
+                  <li key={item.label} className={cn(CARD, "p-7")}>
+                    <p className="font-display text-[19px] font-semibold leading-[1.3] text-strong">{item.label}</p>
+                    <p className="mt-1 text-[16px] leading-[1.55] text-muted">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-12 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap">
+                {buttons.map((button, index) => (
+                  <ButtonLink key={button.href} href={button.href} variant={index === 0 ? "primary" : "secondary"} size="lg">
+                    {button.label}
+                  </ButtonLink>
+                ))}
+              </div>
+            </div>
+          </section>
           <FeatureCards
             heading={t(`${key}.features.heading`)}
             columns={4}
@@ -311,15 +347,22 @@ export default async function ProductPage({ params }: Props) {
           summary: t(`${key}.hero.summary`),
           buttons,
           visual: visual(product, t),
-          visualWidth: key === "dataExtraction" ? 680 : undefined,
+          visualWidth: 620,
           texture: textures[key],
         }}
+        heroSlot={
+          key === "otus" ? (
+            <section>
+              <OtusGlassScene data={t.raw(`${key}.hero.scene`) as OtusGlassData} bleed />
+            </section>
+          ) : undefined
+        }
         faq={{ heading: faqHeading, items: faqs }}
         related={{ heading: t("common.relatedHeading"), links: related }}
         cta={{ heading: t(`${key}.cta.heading`), lede: t(`${key}.cta.lede`), buttons: ctaButtons }}
         nextTone={nextTone[key]}
       >
-        {sections(product, t)}
+        {sections(product, t, buttons)}
       </ProductTemplate>
     </>
   );
