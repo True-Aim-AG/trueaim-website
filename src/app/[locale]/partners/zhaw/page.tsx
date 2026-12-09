@@ -165,14 +165,14 @@ export default async function ZHAWPage({ params }: { params: Promise<{ locale: s
 
       {/* CTA Section */}
       <section data-theme="dark" className="bg-page-tint px-6 py-20 md:py-[120px]">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-7xl text-center">
           <h2 className="font-display text-[30px] font-bold leading-[1.15] text-strong text-balance md:text-[40px] mb-6">
             {t("cta.heading")}
           </h2>
-          <p className="mt-6 max-w-[62ch] text-[18px] leading-[30px] text-body mb-10">
+          <p className="mt-6 mx-auto max-w-[62ch] text-[18px] leading-[30px] text-body mb-10">
             {t("cta.description")}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col justify-center sm:flex-row gap-4">
             <ButtonLink href="/" variant="primary" size="lg">
               {t("cta.exploreTech")}
               <ArrowRight strokeWidth={1.5} className="w-5 h-5" />
