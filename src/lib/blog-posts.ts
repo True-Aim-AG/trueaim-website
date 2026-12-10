@@ -14,6 +14,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "first-notice-of-loss-priced-estimate",
+    author: "reuben-john",
+    title: "What an insurer can have at first notice of loss: a priced estimate and a full scope of work",
+    excerpt:
+      "What a property insurer can have at first notice of loss with AI Damage Assessment & Reporting: a priced estimate, a full scope of work and a reasoned basis for the reserve.",
+    publishedIso: "2026-12-08T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "5 min read",
+    category: "Claims Automation",
+    tags: ["First Notice of Loss", "Damage Assessment", "Property Claims", "Claims AI"],
+  },
+  {
     slug: "automated-coverage-check",
     author: "frederic-brunner",
     title: "How an automated coverage check is completed in minutes",
