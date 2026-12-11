@@ -14,6 +14,18 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "repair-invoice-overcharging",
+    author: "arnaud-terville",
+    title: "Why most overcharging on repair invoices goes unchecked",
+    excerpt:
+      "Why overcharging on property repair invoices slips past the claims audit, the three kinds found most often, and how every quote and invoice line can be checked.",
+    publishedIso: "2026-12-14T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "4 min read",
+    category: "Claims Integrity",
+    tags: ["Claims Audit", "Invoice Benchmarking", "Property Claims", "Supplier Management"],
+  },
+  {
     slug: "claims-leakage",
     author: "reuben-john",
     title: "What is claims leakage, and how do insurers measure it?",
