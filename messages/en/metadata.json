@@ -258,6 +258,15 @@
       "ogDescription": "Why an inconsistency found at first notification costs a question, while the same finding after payment becomes a recovery case, and how claims teams flag it for review.",
       "updated": "2026-12-08"
     },
+    "/blog/repair-invoice-overcharging": {
+      "title": "Claims audit: why repair invoice overcharging goes unchecked | True Aim",
+      "description": "Why overcharging on property repair invoices slips past the claims audit, the three kinds found most often, and how every quote and invoice line can be checked.",
+      "h1": "Why most overcharging on repair invoices goes unchecked",
+      "breadcrumb": "Repair invoice overcharging",
+      "ogTitle": "Why most overcharging on repair invoices goes unchecked",
+      "ogDescription": "Why overcharging on property repair invoices slips past the claims audit, the three kinds found most often, and how every quote and invoice line can be checked.",
+      "updated": "2026-12-14"
+    },
     "/blog/claims-leakage": {
       "title": "What is claims leakage, and how is it measured? | True Aim",
       "description": "Claims leakage is what an insurer pays above what it owes. Where it enters a claim, how insurers measure it today and how it can be checked before payment.",
