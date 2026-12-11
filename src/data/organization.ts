@@ -40,6 +40,10 @@ export const organization = {
     "https://www.crunchbase.com/organization/true-aim-ag",
     "https://www.wikidata.org/wiki/Q140354092",
     "https://app.dealroom.co/companies/true_aim_ag",
+    "https://www.g2.com/products/true-aim/reviews",
+    "https://www.capterra.com/p/10292581/True-Aim/",
+    "https://sourceforge.net/software/product/True-Aim/",
+    "https://slashdot.org/software/p/True-Aim/",
   ],
   contactPoint: {
     "@type": "ContactPoint",
