@@ -8,6 +8,7 @@ import { routing } from "./routing";
  * French and Italian URLs redirect to English (redirects/redirects.csv).
  */
 export const englishOnlyPaths = [
+  "/blog/repair-invoice-overcharging",
   "/blog/claims-leakage",
   "/blog/inconsistency-at-first-notification",
   "/blog/first-notice-of-loss-priced-estimate",
