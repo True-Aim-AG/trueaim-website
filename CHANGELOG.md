@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.28.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.27.0...v1.28.0) (2026-12-14)
+
+
+### Features
+
+* **blog:** article 3, what an insurer can have at first notice of loss ([#61](https://github.com/True-Aim-AG/trueaim-website/issues/61)) ([d8bf93b](https://github.com/True-Aim-AG/trueaim-website/commit/d8bf93b6d15fce5362be797c3e19295689162f8c))
+* **blog:** article 5, what is claims leakage and how do insurers measure it ([1d7bc4e](https://github.com/True-Aim-AG/trueaim-website/commit/1d7bc4ec1094a045e87bd4289873716739ed95dc))
+* **blog:** article 6, why inconsistency is cheaper to catch at first notification ([0d9fb37](https://github.com/True-Aim-AG/trueaim-website/commit/0d9fb377fbd79bb536e7737e8a9be407e9829b2e))
+* **blog:** article 7, why most overcharging on repair invoices goes unchecked ([c190965](https://github.com/True-Aim-AG/trueaim-website/commit/c190965dcc4aada1f5e1491f92bc7975e6a162de))
+* **seo:** Organization sameAs lists the G2, Capterra, SourceForge and Slashdot profiles ([#67](https://github.com/True-Aim-AG/trueaim-website/issues/67)) ([9b6ef27](https://github.com/True-Aim-AG/trueaim-website/commit/9b6ef274f2ac1097afb6e5a392ebee8b841a6d09))
+
+
+### Reverts
+
+* **blog:** take articles 3, 5, 6 and 7 back out for rework ([#69](https://github.com/True-Aim-AG/trueaim-website/issues/69)) ([3d58419](https://github.com/True-Aim-AG/trueaim-website/commit/3d58419378780183a69501113f743277adb50a73))
+
 ## [1.27.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.26.0...v1.27.0) (2026-12-09)
 
 
