@@ -14,6 +14,54 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "repair-invoice-overcharging",
+    author: "arnaud-terville",
+    title: "Why most overcharging on repair invoices goes unchecked",
+    excerpt:
+      "Why overcharging on property repair invoices slips past the claims audit, the three kinds found most often, and how every quote and invoice line can be checked.",
+    publishedIso: "2026-12-14T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "4 min read",
+    category: "Claims Integrity",
+    tags: ["Claims Audit", "Invoice Benchmarking", "Property Claims", "Supplier Management"],
+  },
+  {
+    slug: "claims-leakage",
+    author: "reuben-john",
+    title: "What is claims leakage, and how do insurers measure it?",
+    excerpt:
+      "Claims leakage is what an insurer pays above what it owes. Where it enters a claim, how insurers measure it today and how it can be checked before payment.",
+    publishedIso: "2026-12-08T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "5 min read",
+    category: "Claims Automation",
+    tags: ["Claims Leakage", "Invoice Benchmarking", "Coverage Check", "Claims AI"],
+  },
+  {
+    slug: "inconsistency-at-first-notification",
+    author: "reuben-john",
+    title: "Why inconsistency is cheaper to catch at first notification than after a claim is paid",
+    excerpt:
+      "Why an inconsistency found at first notification costs a question, while the same finding after payment becomes a recovery case, and how claims teams flag it for review.",
+    publishedIso: "2026-12-08T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "5 min read",
+    category: "Claims Integrity",
+    tags: ["Claims Integrity", "Fraud Detection", "First Notice of Loss", "Claims AI"],
+  },
+  {
+    slug: "first-notice-of-loss-priced-estimate",
+    author: "reuben-john",
+    title: "What an insurer can have at first notice of loss: a priced estimate and a full scope of work",
+    excerpt:
+      "What a property insurer can have at first notice of loss with AI Damage Assessment & Reporting: a priced estimate, a full scope of work and a reasoned basis for the reserve.",
+    publishedIso: "2026-12-08T00:00:00.000Z",
+    displayDate: "December 2026",
+    readTime: "5 min read",
+    category: "Claims Automation",
+    tags: ["First Notice of Loss", "Damage Assessment", "Property Claims", "Claims AI"],
+  },
+  {
     slug: "automated-coverage-check",
     author: "frederic-brunner",
     title: "How an automated coverage check is completed in minutes",
