@@ -347,9 +347,105 @@ test("contact drops bot submissions silently and sends them nowhere", async (t) 
     }, name);
   }
   assert.equal(sent, 0, "no bot submission reaches a destination");
-  assert.equal(logs.length, 5);
+  assert.equal(logs.filter((line) => line.startsWith("Contact form submission dropped: ")).length, 5);
   assert.ok(logs.every((line) => !line.includes("ada@example.com")), "no personal data in logs");
 
   assert.equal((await post({ ...form, website: "", elapsed_ms: 3000 }, SWA(++n), context)).status, 200);
   assert.equal(sent, 1);
+});
+
+const REQUEST_LINE = "Contact request ";
+const requestLines = (lines) => lines.filter((line) => line.startsWith(REQUEST_LINE));
+
+test("contact logs one line per request, with nothing from the form", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  process.env.HUBSPOT_PORTAL_ID = "123";
+  process.env.HUBSPOT_FORM_GUID = "form-guid";
+  const accept = async () => new Response('{"result":"success"}');
+  // Both destinations refuse the lead and echo what it holds.
+  const refuse = async (url, options) => new Response(
+    JSON.stringify({ message: options.body, errors: [{ errorType: "INVALID", message: options.body }] }), { status: 400 },
+  );
+  // Every text value is unique, so a leak of any field shows.
+  const marked = Object.fromEntries(Object.entries(lead).map(([key, value]) =>
+    [key, typeof value === "string" ? `leak-${key}` : value]));
+  const valid = {
+    ...marked, email: "leak-email@example.com", interest: "claims_decisioning", heard_about: "ai_assistant",
+    page_locale: "en", website: "",
+  };
+  const userAgent = "Mozilla/5.0 (Test)";
+
+  const cases = [
+    ["accepted", valid, accept, 200],
+    ["refused by both destinations", valid, refuse, 500],
+    ["honeypot", { ...valid, website: "leak-website" }, accept, 200],
+    ["invalid email", { ...valid, email: "leak-email" }, accept, 400],
+    ["unknown interest", { ...valid, interest: "leak-interest" }, accept, 400],
+    ["not JSON", "leak-raw-body", accept, 400],
+    ["not an object", '["leak-array"]', accept, 400],
+  ];
+  let n = 0;
+  for (const [name, body, fetchStub, status] of cases) {
+    globalThis.fetch = fetchStub;
+    const lines = [];
+    const write = (...args) => lines.push(args.map(String).join(" "));
+    const response = await registration.handler(new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "x-forwarded-for": `198.51.100.1, ${SWA(++n)}`, "user-agent": userAgent },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    }), { log: write, error: write });
+    assert.equal(response.status, status, name);
+    assert.equal(requestLines(lines).length, 1, name);
+    assert.deepEqual(JSON.parse(requestLines(lines)[0].slice(REQUEST_LINE.length)), {
+      status, method: "POST", address: `203.0.113.${n}`, userAgent,
+    }, name);
+    assert.ok(!/leak|claims_decisioning|ai_assistant/.test(lines.join("\n")), `${name}: no form value in any log line`);
+  }
+});
+
+test("contact logs a request over the limit and one that fails unexpectedly", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  const lines = [];
+  const context = { error() {}, log: (line) => lines.push(String(line)) };
+  for (let i = 0; i < 5; i++) await post("[]", SWA(1), context);
+  lines.length = 0;
+  assert.equal((await post("[]", SWA(1), context)).status, 429);
+  assert.equal(requestLines(lines).length, 1);
+  assert.match(lines[0], /"status":429/);
+
+  lines.length = 0;
+  const broken = { log: context.log, error() { throw new Error("broken"); } };
+  delete process.env.GOOGLE_SCRIPT_URL;
+  await assert.rejects(post(lead, SWA(2), broken), /broken/);
+  assert.equal(requestLines(lines).length, 1);
+  assert.match(lines[0], /"status":500/);
+});
+
+test("contact keeps the logged line whole whatever the headers hold", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  const lines = [];
+  // A plain object, because Request itself refuses a line break in a header.
+  const send = (headers) => registration.handler({
+    method: "POST", headers: { get: (name) => headers[name] ?? null }, json: async () => [],
+  }, { error() {}, log: (line) => lines.push(String(line)) });
+  const last = () => JSON.parse(lines.at(-1).slice(REQUEST_LINE.length));
+
+  await send({
+    "x-forwarded-for": "203.0.113.1:50000",
+    "user-agent": 'a\r\nContact request {"status":200}\u2028b\u2029c\u0085d\u0000e\u001b[31mf\u202eg"',
+  });
+  assert.equal(lines.length, 1);
+  assert.ok(!/[\p{C}\p{Zl}\p{Zp}]/u.test(lines[0]), "no line break or control character");
+  assert.equal(last().status, 400, "the caller cannot forge a field");
+
+  await send({ "x-forwarded-for": "9".repeat(5_000), "user-agent": "x".repeat(50_000) });
+  assert.equal(last().userAgent.length, 300);
+  assert.equal(last().address.length, 64);
+
+  await send({});
+  assert.deepEqual(last(), { status: 400, method: "POST", address: "unknown", userAgent: "" });
+  assert.equal(lines.length, 3);
 });

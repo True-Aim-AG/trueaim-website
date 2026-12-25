@@ -327,9 +327,39 @@ async function contact(request, context) {
   return json({ error: rejected?.message || GENERIC_ERROR }, { status: 500 });
 }
 
+// A header value for the request log: one line, cut to a fixed length. The
+// caller chooses the user agent, so every control, format and line separator
+// character becomes a space.
+function logValue(value, max) {
+  return (value || "").slice(0, max).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, " ").trim();
+}
+
+/**
+ * Answers the request and logs one line about it: status, method, the address
+ * Static Web Apps received it from, and the user agent. The privacy notice
+ * (section 2) lists what this log contains and says that it contains nothing
+ * from the form, so never add a value from the body here.
+ */
+async function loggedContact(request, context) {
+  let status = 500;
+  try {
+    const response = await contact(request, context);
+    status = response.status;
+    return response;
+  } finally {
+    const entry = {
+      status,
+      method: logValue(request.method, 10),
+      address: logValue(clientKey(request), 64),
+      userAgent: logValue(request.headers.get("user-agent"), 300),
+    };
+    context.log?.(`Contact request ${JSON.stringify(entry)}`);
+  }
+}
+
 app.http("contact", {
   route: "contact",
   methods: ["POST"],
   authLevel: "anonymous",
-  handler: contact,
+  handler: loggedContact,
 });
