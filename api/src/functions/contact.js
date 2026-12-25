@@ -1,16 +1,53 @@
 import { app } from "@azure/functions";
 import * as generated from "../generated-config.js";
 
-const log = new Map();
-const contactRateLimiter = {
-  isRateLimited(key, now = Date.now()) {
-    const recent = (log.get(key) || []).filter((t) => now - t < 60_000);
-    log.set(key, recent);
-    if (recent.length >= 5) return true;
-    recent.push(now);
-    return false;
-  },
-};
+// Sliding-window counters, per function instance (see AGENTS.md). Each
+// limit counts events per key inside its window.
+function windowLimiter(limit, windowMs) {
+  const seen = new Map();
+  return {
+    reset: () => seen.clear(),
+    // Records an event for key and says whether it was over the limit.
+    hit(key, now = Date.now()) {
+      const recent = (seen.get(key) || []).filter((t) => now - t < windowMs);
+      if (recent.length >= limit) {
+        seen.set(key, recent);
+        return true;
+      }
+      recent.push(now);
+      seen.set(key, recent);
+      if (seen.size > 10_000) {
+        for (const [k, times] of seen) if (!times.some((t) => now - t < windowMs)) seen.delete(k);
+      }
+      return false;
+    },
+  };
+}
+
+// Requests of any kind, per client.
+const requestLimiter = windowLimiter(5, 60_000);
+// Leads sent on to HubSpot and the sheet, per client and in total. A person
+// sends one or two; the cap keeps a script from filling the mailbox.
+const clientSendLimiter = windowLimiter(3, 60 * 60_000);
+const totalSendLimiter = windowLimiter(20, 60 * 60_000);
+
+// Tests start each case with empty counters.
+export function resetLimits() {
+  for (const limiter of [requestLimiter, clientSendLimiter, totalSendLimiter]) limiter.reset();
+}
+
+// Static Web Apps appends the address it received the request from, as
+// ip:port, to x-forwarded-for. Earlier entries come from the client and can
+// be anything, so the client key is the last entry without its port.
+function clientKey(request) {
+  const forwarded = request.headers.get("x-forwarded-for") || "";
+  const last = forwarded.split(",").pop().trim();
+  if (!last) return "unknown";
+  const bracketed = last.match(/^\[([^\]]+)\]/);
+  if (bracketed) return bracketed[1];
+  // One colon means ipv4:port; more is a bare IPv6 address.
+  return last.split(":").length === 2 ? last.split(":")[0] : last;
+}
 
 // Global headers from staticwebapp.config.json do not apply to API responses,
 // so the function sets the same security headers itself.
@@ -26,6 +63,7 @@ function json(jsonBody, { status = 200 } = {}) {
 }
 
 const GENERIC_ERROR = "Failed to submit form. Please try again.";
+const TOO_MANY = "Too many requests. Please try again later.";
 
 // A person needs longer than this to fill in the form; a bot posts at once.
 const MIN_FILL_MS = 3_000;
@@ -39,6 +77,89 @@ function spamReason(body) {
   const elapsed = body.elapsed_ms;
   if (typeof elapsed !== "number" || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return "fill time";
   return "";
+}
+
+// The fields the form sends, as ContactForm.tsx and first-touch.ts build
+// them. Any other key is dropped before a destination sees the lead.
+// [key, required, max length, allowed values]
+const INTERESTS = ["claims_decisioning", "invoice_benchmarking", "damage_reporting", "otus", "other"];
+const HEARD_ABOUT = ["ai_assistant", "search_engine", "linkedin", "referral", "industry_event", "other"];
+const LOCALES = ["en", "de", "fr", "it"];
+const SINGLE_LINE_FIELDS = [
+  ["firstName", true, 200],
+  ["lastName", true, 200],
+  ["email", true, 254],
+  ["company", true, 200],
+  ["jobTitle", true, 200],
+  ["country", true, 200],
+  ["interest", true, 50, INTERESTS],
+  ["heard_about", false, 50, HEARD_ABOUT],
+  ["claimsVolume", false, 200],
+  ["landing_page", false, 2000],
+  ["referrer", false, 2000],
+  ["utm_source", false, 200],
+  ["utm_medium", false, 200],
+  ["utm_campaign", false, 200],
+  ["utm_term", false, 200],
+  ["utm_content", false, 200],
+  ["page_locale", false, 5, LOCALES],
+  ["page_uri", false, 2000],
+  ["page_name", false, 300],
+  ["hutk", false, 100],
+];
+const MESSAGE_MAX = 10_000;
+
+// No control characters at all in a single-line field; a message may hold
+// line breaks and tabs.
+const CONTROL = /[\u0000-\u001f\u007f\u2028\u2029]/;
+const MESSAGE_CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+const EMAIL = /^[^\s@"<>()[\]\\,;:]+@[^\s@"<>()[\]\\,;:]+\.[a-z0-9-]{2,}$/i;
+
+/**
+ * Checks a submission against the form. Returns { lead } with the fields to
+ * send on, or { reason } naming the first field that failed. Optional fields may be missing or empty; required
+ * fields are non-empty strings. Every value keeps its trimmed form.
+ */
+function validateLead(body) {
+  const lead = {};
+  for (const [key, required, max, allowed] of SINGLE_LINE_FIELDS) {
+    const value = body[key];
+    if (value === undefined || value === null || value === "") {
+      if (required) return { reason: `missing ${key}` };
+      continue;
+    }
+    if (typeof value !== "string") return { reason: `type ${key}` };
+    const trimmed = value.trim();
+    if (!trimmed) {
+      if (required) return { reason: `missing ${key}` };
+      continue;
+    }
+    if (trimmed.length > max) return { reason: `length ${key}` };
+    if (CONTROL.test(trimmed)) return { reason: `control ${key}` };
+    if (allowed && !allowed.includes(trimmed)) return { reason: `value ${key}` };
+    lead[key] = trimmed;
+  }
+  if (!EMAIL.test(lead.email)) return { reason: "email" };
+  if (body.message !== undefined && body.message !== null && body.message !== "") {
+    if (typeof body.message !== "string") return { reason: "type message" };
+    const message = body.message.trim();
+    if (message.length > MESSAGE_MAX) return { reason: "length message" };
+    if (MESSAGE_CONTROL.test(message)) return { reason: "control message" };
+    if (message) lead.message = message;
+  }
+  if (body.consent !== true) return { reason: "consent" };
+  lead.consent = true;
+  return { lead };
+}
+
+// A sheet reads a cell that starts with one of these as a formula. A leading
+// apostrophe makes it text. Only the sheet copy is changed.
+function sheetSafe(lead) {
+  const safe = {};
+  for (const [key, value] of Object.entries(lead)) {
+    safe[key] = typeof value === "string" && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  }
+  return safe;
 }
 
 // Each destination gets this long, well inside the 45 s Static Web Apps API
@@ -112,7 +233,7 @@ async function submitToSheet(body, scriptUrl) {
   const response = await fetch(scriptUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...body, lead_source: body.heard_about }),
+    body: JSON.stringify({ ...sheetSafe(body), lead_source: body.heard_about }),
     redirect: "follow",
     signal: AbortSignal.timeout(SINK_TIMEOUT_MS),
   });
@@ -140,14 +261,8 @@ async function submitToSheet(body, scriptUrl) {
  * skipped while its configuration is empty.
  */
 async function contact(request, context) {
-  const forwarded = request.headers.get("x-forwarded-for");
-  const ip = forwarded?.split(",")[0]?.trim() || "unknown";
-  if (contactRateLimiter.isRateLimited(ip)) {
-    return json(
-      { error: "Too many requests. Please try again later." },
-      { status: 429 }
-    );
-  }
+  const client = clientKey(request);
+  if (requestLimiter.hit(client)) return json({ error: TOO_MANY }, { status: 429 });
 
   // The deploy workflow writes generated-config.js from GitHub repository
   // variables; an application setting, if ever set, takes precedence.
@@ -183,12 +298,21 @@ async function contact(request, context) {
     context.log?.(`Contact form submission dropped: ${spam}`);
     return json({ success: true });
   }
-  delete body.website;
-  delete body.elapsed_ms;
+
+  const { lead, reason } = validateLead(body);
+  if (!lead) {
+    context.log?.(`Contact form submission rejected: ${reason}`);
+    return json({ error: GENERIC_ERROR }, { status: 400 });
+  }
+
+  if (clientSendLimiter.hit(client) || totalSendLimiter.hit("all")) {
+    context.log?.("Contact form submission refused: send limit");
+    return json({ error: TOO_MANY }, { status: 429 });
+  }
 
   const sinks = [];
-  if (hubspotConfigured) sinks.push(["HubSpot", submitToHubSpot(body, hubspot)]);
-  if (scriptUrl) sinks.push(["Sheet", submitToSheet(body, scriptUrl)]);
+  if (hubspotConfigured) sinks.push(["HubSpot", submitToHubSpot(lead, hubspot)]);
+  if (scriptUrl) sinks.push(["Sheet", submitToSheet(lead, scriptUrl)]);
   const results = await Promise.all(
     sinks.map(([name, pending]) => pending.catch((error) => ({ ok: false, reason: `${name} ${error?.message || "error"}` }))),
   );

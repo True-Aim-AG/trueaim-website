@@ -1,88 +1,233 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { beforeEach, test } from "node:test";
 import { app } from "@azure/functions";
 
 let registration;
 const stripHeaders = (response) => { const { headers, ...rest } = response; return rest; };
 const originalHttp = app.http;
 app.http = (name, options) => { registration = { name, ...options }; };
-await import("../src/functions/contact.js");
+const { resetLimits } = await import("../src/functions/contact.js");
 app.http = originalHttp;
 
-test("contact preserves the original proxy and rate-limit contract", async (t) => {
+beforeEach(() => resetLimits());
+
+const ENV_KEYS = ["GOOGLE_SCRIPT_URL", "HUBSPOT_PORTAL_ID", "HUBSPOT_FORM_GUID"];
+function restoreAfter(t) {
   const originalFetch = globalThis.fetch;
-  const originalUrl = process.env.GOOGLE_SCRIPT_URL;
+  const saved = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
   t.after(() => {
     globalThis.fetch = originalFetch;
-    if (originalUrl === undefined) delete process.env.GOOGLE_SCRIPT_URL;
-    else process.env.GOOGLE_SCRIPT_URL = originalUrl;
-  });
-  assert.equal(registration.route, "contact");
-  assert.deepEqual(registration.methods, ["POST"]);
-  assert.equal(registration.authLevel, "anonymous");
-  const context = { error() {} };
-  const request = (ip) => new Request("http://localhost/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-forwarded-for": ip },
-    body: JSON.stringify({ name: "Test", website: "", elapsed_ms: 5000 }),
-  });
-  const submit = (ip) => registration.handler(request(ip), context);
-
-  delete process.env.GOOGLE_SCRIPT_URL;
-  assert.deepEqual(stripHeaders(await submit("missing-config")), {
-    status: 500, jsonBody: { error: "Form submission is not configured" },
-  });
-  process.env.GOOGLE_SCRIPT_URL = "https://example.invalid/test";
-  globalThis.fetch = async (url, options) => {
-    assert.equal(url, process.env.GOOGLE_SCRIPT_URL);
-    assert.equal(options.method, "POST");
-    assert.equal(options.redirect, "follow");
-    assert.deepEqual(JSON.parse(options.body), { name: "Test" }, "spam checks stay out of the sheet");
-    return new Response('{"result":"success"}');
-  };
-  assert.deepEqual(stripHeaders(await submit("success")), { status: 200, jsonBody: { success: true } });
-  globalThis.fetch = async () => new Response("<html>Success</html>");
-  assert.deepEqual(stripHeaders(await submit("html")), { status: 200, jsonBody: { success: true } });
-  globalThis.fetch = async () => new Response('{"message":"Rejected"}');
-  assert.deepEqual(stripHeaders(await submit("rejected")), { status: 500, jsonBody: { error: "Rejected" } });
-  globalThis.fetch = async () => new Response("Bad gateway", { status: 502 });
-  assert.deepEqual(stripHeaders(await submit("bad-response")), {
-    status: 500, jsonBody: { error: "Failed to submit form. Please try again." },
-  });
-  globalThis.fetch = async () => new Response('{"result":"success"}');
-  for (let i = 0; i < 5; i++) assert.equal((await submit("limited, proxy-" + i)).status, 200);
-  assert.deepEqual(stripHeaders(await submit("limited, another-proxy")), {
-    status: 429, jsonBody: { error: "Too many requests. Please try again later." },
-  });
-  assert.equal((await submit("different-client")).status, 200);
-});
-
-test("contact sends leads to HubSpot and the sheet and succeeds when either accepts", async (t) => {
-  const originalFetch = globalThis.fetch;
-  const saved = { ...process.env };
-  t.after(() => {
-    globalThis.fetch = originalFetch;
-    for (const key of ["GOOGLE_SCRIPT_URL", "HUBSPOT_PORTAL_ID", "HUBSPOT_FORM_GUID"]) {
+    for (const key of ENV_KEYS) {
       if (saved[key] === undefined) delete process.env[key];
       else process.env[key] = saved[key];
     }
   });
-  const errors = [];
-  const context = { error: (message) => errors.push(String(message)) };
-  const lead = {
-    firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", company: "Insurer AG",
-    jobTitle: "Head of Claims", country: "Switzerland", interest: "claimeval", message: "",
-    heard_about: "ai_assistant", landing_page: "https://trueaim.ai/en/technology/", referrer: "https://chatgpt.com/",
-    utm_source: "linkedin", utm_medium: "", utm_campaign: "", utm_term: "", utm_content: "",
-    page_locale: "en", page_uri: "https://trueaim.ai/en/contact/", page_name: "Contact | True Aim",
-    hutk: "0123456789abcdef0123456789abcdef", consent: true, website: "", elapsed_ms: 12_000,
-  };
-  const submit = (ip, body = lead) => registration.handler(new Request("http://localhost/api/contact", {
+}
+
+// A submission exactly as ContactForm.tsx sends it: the form values, the
+// first-touch fields, the page fields and the two spam checks.
+const lead = {
+  firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", company: "Insurer AG",
+  jobTitle: "Head of Claims", country: "Switzerland", interest: "claims_decisioning",
+  heard_about: "ai_assistant", claimsVolume: "", message: "", consent: true,
+  landing_page: "https://trueaim.ai/en/technology/", referrer: "https://chatgpt.com/",
+  utm_source: "linkedin", utm_medium: "", utm_campaign: "", utm_term: "", utm_content: "",
+  page_locale: "en", page_uri: "https://trueaim.ai/en/contact/", page_name: "Contact | True Aim",
+  hutk: "0123456789abcdef0123456789abcdef", website: "", elapsed_ms: 12_000,
+};
+
+const SWA = (n = 1) => `203.0.113.${n}:5${String(n).padStart(4, "0")}`;
+const post = (body, forwarded = SWA(), context = { error() {}, log() {} }) =>
+  registration.handler(new Request("http://localhost/api/contact", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-forwarded-for": ip },
+    headers: { "Content-Type": "application/json", "x-forwarded-for": forwarded },
     body: typeof body === "string" ? body : JSON.stringify(body),
   }), context);
 
+test("contact keeps its route and answers when nothing is configured", async (t) => {
+  restoreAfter(t);
+  assert.equal(registration.route, "contact");
+  assert.deepEqual(registration.methods, ["POST"]);
+  assert.equal(registration.authLevel, "anonymous");
+  for (const key of ENV_KEYS) delete process.env[key];
+  assert.deepEqual(stripHeaders(await post(lead)), {
+    status: 500, jsonBody: { error: "Form submission is not configured" },
+  });
+});
+
+test("contact sends a normal form submission to the sheet", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://example.invalid/test";
+  let sent;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, process.env.GOOGLE_SCRIPT_URL);
+    assert.equal(options.method, "POST");
+    assert.equal(options.redirect, "follow");
+    sent = JSON.parse(options.body);
+    return new Response('{"result":"success"}');
+  };
+  assert.deepEqual(stripHeaders(await post(lead)), { status: 200, jsonBody: { success: true } });
+  assert.equal(sent.email, "ada@example.com");
+  assert.equal(sent.interest, "claims_decisioning");
+  assert.equal(sent.consent, true);
+  assert.equal(sent.lead_source, "ai_assistant");
+  assert.equal("website" in sent, false, "spam checks stay out of the sheet");
+  assert.equal("elapsed_ms" in sent, false);
+  assert.equal("claimsVolume" in sent, false, "empty optional fields are left out");
+
+  globalThis.fetch = async () => new Response("<html>Success</html>");
+  assert.deepEqual(stripHeaders(await post(lead, SWA(2))), { status: 200, jsonBody: { success: true } });
+  globalThis.fetch = async () => new Response('{"message":"Rejected"}');
+  assert.deepEqual(stripHeaders(await post(lead, SWA(3))), { status: 500, jsonBody: { error: "Rejected" } });
+  globalThis.fetch = async () => new Response("Bad gateway", { status: 502 });
+  assert.deepEqual(stripHeaders(await post(lead, SWA(4))), {
+    status: 500, jsonBody: { error: "Failed to submit form. Please try again." },
+  });
+});
+
+test("contact rejects a submission that does not match the form and sends it nowhere", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  process.env.HUBSPOT_PORTAL_ID = "123";
+  process.env.HUBSPOT_FORM_GUID = "form-guid";
+  let sent = 0;
+  globalThis.fetch = async () => { sent++; return new Response('{"result":"success"}'); };
+  const logs = [];
+  const context = { error() {}, log: (message) => logs.push(String(message)) };
+  const without = (key) => { const copy = { ...lead }; delete copy[key]; return copy; };
+
+  const cases = {
+    "missing firstName": without("firstName"),
+    "missing lastName": without("lastName"),
+    "missing email": without("email"),
+    "missing company": without("company"),
+    "missing jobTitle": without("jobTitle"),
+    "missing country": without("country"),
+    "missing interest": without("interest"),
+    "missing consent": without("consent"),
+    "blank required field": { ...lead, company: "   " },
+    "consent not true": { ...lead, consent: "true" },
+    "object as message": { ...lead, message: { text: "hi" } },
+    "array as name": { ...lead, firstName: ["Ada"] },
+    "number as email": { ...lead, email: 42 },
+    "number as optional field": { ...lead, utm_source: 7 },
+    "invalid email": { ...lead, email: "not-an-email" },
+    "email without domain dot": { ...lead, email: "ada@example" },
+    "line break in email": { ...lead, email: "ada@example.com\nBcc: other@example.com" },
+    "carriage return in name": { ...lead, lastName: "Lovelace\rX" },
+    "line break in company": { ...lead, company: "Insurer\nAG" },
+    "line break in tracking field": { ...lead, page_name: "Contact\nTrue Aim" },
+    "unknown interest": { ...lead, interest: "anything" },
+    "unknown heard_about": { ...lead, heard_about: "anything" },
+    "unknown locale": { ...lead, page_locale: "xx" },
+    "oversized name": { ...lead, firstName: "a".repeat(201) },
+    "oversized email": { ...lead, email: `${"a".repeat(250)}@example.com` },
+    "oversized message": { ...lead, message: "x".repeat(10_001) },
+    "control character in message": { ...lead, message: "hello\u0000" },
+  };
+  let n = 0;
+  for (const [name, body] of Object.entries(cases)) {
+    // A fresh client each time, so only validation decides the answer.
+    const response = await post(body, SWA(++n), context);
+    assert.deepEqual(stripHeaders(response), {
+      status: 400, jsonBody: { error: "Failed to submit form. Please try again." },
+    }, name);
+  }
+  assert.equal(sent, 0, "no rejected submission reaches a destination");
+  assert.ok(logs.every((line) => !line.includes("ada@example.com")), "no personal data in logs");
+
+  // Within the limits the form itself allows, a lead still goes through.
+  const longest = {
+    ...lead, firstName: "a".repeat(200), message: `${"x".repeat(9_990)}\nThanks\tA.`, email: "  ada@example.com ",
+  };
+  assert.equal((await post(longest, SWA(99), context)).status, 200);
+  assert.equal(sent, 2);
+});
+
+test("contact sends only the form's fields on", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  let sent;
+  globalThis.fetch = async (url, options) => { sent = JSON.parse(options.body); return new Response('{"result":"success"}'); };
+  assert.equal((await post({ ...lead, extra: "x", name: "Test" })).status, 200);
+  assert.equal("extra" in sent, false);
+  assert.equal("name" in sent, false);
+});
+
+test("contact neutralises values a sheet would read as a formula, for the sheet only", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  process.env.HUBSPOT_PORTAL_ID = "123";
+  process.env.HUBSPOT_FORM_GUID = "form-guid";
+  const calls = {};
+  globalThis.fetch = async (url, options) => {
+    const target = String(url).includes("hsforms") ? "hubspot" : "sheet";
+    calls[target] = JSON.parse(options.body);
+    return new Response(target === "sheet" ? '{"result":"success"}' : "{}");
+  };
+  const risky = {
+    ...lead, firstName: "=1+1", lastName: "+Lovelace", company: "-Insurer", jobTitle: "@Head",
+    claimsVolume: "-5", message: "=HYPERLINK(\"x\")", email: "ada@example.com",
+  };
+  assert.equal((await post(risky)).status, 200);
+  assert.equal(calls.sheet.firstName, "'=1+1");
+  assert.equal(calls.sheet.lastName, "'+Lovelace");
+  assert.equal(calls.sheet.company, "'-Insurer");
+  assert.equal(calls.sheet.jobTitle, "'@Head");
+  assert.equal(calls.sheet.claimsVolume, "'-5");
+  assert.equal(calls.sheet.message, "'=HYPERLINK(\"x\")");
+  assert.equal(calls.sheet.email, "ada@example.com", "a safe value is unchanged");
+  assert.equal(calls.sheet.consent, true);
+  const fields = Object.fromEntries(calls.hubspot.fields.map((field) => [field.name, field.value]));
+  assert.equal(fields.firstname, "=1+1", "HubSpot gets the value as typed");
+  assert.equal(fields.message, "=HYPERLINK(\"x\")");
+});
+
+test("contact keys the rate limit on the address Static Web Apps adds", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  globalThis.fetch = async () => new Response('{"result":"success"}');
+  // The client chooses every entry but the last; the platform appends
+  // ip:port, and the port changes with each connection.
+  const spam = { ...lead, website: "filled" };
+  for (let i = 0; i < 5; i++) {
+    assert.equal((await post(spam, `198.51.100.${i}, 203.0.113.7:${40_000 + i}`)).status, 200);
+  }
+  assert.deepEqual(stripHeaders(await post(spam, "198.51.100.99, 203.0.113.7:49999")), {
+    status: 429, jsonBody: { error: "Too many requests. Please try again later." },
+  });
+  assert.equal((await post(spam, "198.51.100.99, 203.0.113.8:40000")).status, 200, "another client is not limited");
+  for (let i = 0; i < 5; i++) assert.equal((await post(spam, `[2001:db8::1]:${40_000 + i}`)).status, 200);
+  assert.equal((await post(spam, "[2001:db8::1]:41000")).status, 429, "IPv6 with a port");
+  for (let i = 0; i < 5; i++) assert.equal((await post(spam, "2001:db8::2")).status, 200);
+  assert.equal((await post(spam, "2001:db8::2")).status, 429, "bare IPv6");
+});
+
+test("contact caps the leads it sends on, per client and in total", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  let sent = 0;
+  globalThis.fetch = async () => { sent++; return new Response('{"result":"success"}'); };
+  const clock = t.mock.timers;
+  clock.enable({ apis: ["Date"], now: 1_000_000 });
+  const minute = () => clock.tick(61_000);
+
+  for (let i = 0; i < 3; i++) { assert.equal((await post(lead, SWA(1))).status, 200); minute(); }
+  assert.equal((await post(lead, SWA(1))).status, 429, "a fourth lead in an hour from one client");
+  assert.equal(sent, 3);
+
+  // 20 leads an hour in total from this instance, however many clients.
+  for (let n = 2; sent < 20; n++) assert.equal((await post(lead, SWA(n))).status, 200);
+  assert.equal((await post(lead, SWA(200))).status, 429);
+  assert.equal(sent, 20);
+  clock.tick(60 * 60_000);
+  assert.equal((await post(lead, SWA(201))).status, 200, "the window moves on");
+});
+
+test("contact sends leads to HubSpot and the sheet and succeeds when either accepts", async (t) => {
+  restoreAfter(t);
+  const errors = [];
+  const context = { error: (message) => errors.push(String(message)), log() {} };
   process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
   process.env.HUBSPOT_PORTAL_ID = "123";
   process.env.HUBSPOT_FORM_GUID = "form-guid";
@@ -92,16 +237,19 @@ test("contact sends leads to HubSpot and the sheet and succeeds when either acce
     calls[target] = { url: String(url), body: JSON.parse(options.body) };
     return handlers[target]();
   };
+  let n = 0;
+  const submit = (body = lead) => post(body, SWA(++n), context);
 
   globalThis.fetch = route({
     hubspot: () => new Response('{"inlineMessage":"Thanks"}'),
     sheet: () => new Response('{"result":"success"}'),
   });
-  assert.deepEqual(stripHeaders(await submit("both-ok")), { status: 200, jsonBody: { success: true } });
+  assert.deepEqual(stripHeaders(await submit()), { status: 200, jsonBody: { success: true } });
   assert.equal(calls.hubspot.url, "https://api-eu1.hsforms.com/submissions/v3/integration/submit/123/form-guid");
   const fields = Object.fromEntries(calls.hubspot.body.fields.map((field) => [field.name, field.value]));
   assert.equal(fields.email, "ada@example.com");
   assert.equal(fields.jobtitle, "Head of Claims");
+  assert.equal(fields.interest, "claims_decisioning");
   assert.equal(fields.heard_about, "ai_assistant");
   assert.equal(fields.first_referrer, "https://chatgpt.com/");
   assert.equal(fields.utm_source, "linkedin");
@@ -118,7 +266,7 @@ test("contact sends leads to HubSpot and the sheet and succeeds when either acce
     hubspot: () => new Response('{"status":"error","errors":[{"errorType":"FIELD_NOT_IN_FORM_DEFINITION","message":"ada@example.com"}]}', { status: 400 }),
     sheet: () => new Response('{"result":"success"}'),
   });
-  assert.equal((await submit("hubspot-down")).status, 200);
+  assert.equal((await submit()).status, 200);
   assert.ok(errors.some((message) => message.includes("HubSpot 400 FIELD_NOT_IN_FORM_DEFINITION")));
   assert.ok(errors.every((message) => !message.includes("ada@example.com")), "no personal data in logs");
 
@@ -126,50 +274,37 @@ test("contact sends leads to HubSpot and the sheet and succeeds when either acce
     hubspot: () => new Response('{"inlineMessage":"Thanks"}'),
     sheet: () => { throw new Error("network"); },
   });
-  assert.equal((await submit("sheet-down")).status, 200);
+  assert.equal((await submit()).status, 200);
 
   globalThis.fetch = route({
     hubspot: () => new Response("{}", { status: 500 }),
     sheet: () => new Response("Bad gateway", { status: 502 }),
   });
-  assert.deepEqual(stripHeaders(await submit("all-down")), {
+  assert.deepEqual(stripHeaders(await submit()), {
     status: 500, jsonBody: { error: "Failed to submit form. Please try again." },
   });
 
-  const bad = { ...lead, hutk: "not-a-token" };
   globalThis.fetch = route({ hubspot: () => new Response("{}"), sheet: () => new Response('{"result":"success"}') });
-  await submit("bad-hutk", bad);
+  await submit({ ...lead, hutk: "not-a-token" });
   assert.equal("hutk" in calls.hubspot.body.context, false);
 
   delete process.env.GOOGLE_SCRIPT_URL;
   calls.sheet = undefined;
-  assert.equal((await submit("hubspot-only")).status, 200);
+  assert.equal((await submit()).status, 200);
   assert.equal(calls.sheet, undefined);
 
-  assert.equal((await submit("bad-json", "{not json")).status, 400);
+  assert.equal((await submit("{not json")).status, 400);
+  assert.equal((await submit("[1,2]")).status, 400);
 });
 
 test("contact bounds each destination and sends the whole message to HubSpot", async (t) => {
-  const originalFetch = globalThis.fetch;
-  const saved = { ...process.env };
-  t.after(() => {
-    globalThis.fetch = originalFetch;
-    for (const key of ["GOOGLE_SCRIPT_URL", "HUBSPOT_PORTAL_ID", "HUBSPOT_FORM_GUID"]) {
-      if (saved[key] === undefined) delete process.env[key];
-      else process.env[key] = saved[key];
-    }
-  });
+  restoreAfter(t);
   process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
   process.env.HUBSPOT_PORTAL_ID = "123";
   process.env.HUBSPOT_FORM_GUID = "form-guid";
   const errors = [];
-  const context = { error: (message) => errors.push(String(message)) };
+  const context = { error: (message) => errors.push(String(message)), log() {} };
   const message = "x".repeat(5000);
-  const submit = (ip) => registration.handler(new Request("http://localhost/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-forwarded-for": ip },
-    body: JSON.stringify({ email: "a@example.com", heard_about: "other", message, website: "", elapsed_ms: 5000 }),
-  }), context);
 
   const signals = [];
   let hubspotBody;
@@ -182,7 +317,7 @@ test("contact bounds each destination and sends the whole message to HubSpot", a
     }
     return new Response('{"result":"success"}');
   };
-  assert.deepEqual(stripHeaders(await submit("timeout")), { status: 200, jsonBody: { success: true } });
+  assert.deepEqual(stripHeaders(await post({ ...lead, message }, SWA(), context)), { status: 200, jsonBody: { success: true } });
   assert.equal(signals.length, 2);
   assert.ok(signals.every((signal) => signal instanceof AbortSignal), "every destination has a timeout signal");
   assert.ok(errors.some((line) => line.includes("HubSpot") && line.includes("timeout")));
@@ -191,37 +326,30 @@ test("contact bounds each destination and sends the whole message to HubSpot", a
 });
 
 test("contact drops bot submissions silently and sends them nowhere", async (t) => {
-  const originalFetch = globalThis.fetch;
-  const originalUrl = process.env.GOOGLE_SCRIPT_URL;
-  t.after(() => {
-    globalThis.fetch = originalFetch;
-    if (originalUrl === undefined) delete process.env.GOOGLE_SCRIPT_URL;
-    else process.env.GOOGLE_SCRIPT_URL = originalUrl;
-  });
+  restoreAfter(t);
   process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
   let sent = 0;
   globalThis.fetch = async () => { sent++; return new Response('{"result":"success"}'); };
   const logs = [];
   const context = { error() {}, log: (message) => logs.push(String(message)) };
-  const submit = (ip, extra) => registration.handler(new Request("http://localhost/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-forwarded-for": ip },
-    body: JSON.stringify({ email: "bot@example.com", ...extra }),
-  }), context);
+  const { website, elapsed_ms, ...form } = lead;
 
-  for (const [ip, extra] of [
+  let n = 0;
+  for (const [name, extra] of [
     ["honeypot", { website: "https://spam.example", elapsed_ms: 9000 }],
     ["too-fast", { website: "", elapsed_ms: 400 }],
     ["no-timer", { website: "" }],
     ["no-honeypot", { elapsed_ms: 9000 }],
     ["text-timer", { website: "", elapsed_ms: "9000" }],
   ]) {
-    assert.deepEqual(stripHeaders(await submit("spam-" + ip, extra)), { status: 200, jsonBody: { success: true } }, ip);
+    assert.deepEqual(stripHeaders(await post({ ...form, ...extra }, SWA(++n), context)), {
+      status: 200, jsonBody: { success: true },
+    }, name);
   }
   assert.equal(sent, 0, "no bot submission reaches a destination");
   assert.equal(logs.length, 5);
-  assert.ok(logs.every((line) => !line.includes("bot@example.com")), "no personal data in logs");
+  assert.ok(logs.every((line) => !line.includes("ada@example.com")), "no personal data in logs");
 
-  assert.equal((await submit("human", { website: "", elapsed_ms: 3000 })).status, 200);
+  assert.equal((await post({ ...form, website: "", elapsed_ms: 3000 }, SWA(++n), context)).status, 200);
   assert.equal(sent, 1);
 });
