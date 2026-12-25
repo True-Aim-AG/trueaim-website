@@ -88,6 +88,9 @@ function createContactSchema(t: (key: string) => string) {
   });
 }
 
+// maxLength on each control matches the limits that api/src/functions/contact.js
+// enforces, so the browser stops input before the API would reject it.
+
 // Form controls as the prototype draws them: 8px corners on a neutral field.
 const LABEL = "mb-2 block text-sm font-medium text-strong";
 const FIELD = "w-full rounded-[8px] border border-line-strong bg-ta-neutral-0 px-3.5 py-3 text-base text-body";
@@ -221,7 +224,7 @@ export function ContactForm() {
                 <label htmlFor="contact-firstName" className={LABEL}>
                   {t("form.firstName")} <span aria-hidden="true">{t("form.required")}</span>
                 </label>
-                <input {...register("firstName")} id="contact-firstName" type="text" className={FIELD} placeholder={t("form.placeholders.firstName")} />
+                <input {...register("firstName")} id="contact-firstName" maxLength={200} type="text" className={FIELD} placeholder={t("form.placeholders.firstName")} />
                 <FieldError message={errors.firstName?.message} />
               </div>
 
@@ -229,7 +232,7 @@ export function ContactForm() {
                 <label htmlFor="contact-lastName" className={LABEL}>
                   {t("form.lastName")} <span aria-hidden="true">{t("form.required")}</span>
                 </label>
-                <input {...register("lastName")} id="contact-lastName" type="text" className={FIELD} placeholder={t("form.placeholders.lastName")} />
+                <input {...register("lastName")} id="contact-lastName" maxLength={200} type="text" className={FIELD} placeholder={t("form.placeholders.lastName")} />
                 <FieldError message={errors.lastName?.message} />
               </div>
 
@@ -237,7 +240,7 @@ export function ContactForm() {
                 <label htmlFor="contact-email" className={LABEL}>
                   {t("form.workEmail")} <span aria-hidden="true">{t("form.required")}</span>
                 </label>
-                <input {...register("email")} id="contact-email" type="email" className={FIELD} placeholder={t("form.placeholders.email")} />
+                <input {...register("email")} id="contact-email" maxLength={254} type="email" className={FIELD} placeholder={t("form.placeholders.email")} />
                 <FieldError message={errors.email?.message} />
               </div>
 
@@ -245,7 +248,7 @@ export function ContactForm() {
                 <label htmlFor="contact-company" className={LABEL}>
                   {t("form.company")} <span aria-hidden="true">{t("form.required")}</span>
                 </label>
-                <input {...register("company")} id="contact-company" type="text" className={FIELD} placeholder={t("form.placeholders.company")} />
+                <input {...register("company")} id="contact-company" maxLength={200} type="text" className={FIELD} placeholder={t("form.placeholders.company")} />
                 <FieldError message={errors.company?.message} />
               </div>
 
@@ -253,7 +256,7 @@ export function ContactForm() {
                 <label htmlFor="contact-jobTitle" className={LABEL}>
                   {t("form.jobTitle")} <span aria-hidden="true">{t("form.required")}</span>
                 </label>
-                <input {...register("jobTitle")} id="contact-jobTitle" type="text" className={FIELD} placeholder={t("form.placeholders.jobTitle")} />
+                <input {...register("jobTitle")} id="contact-jobTitle" maxLength={200} type="text" className={FIELD} placeholder={t("form.placeholders.jobTitle")} />
                 <FieldError message={errors.jobTitle?.message} />
               </div>
 
@@ -314,14 +317,14 @@ export function ContactForm() {
                 <label htmlFor="contact-claimsVolume" className={LABEL}>
                   {t("form.claimsVolume")} <span className="font-normal text-subtle">{t("form.optional")}</span>
                 </label>
-                <input {...register("claimsVolume")} id="contact-claimsVolume" type="text" className={FIELD} placeholder={t("form.placeholders.claimsVolume")} />
+                <input {...register("claimsVolume")} id="contact-claimsVolume" maxLength={200} type="text" className={FIELD} placeholder={t("form.placeholders.claimsVolume")} />
               </div>
 
               <div className="sm:col-span-2">
                 <label htmlFor="contact-message" className={LABEL}>
                   {t("form.message")} <span className="font-normal text-subtle">{t("form.optional")}</span>
                 </label>
-                <textarea {...register("message")} id="contact-message" rows={5} className={cn(FIELD, "resize-none")} placeholder={t("form.placeholders.message")} />
+                <textarea {...register("message")} id="contact-message" maxLength={10000} rows={5} className={cn(FIELD, "resize-none")} placeholder={t("form.placeholders.message")} />
               </div>
 
               {/* Honeypot: off screen, out of the tab order and hidden from
