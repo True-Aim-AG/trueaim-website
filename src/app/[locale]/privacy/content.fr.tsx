@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { PageHero, SECTION } from "@/components/content";
 
 const PUBLISH_DATE = "2026-05-21";
-const LAST_UPDATED = "2026-12-25";
+const LAST_UPDATED = "2026-12-30";
 
 type TocItem = { id: string; label: string };
 

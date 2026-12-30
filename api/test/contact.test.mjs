@@ -398,7 +398,7 @@ test("contact logs one line per request, with nothing from the form", async (t) 
     assert.equal(response.status, status, name);
     assert.equal(requestLines(lines).length, 1, name);
     assert.deepEqual(JSON.parse(requestLines(lines)[0].slice(REQUEST_LINE.length)), {
-      status, method: "POST", address: `203.0.113.${n}`, userAgent,
+      status, method: "POST", clientAddress: `203.0.113.${n}`, userAgent,
     }, name);
     assert.ok(!/leak|claims_decisioning|ai_assistant/.test(lines.join("\n")), `${name}: no form value in any log line`);
   }
@@ -443,9 +443,9 @@ test("contact keeps the logged line whole whatever the headers hold", async (t) 
 
   await send({ "x-forwarded-for": "9".repeat(5_000), "user-agent": "x".repeat(50_000) });
   assert.equal(last().userAgent.length, 300);
-  assert.equal(last().address.length, 64);
+  assert.equal(last().clientAddress.length, 64);
 
   await send({});
-  assert.deepEqual(last(), { status: 400, method: "POST", address: "unknown", userAgent: "" });
+  assert.deepEqual(last(), { status: 400, method: "POST", clientAddress: "unknown", userAgent: "" });
   assert.equal(lines.length, 3);
 });

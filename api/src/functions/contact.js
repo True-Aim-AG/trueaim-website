@@ -350,7 +350,7 @@ async function loggedContact(request, context) {
     const entry = {
       status,
       method: logValue(request.method, 10),
-      address: logValue(clientKey(request), 64),
+      clientAddress: logValue(clientKey(request), 64),
       userAgent: logValue(request.headers.get("user-agent"), 300),
     };
     context.log?.(`Contact request ${JSON.stringify(entry)}`);
