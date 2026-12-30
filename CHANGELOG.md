@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.29.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.28.0...v1.29.0) (2026-12-30)
+
+
+### Features
+
+* **contact:** log one line per request and state it in the privacy notice ([#71](https://github.com/True-Aim-AG/trueaim-website/issues/71)) ([e2bfa14](https://github.com/True-Aim-AG/trueaim-website/commit/e2bfa14b76c6e84e537e62997322f55935520afb))
+
 ## [1.28.0](https://github.com/True-Aim-AG/trueaim-website/compare/v1.27.0...v1.28.0) (2026-12-25)
 
 
