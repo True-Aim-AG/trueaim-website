@@ -36,7 +36,10 @@ const lead = {
   hutk: "0123456789abcdef0123456789abcdef", website: "", elapsed_ms: 12_000,
 };
 
-const SWA = (n = 1) => `203.0.113.${n}:5${String(n).padStart(4, "0")}`;
+// What Static Web Apps appends to x-forwarded-for: the caller, then its proxy,
+// which is the same for every caller.
+const via = (caller) => `${caller}, 192.0.2.250:${40_000 + Math.floor(Math.random() * 20_000)}`;
+const SWA = (n = 1) => via(`203.0.113.${n}:5${String(n).padStart(4, "0")}`);
 const post = (body, forwarded = SWA(), context = { error() {}, log() {} }) =>
   registration.handler(new Request("http://localhost/api/contact", {
     method: "POST",
@@ -187,20 +190,46 @@ test("contact keys the rate limit on the address Static Web Apps adds", async (t
   restoreAfter(t);
   process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
   globalThis.fetch = async () => new Response('{"result":"success"}');
-  // The client chooses every entry but the last; the platform appends
-  // ip:port, and the port changes with each connection.
+  // The client chooses every entry but the last two; the platform appends
+  // those as ip:port, and the port changes with each connection.
   const spam = { ...lead, website: "filled" };
   for (let i = 0; i < 5; i++) {
-    assert.equal((await post(spam, `198.51.100.${i}, 203.0.113.7:${40_000 + i}`)).status, 200);
+    assert.equal((await post(spam, `198.51.100.${i}, ${via(`203.0.113.7:${40_000 + i}`)}`)).status, 200);
   }
-  assert.deepEqual(stripHeaders(await post(spam, "198.51.100.99, 203.0.113.7:49999")), {
+  assert.deepEqual(stripHeaders(await post(spam, `198.51.100.99, ${via("203.0.113.7:49999")}`)), {
     status: 429, jsonBody: { error: "Too many requests. Please try again later." },
   });
-  assert.equal((await post(spam, "198.51.100.99, 203.0.113.8:40000")).status, 200, "another client is not limited");
-  for (let i = 0; i < 5; i++) assert.equal((await post(spam, `[2001:db8::1]:${40_000 + i}`)).status, 200);
-  assert.equal((await post(spam, "[2001:db8::1]:41000")).status, 429, "IPv6 with a port");
-  for (let i = 0; i < 5; i++) assert.equal((await post(spam, "2001:db8::2")).status, 200);
-  assert.equal((await post(spam, "2001:db8::2")).status, 429, "bare IPv6");
+  assert.equal((await post(spam, `198.51.100.99, ${via("203.0.113.8:40000")}`)).status, 200, "another client behind the same proxy is not limited");
+  for (let i = 0; i < 5; i++) assert.equal((await post(spam, via(`[2001:db8::1]:${40_000 + i}`))).status, 200);
+  assert.equal((await post(spam, via("[2001:db8::1]:41000"))).status, 429, "IPv6 with a port");
+  for (let i = 0; i < 5; i++) assert.equal((await post(spam, via("2001:db8::2"))).status, 200);
+  assert.equal((await post(spam, via("2001:db8::2"))).status, 429, "bare IPv6");
+});
+
+test("contact logs the caller's address, not the proxy or a forged header", async (t) => {
+  restoreAfter(t);
+  process.env.GOOGLE_SCRIPT_URL = "https://sheet.invalid/exec";
+  const logged = async (headers) => {
+    resetLimits();
+    let line;
+    await registration.handler(new Request("http://localhost/api/contact", { method: "POST", headers, body: "[]" }), {
+      error() {}, log: (message) => { line = String(message); },
+    });
+    return JSON.parse(line.slice(REQUEST_LINE.length)).clientAddress;
+  };
+  const real = via("203.0.113.7:50000");
+  // Each value as it arrived on staging when a caller forged the header.
+  for (const forwarded of [
+    real, `192.0.2.1, ${real}`, `192.0.2.1, 192.0.2.2:1234, ${real}`, `192.0.2.1,192.0.2.2, ${real}`,
+    `192.0.2.1, ,, ${real}`, `[2001:db8::1]:5, ${real}`,
+  ]) assert.equal(await logged({ "x-forwarded-for": forwarded }), "203.0.113.7", forwarded);
+  // The platform passes these on as the caller sent them, so none may count.
+  const forged = Object.fromEntries(
+    ["x-azure-clientip", "x-azure-socketip", "x-client-ip", "x-real-ip", "client-ip", "true-client-ip"].map((name) => [name, "192.0.2.9"]),
+  );
+  assert.equal(await logged({ ...forged, "x-forwarded-for": real }), "203.0.113.7");
+  assert.equal(await logged(forged), "unknown");
+  assert.equal(await logged({ "x-forwarded-for": "203.0.113.7:50000" }), "203.0.113.7", "no proxy entry");
 });
 
 test("contact caps the leads it sends on, per client and in total", async (t) => {
