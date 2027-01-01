@@ -36,17 +36,22 @@ export function resetLimits() {
   for (const limiter of [requestLimiter, clientSendLimiter, totalSendLimiter]) limiter.reset();
 }
 
-// Static Web Apps appends the address it received the request from, as
-// ip:port, to x-forwarded-for. Earlier entries come from the client and can
-// be anything, so the client key is the last entry without its port.
+// Static Web Apps appends two entries to x-forwarded-for, each as ip:port: the
+// caller's address, then the address of its own proxy. Everything before them
+// comes from the caller and can be anything, so the client key is the second
+// entry from the right, without its port. Measured on staging on 1 Jan 2027;
+// other address headers (x-azure-clientip, x-client-ip, x-real-ip) arrive as
+// the caller sent them, and client-ip holds the proxy. A single entry means
+// the platform added no proxy entry, so that entry is used.
 function clientKey(request) {
   const forwarded = request.headers.get("x-forwarded-for") || "";
-  const last = forwarded.split(",").pop().trim();
-  if (!last) return "unknown";
-  const bracketed = last.match(/^\[([^\]]+)\]/);
+  const entries = forwarded.split(",").map((entry) => entry.trim());
+  const caller = entries.at(-2) ?? entries[0];
+  if (!caller) return "unknown";
+  const bracketed = caller.match(/^\[([^\]]+)\]/);
   if (bracketed) return bracketed[1];
   // One colon means ipv4:port; more is a bare IPv6 address.
-  return last.split(":").length === 2 ? last.split(":")[0] : last;
+  return caller.split(":").length === 2 ? caller.split(":")[0] : caller;
 }
 
 // Global headers from staticwebapp.config.json do not apply to API responses,
@@ -335,8 +340,8 @@ function logValue(value, max) {
 }
 
 /**
- * Answers the request and logs one line about it: status, method, the address
- * Static Web Apps received it from, and the user agent. The privacy notice
+ * Answers the request and logs one line about it: status, method, the
+ * caller's address, and the user agent. The privacy notice
  * (section 2) lists what this log contains and says that it contains nothing
  * from the form, so never add a value from the body here.
  */
